@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ code }}{% endblock %}
+{% block content %}
+<div class="empty-page center"><div class="eyebrow">{{ code }}</div><h1>{{ {404: 'Not here', 403: 'Not allowed', 409: 'Something changed', 429: 'Too fast', 413: 'Too large'}.get(code, 'That did not work') }}</h1><p class="muted gap-top-s">{{ message }}</p><p class="gap-top"><a class="btn primary" href="/">Back to the overview</a></p></div>
+{% endblock %}

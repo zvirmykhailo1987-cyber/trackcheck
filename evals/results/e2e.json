@@ -1,0 +1,192 @@
+{
+ "url": "http://127.0.0.1:8163",
+ "passed": 37,
+ "of": 37,
+ "checks": [
+  {
+   "check": "health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "API summary = API findings",
+   "ok": true,
+   "info": "17 findings"
+  },
+  {
+   "check": "overview shows the same number",
+   "ok": true,
+   "info": "16 waiting"
+  },
+  {
+   "check": "28 pages answer, with CSP, no script, no inline style, no third party",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "unknown page is a 404 page",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "a picture for a reviewer",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "a decision without the form's token is refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "a reviewer accepts a gap with a proposed box",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "an old page cannot overwrite it",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "another visitor does not see it",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "fifty posts of strangers are refused and push nobody out",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "a form sent from another site is refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "a viewer gets no picture",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "a steward publishes; the finding is gone in the new version",
+   "ok": true,
+   "info": "0fccf1d60d6e"
+  },
+  {
+   "check": "the version rebuilds byte for byte",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "two exports are byte-identical",
+   "ok": true,
+   "info": "7353 KB, 37 files"
+  },
+  {
+   "check": "XML with an external entity is refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "7 MB upload is refused, with the headers of every page",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "a label on frame 99 999 999 999 is refused at once",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "a MOT file becomes a new version",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "the logs list it and both chains are whole",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "a reviewer may not read the logs",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "the demo itself is unchanged",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "load: 400 requests, 16 at a time, all 200",
+   "ok": true,
+   "info": "p50 103 ms, p95 219 ms, 146 req/s"
+  },
+  {
+   "check": "CLI synth",
+   "ok": true,
+   "info": "taset: 3 clips, 11 injected faults listed in made\\truth.json"
+  },
+  {
+   "check": "CLI check finds something and says so in the exit code",
+   "ok": true,
+   "info": "10 findings"
+  },
+  {
+   "check": "CLI init",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "CLI rebuild is the same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "CLI verify, with its own anchor",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "CLI user",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "CLI export is for a steward",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "CLI export",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "CLI cvat-pull from a fake CVAT over HTTP",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "MCP lists its six read-only tools",
+   "ok": true,
+   "info": "compare, finding, findings, summary, validate, versions"
+  },
+  {
+   "check": "MCP summary = MCP findings",
+   "ok": true,
+   "info": "10 findings"
+  },
+  {
+   "check": "MCP finding has evidence",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "MCP refuses a broken file",
+   "ok": true,
+   "info": ""
+  }
+ ]
+}

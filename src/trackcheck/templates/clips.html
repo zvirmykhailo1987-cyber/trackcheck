@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Clips{% endblock %}
+{% block content %}
+<div class="head"><div><div class="eyebrow">{{ ds.name }}</div><h1>Clips</h1><p class="lead">Every clip with its recording, split, frame rate and who annotated it.</p></div></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Clips"><table>
+  <thead><tr><th>Clip</th><th>Recording</th><th>Split</th><th class="n">Frames</th><th class="n">Median rate</th><th>Annotations</th><th>Kinematics</th><th>Findings along the clip</th><th class="n">Open</th></tr></thead>
+  <tbody>{% for r in rows %}
+  <tr><td><a href="/clips/{{ r.c.id }}">{{ r.c.id }}</a></td><td class="nowrap">{{ r.c.recording }}</td><td>{{ r.c.split }}</td><td class="n">{{ r.c.frames | length }}</td>
+    <td class="n">{{ '%.2f' % r.fps }} fps{% if r.varies %}<br><span class="tag">varies</span>{% endif %}</td>
+    <td class="nowrap">{% for la in r.layers %}{{ la.annotator }} <span class="tag">{{ la.format }}</span>{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+    <td>{{ 'yes' if r.kin else '—' }}</td><td class="strip">{{ m.strip(r.strip, r.c.id) }}</td><td class="n">{{ r.open }} of {{ r.all }}</td></tr>
+  {% endfor %}</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>{% block title %}Desk{% endblock %} · trackcheck</title>
+<meta name="description" content="Quality desk for video annotation datasets.">
+<link rel="preload" href="/static/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css?v={{ version }}">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+{% import "_macros.html" as m %}
+<a class="sr" href="#content">Skip to content</a>
+<div class="shell">
+<header class="rail">
+  <a class="brand" href="/"><img src="/static/favicon.svg" alt="" width="26" height="26"><span>trackcheck <small>annotation quality desk</small></span></a>
+  {% if a %}
+  {% set p = path %}
+  <nav class="main" aria-label="Main">
+    <a href="/" {% if p == '/' %}aria-current="page"{% endif %}>{{ m.icon('gauge') }}Overview</a>
+    <a href="/queue" {% if p.startswith('/queue') or p.startswith('/findings') %}aria-current="page"{% endif %}>{{ m.icon('tasks') }}Review queue</a>
+    <a href="/clips" {% if p.startswith('/clips') %}aria-current="page"{% endif %}>{{ m.icon('camera') }}Clips</a>
+    <a href="/agreement" {% if p == '/agreement' %}aria-current="page"{% endif %}>{{ m.icon('people') }}Agreement</a>
+    <a href="/versions" {% if p.startswith('/versions') %}aria-current="page"{% endif %}>{{ m.icon('route') }}Versions</a>
+    {% if can(a.role, 'import') %}<a href="/import" {% if p == '/import' %}aria-current="page"{% endif %}>{{ m.icon('db') }}Import</a>{% endif %}
+    <a href="/quality" {% if p == '/quality' %}aria-current="page"{% endif %}>{{ m.icon('flask') }}Detector quality</a>
+    {% if can(a.role, 'logs') %}<a href="/log" {% if p == '/log' %}aria-current="page"{% endif %}>{{ m.icon('book') }}Logs</a>{% endif %}
+    <a href="/status" {% if p == '/status' %}aria-current="page"{% endif %}>{{ m.icon('lock') }}Access and limits</a>
+  </nav>
+  <div class="who">
+    <div><span class="name">{{ a.user }}</span> <span class="muted">· {{ a.role }}</span><div class="muted says">{{ ROLE_SAYS[a.role] }}</div></div>
+    {% if demo %}
+    <form method="post" action="/role"><input type="hidden" name="csrf" value="{{ a.csrf }}">
+      <label class="sr" for="role">Try another role</label>
+      <select id="role" name="role">{% for r in roles %}<option value="{{ r }}" {{ 'selected' if r == a.role }}>{{ r }}</option>{% endfor %}</select>
+      <button class="btn">Switch</button></form>
+    {% else %}
+    <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ a.csrf }}"><button class="btn">Sign out</button></form>
+    {% endif %}
+  </div>
+  {% endif %}
+</header>
+<div class="body">
+<main id="content" data-state="{{ state_name | default('ready') }}">
+{% block content %}{% endblock %}
+</main>
+<footer class="foot">
+  <p>{% if demo %}Demo: procedurally drawn tools on a board, no real footage and no people. What you change here is yours alone and is deleted after two hours. {% endif %}Findings come from rules; a person decides.</p>
+  <p>© 2026 Mykhailo Zvir · MIT · v{{ version }}</p>
+</footer>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Access and limits{% endblock %}
+{% block content %}
+<div class="head"><div><div class="eyebrow">What this desk does and does not do</div><h1>Access and limits</h1></div></div>
+<div class="grid g2">
+  <section class="first"><h2>Roles</h2><p class="sub">Pictures are sent only to roles that may see them, and each one sent is logged{{ " (here in the demo: in your own copy, from your first change on)" if demo }}.</p>
+    <div class="table-wrap"><table><tbody>{% for r in roles %}<tr><td>{{ r }}{% if r == a.role %} <span class="tag accent">you</span>{% endif %}</td><td>{{ ROLE_SAYS[r] }}</td></tr>{% endfor %}</tbody></table></div>
+    {% if demo %}<form method="post" action="/reset" class="gap-top"><input type="hidden" name="csrf" value="{{ a.csrf }}"><button class="btn">{{ m.icon('cycle') }}Throw away my changes</button></form>{% endif %}</section>
+  <section class="first"><h2>Limits</h2><p class="sub">Read before relying on it.</p>
+    <div class="card"><ul class="hist"><li>Findings are suspicions with evidence. A person decides, and can be wrong too.</li><li>No finding is not proof of no fault: what is not checked is not found.</li><li>A hole is reported only when the pictures show the tool in it. A tool that stays in one place, does not stand out or lies under another box is not judged; heavy blur and deforming objects weaken the rest.</li><li>Optical-flow and straight-line boxes are proposals. Nothing writes them without a reviewer's decision and a steward's publication.</li><li>The model opinion is off unless a key is set. It sees numbers only, never a picture or a name, and changes nothing.</li><li>The CVAT connection was tested against a fake server only.</li></ul></div></section>
+</div>
+<section><h2>The twelve checks</h2><p class="sub">What each one looks for.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Checks"><table><tbody>{% for k, n in KINDS.items() %}<tr><td class="nowrap"><a href="/queue?kind={{ k }}&amp;state=all">{{ n }}</a></td><td>{{ kinds[k] }}</td></tr>{% endfor %}</tbody></table></div></section>
+{% if skipped %}<section><h2>Checks that could not speak</h2><p class="sub">In the current version.</p><div class="note"><ul>{% for s in skipped %}<li>{{ s }}</li>{% endfor %}</ul></div></section>{% endif %}
+{% endblock %}

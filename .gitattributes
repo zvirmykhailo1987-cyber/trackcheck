@@ -1,0 +1,4 @@
+* text=auto eol=lf
+evals/blind-1/* -text
+*.png binary
+*.woff2 binary

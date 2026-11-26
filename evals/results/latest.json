@@ -1,0 +1,1447 @@
+{
+ "what": "synthetic dev set, rules only (no model was called)",
+ "circular": "the generator and the detectors have one author; see evals/HOLDOUT_FORMAT.md",
+ "seeds": [
+  1,
+  40
+ ],
+ "datasets": 40,
+ "frames": 35728,
+ "cost_usd": 0,
+ "detectors": {
+  "by_kind": {
+   "missing_frame": {
+    "faults": 33,
+    "found": 32,
+    "recall": 0.9697,
+    "recall_ci": [
+     0.8468,
+     0.9946
+    ],
+    "findings": 42,
+    "right": 32,
+    "precision": 0.7619,
+    "precision_ci": [
+     0.6147,
+     0.8652
+    ],
+    "false_alarms": 10,
+    "false_near_other_fault": 5
+   },
+   "missing_label": {
+    "faults": 41,
+    "found": 32,
+    "recall": 0.7805,
+    "recall_ci": [
+     0.6329,
+     0.88
+    ],
+    "findings": 32,
+    "right": 32,
+    "precision": 1.0,
+    "precision_ci": [
+     0.8928,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "track_gap": {
+    "faults": 39,
+    "found": 24,
+    "recall": 0.6154,
+    "recall_ci": [
+     0.459,
+     0.7511
+    ],
+    "findings": 24,
+    "right": 24,
+    "precision": 1.0,
+    "precision_ci": [
+     0.862,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "id_switch": {
+    "faults": 36,
+    "found": 35,
+    "recall": 0.9722,
+    "recall_ci": [
+     0.8583,
+     0.9951
+    ],
+    "findings": 35,
+    "right": 35,
+    "precision": 1.0,
+    "precision_ci": [
+     0.9011,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "teleport": {
+    "faults": 33,
+    "found": 32,
+    "recall": 0.9697,
+    "recall_ci": [
+     0.8468,
+     0.9946
+    ],
+    "findings": 33,
+    "right": 32,
+    "precision": 0.9697,
+    "precision_ci": [
+     0.8468,
+     0.9946
+    ],
+    "false_alarms": 1,
+    "false_near_other_fault": 1
+   },
+   "duplicate": {
+    "faults": 39,
+    "found": 37,
+    "recall": 0.9487,
+    "recall_ci": [
+     0.8311,
+     0.9858
+    ],
+    "findings": 37,
+    "right": 37,
+    "precision": 1.0,
+    "precision_ci": [
+     0.9059,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "box_outside": {
+    "faults": 41,
+    "found": 41,
+    "recall": 1.0,
+    "recall_ci": [
+     0.9143,
+     1.0
+    ],
+    "findings": 41,
+    "right": 41,
+    "precision": 1.0,
+    "precision_ci": [
+     0.9143,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "invalid_mask": {
+    "faults": 45,
+    "found": 45,
+    "recall": 1.0,
+    "recall_ci": [
+     0.9213,
+     1.0
+    ],
+    "findings": 45,
+    "right": 45,
+    "precision": 1.0,
+    "precision_ci": [
+     0.9213,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "schema_drift": {
+    "faults": 39,
+    "found": 38,
+    "recall": 0.9744,
+    "recall_ci": [
+     0.8682,
+     0.9955
+    ],
+    "findings": 38,
+    "right": 38,
+    "precision": 1.0,
+    "precision_ci": [
+     0.9082,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "clock_offset": {
+    "faults": 43,
+    "found": 39,
+    "recall": 0.907,
+    "recall_ci": [
+     0.784,
+     0.9632
+    ],
+    "findings": 41,
+    "right": 39,
+    "precision": 0.9512,
+    "precision_ci": [
+     0.8386,
+     0.9865
+    ],
+    "false_alarms": 2,
+    "false_near_other_fault": 2
+   },
+   "disagreement": {
+    "faults": 49,
+    "found": 47,
+    "recall": 0.9592,
+    "recall_ci": [
+     0.8629,
+     0.9887
+    ],
+    "findings": 67,
+    "right": 61,
+    "precision": 0.9104,
+    "precision_ci": [
+     0.8181,
+     0.9583
+    ],
+    "false_alarms": 6,
+    "false_near_other_fault": 5
+   },
+   "leakage": {
+    "faults": 43,
+    "found": 43,
+    "recall": 1.0,
+    "recall_ci": [
+     0.918,
+     1.0
+    ],
+    "findings": 43,
+    "right": 43,
+    "precision": 1.0,
+    "precision_ci": [
+     0.918,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   }
+  },
+  "total": {
+   "faults": 481,
+   "found": 445,
+   "recall": 0.9252,
+   "recall_ci": [
+    0.8981,
+    0.9455
+   ],
+   "findings": 478,
+   "right": 459,
+   "precision": 0.9603,
+   "precision_ci": [
+    0.9388,
+    0.9744
+   ],
+   "false_alarms": 19,
+   "false_per_1000_frames": 0.532
+  },
+  "hard_negatives": {
+   "fast_real_motion": {
+    "cases": 105,
+    "with_false_alarm": 0
+   },
+   "leave_and_return": {
+    "cases": 80,
+    "with_false_alarm": 0
+   },
+   "occlusion": {
+    "cases": 103,
+    "with_false_alarm": 0
+   },
+   "periodic_motion": {
+    "cases": 11,
+    "with_false_alarm": 0
+   },
+   "same_bench": {
+    "cases": 58,
+    "with_false_alarm": 0
+   },
+   "similar_side_by_side": {
+    "cases": 67,
+    "with_false_alarm": 0
+   },
+   "still_motion": {
+    "cases": 10,
+    "with_false_alarm": 0
+   },
+   "tool_exchange": {
+    "cases": 14,
+    "with_false_alarm": 0
+   },
+   "variable_frame_rate": {
+    "cases": 77,
+    "with_false_alarm": 10
+   }
+  },
+  "by_confidence": {
+   "sure": {
+    "right": 418,
+    "wrong": 4
+   },
+   "likely": {
+    "right": 41,
+    "wrong": 15
+   },
+   "unsure": {
+    "right": 0,
+    "wrong": 0
+   }
+  },
+  "clean": {
+   "datasets": 4,
+   "findings": 1
+  }
+ },
+ "naive": {
+  "by_kind": {
+   "missing_frame": {
+    "faults": 33,
+    "found": 12,
+    "recall": 0.3636,
+    "recall_ci": [
+     0.2219,
+     0.5338
+    ],
+    "findings": 12,
+    "right": 12,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7575,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "missing_label": {
+    "faults": 41,
+    "found": 41,
+    "recall": 1.0,
+    "recall_ci": [
+     0.9143,
+     1.0
+    ],
+    "findings": 60,
+    "right": 41,
+    "precision": 0.6833,
+    "precision_ci": [
+     0.5577,
+     0.7869
+    ],
+    "false_alarms": 19,
+    "false_near_other_fault": 11
+   },
+   "track_gap": {
+    "faults": 39,
+    "found": 39,
+    "recall": 1.0,
+    "recall_ci": [
+     0.9103,
+     1.0
+    ],
+    "findings": 344,
+    "right": 39,
+    "precision": 0.1134,
+    "precision_ci": [
+     0.0841,
+     0.1512
+    ],
+    "false_alarms": 305,
+    "false_near_other_fault": 261
+   },
+   "id_switch": {
+    "faults": 36,
+    "found": 9,
+    "recall": 0.25,
+    "recall_ci": [
+     0.1375,
+     0.4107
+    ],
+    "findings": 32,
+    "right": 10,
+    "precision": 0.3125,
+    "precision_ci": [
+     0.1795,
+     0.4857
+    ],
+    "false_alarms": 22,
+    "false_near_other_fault": 20
+   },
+   "teleport": {
+    "faults": 33,
+    "found": 22,
+    "recall": 0.6667,
+    "recall_ci": [
+     0.4961,
+     0.8025
+    ],
+    "findings": 143,
+    "right": 41,
+    "precision": 0.2867,
+    "precision_ci": [
+     0.2189,
+     0.3657
+    ],
+    "false_alarms": 102,
+    "false_near_other_fault": 90
+   },
+   "duplicate": {
+    "faults": 39,
+    "found": 10,
+    "recall": 0.2564,
+    "recall_ci": [
+     0.1457,
+     0.4108
+    ],
+    "findings": 10,
+    "right": 10,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7225,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "box_outside": {
+    "faults": 41,
+    "found": 41,
+    "recall": 1.0,
+    "recall_ci": [
+     0.9143,
+     1.0
+    ],
+    "findings": 492,
+    "right": 41,
+    "precision": 0.0833,
+    "precision_ci": [
+     0.062,
+     0.1111
+    ],
+    "false_alarms": 451,
+    "false_near_other_fault": 302
+   },
+   "invalid_mask": {
+    "faults": 45,
+    "found": 13,
+    "recall": 0.2889,
+    "recall_ci": [
+     0.1773,
+     0.4337
+    ],
+    "findings": 13,
+    "right": 13,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7719,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "schema_drift": {
+    "faults": 39,
+    "found": 29,
+    "recall": 0.7436,
+    "recall_ci": [
+     0.5892,
+     0.8543
+    ],
+    "findings": 29,
+    "right": 29,
+    "precision": 1.0,
+    "precision_ci": [
+     0.883,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "clock_offset": {
+    "faults": 43,
+    "found": 43,
+    "recall": 1.0,
+    "recall_ci": [
+     0.918,
+     1.0
+    ],
+    "findings": 63,
+    "right": 43,
+    "precision": 0.6825,
+    "precision_ci": [
+     0.56,
+     0.7841
+    ],
+    "false_alarms": 20,
+    "false_near_other_fault": 6
+   },
+   "disagreement": {
+    "faults": 49,
+    "found": 41,
+    "recall": 0.8367,
+    "recall_ci": [
+     0.7096,
+     0.9149
+    ],
+    "findings": 690,
+    "right": 70,
+    "precision": 0.1014,
+    "precision_ci": [
+     0.0811,
+     0.1262
+    ],
+    "false_alarms": 620,
+    "false_near_other_fault": 426
+   },
+   "leakage": {
+    "faults": 43,
+    "found": 21,
+    "recall": 0.4884,
+    "recall_ci": [
+     0.3462,
+     0.6325
+    ],
+    "findings": 21,
+    "right": 21,
+    "precision": 1.0,
+    "precision_ci": [
+     0.8454,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   }
+  },
+  "total": {
+   "faults": 481,
+   "found": 321,
+   "recall": 0.6674,
+   "recall_ci": [
+    0.6241,
+    0.708
+   ],
+   "findings": 1909,
+   "right": 370,
+   "precision": 0.1938,
+   "precision_ci": [
+    0.1767,
+    0.2122
+   ],
+   "false_alarms": 1539,
+   "false_per_1000_frames": 43.075
+  },
+  "hard_negatives": {
+   "fast_real_motion": {
+    "cases": 105,
+    "with_false_alarm": 34
+   },
+   "leave_and_return": {
+    "cases": 80,
+    "with_false_alarm": 64
+   },
+   "occlusion": {
+    "cases": 103,
+    "with_false_alarm": 75
+   },
+   "periodic_motion": {
+    "cases": 11,
+    "with_false_alarm": 8
+   },
+   "same_bench": {
+    "cases": 58,
+    "with_false_alarm": 0
+   },
+   "similar_side_by_side": {
+    "cases": 67,
+    "with_false_alarm": 9
+   },
+   "still_motion": {
+    "cases": 10,
+    "with_false_alarm": 1
+   },
+   "tool_exchange": {
+    "cases": 14,
+    "with_false_alarm": 0
+   },
+   "variable_frame_rate": {
+    "cases": 77,
+    "with_false_alarm": 10
+   }
+  },
+  "by_confidence": {
+   "sure": {
+    "right": 0,
+    "wrong": 0
+   },
+   "likely": {
+    "right": 370,
+    "wrong": 1539
+   },
+   "unsure": {
+    "right": 0,
+    "wrong": 0
+   }
+  },
+  "clean": {
+   "datasets": 4,
+   "findings": 153
+  }
+ },
+ "careful": {
+  "by_kind": {
+   "missing_frame": {
+    "faults": 33,
+    "found": 32,
+    "recall": 0.9697,
+    "recall_ci": [
+     0.8468,
+     0.9946
+    ],
+    "findings": 36,
+    "right": 32,
+    "precision": 0.8889,
+    "precision_ci": [
+     0.7468,
+     0.9559
+    ],
+    "false_alarms": 4,
+    "false_near_other_fault": 2
+   },
+   "missing_label": {
+    "faults": 41,
+    "found": 41,
+    "recall": 1.0,
+    "recall_ci": [
+     0.9143,
+     1.0
+    ],
+    "findings": 41,
+    "right": 41,
+    "precision": 1.0,
+    "precision_ci": [
+     0.9143,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "track_gap": {
+    "faults": 39,
+    "found": 25,
+    "recall": 0.641,
+    "recall_ci": [
+     0.4842,
+     0.7726
+    ],
+    "findings": 28,
+    "right": 25,
+    "precision": 0.8929,
+    "precision_ci": [
+     0.728,
+     0.9629
+    ],
+    "false_alarms": 3,
+    "false_near_other_fault": 2
+   },
+   "id_switch": {
+    "faults": 36,
+    "found": 31,
+    "recall": 0.8611,
+    "recall_ci": [
+     0.7134,
+     0.9392
+    ],
+    "findings": 42,
+    "right": 31,
+    "precision": 0.7381,
+    "precision_ci": [
+     0.5893,
+     0.847
+    ],
+    "false_alarms": 11,
+    "false_near_other_fault": 7
+   },
+   "teleport": {
+    "faults": 33,
+    "found": 20,
+    "recall": 0.6061,
+    "recall_ci": [
+     0.4368,
+     0.7532
+    ],
+    "findings": 28,
+    "right": 20,
+    "precision": 0.7143,
+    "precision_ci": [
+     0.5294,
+     0.8475
+    ],
+    "false_alarms": 8,
+    "false_near_other_fault": 8
+   },
+   "duplicate": {
+    "faults": 39,
+    "found": 39,
+    "recall": 1.0,
+    "recall_ci": [
+     0.9103,
+     1.0
+    ],
+    "findings": 42,
+    "right": 40,
+    "precision": 0.9524,
+    "precision_ci": [
+     0.8421,
+     0.9868
+    ],
+    "false_alarms": 2,
+    "false_near_other_fault": 2
+   },
+   "box_outside": {
+    "faults": 41,
+    "found": 41,
+    "recall": 1.0,
+    "recall_ci": [
+     0.9143,
+     1.0
+    ],
+    "findings": 43,
+    "right": 41,
+    "precision": 0.9535,
+    "precision_ci": [
+     0.8454,
+     0.9872
+    ],
+    "false_alarms": 2,
+    "false_near_other_fault": 2
+   },
+   "invalid_mask": {
+    "faults": 45,
+    "found": 43,
+    "recall": 0.9556,
+    "recall_ci": [
+     0.8517,
+     0.9877
+    ],
+    "findings": 43,
+    "right": 43,
+    "precision": 1.0,
+    "precision_ci": [
+     0.918,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "schema_drift": {
+    "faults": 39,
+    "found": 38,
+    "recall": 0.9744,
+    "recall_ci": [
+     0.8682,
+     0.9955
+    ],
+    "findings": 42,
+    "right": 42,
+    "precision": 1.0,
+    "precision_ci": [
+     0.9162,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "clock_offset": {
+    "faults": 43,
+    "found": 41,
+    "recall": 0.9535,
+    "recall_ci": [
+     0.8454,
+     0.9872
+    ],
+    "findings": 47,
+    "right": 41,
+    "precision": 0.8723,
+    "precision_ci": [
+     0.7483,
+     0.9402
+    ],
+    "false_alarms": 6,
+    "false_near_other_fault": 2
+   },
+   "disagreement": {
+    "faults": 49,
+    "found": 47,
+    "recall": 0.9592,
+    "recall_ci": [
+     0.8629,
+     0.9887
+    ],
+    "findings": 87,
+    "right": 66,
+    "precision": 0.7586,
+    "precision_ci": [
+     0.659,
+     0.8364
+    ],
+    "false_alarms": 21,
+    "false_near_other_fault": 19
+   },
+   "leakage": {
+    "faults": 43,
+    "found": 41,
+    "recall": 0.9535,
+    "recall_ci": [
+     0.8454,
+     0.9872
+    ],
+    "findings": 44,
+    "right": 41,
+    "precision": 0.9318,
+    "precision_ci": [
+     0.8177,
+     0.9765
+    ],
+    "false_alarms": 3,
+    "false_near_other_fault": 1
+   }
+  },
+  "total": {
+   "faults": 481,
+   "found": 439,
+   "recall": 0.9127,
+   "recall_ci": [
+    0.8841,
+    0.9348
+   ],
+   "findings": 523,
+   "right": 463,
+   "precision": 0.8853,
+   "precision_ci": [
+    0.8551,
+    0.9098
+   ],
+   "false_alarms": 60,
+   "false_per_1000_frames": 1.679
+  },
+  "hard_negatives": {
+   "fast_real_motion": {
+    "cases": 105,
+    "with_false_alarm": 0
+   },
+   "leave_and_return": {
+    "cases": 80,
+    "with_false_alarm": 3
+   },
+   "occlusion": {
+    "cases": 103,
+    "with_false_alarm": 3
+   },
+   "periodic_motion": {
+    "cases": 11,
+    "with_false_alarm": 2
+   },
+   "same_bench": {
+    "cases": 58,
+    "with_false_alarm": 4
+   },
+   "similar_side_by_side": {
+    "cases": 67,
+    "with_false_alarm": 2
+   },
+   "still_motion": {
+    "cases": 10,
+    "with_false_alarm": 0
+   },
+   "tool_exchange": {
+    "cases": 14,
+    "with_false_alarm": 11
+   },
+   "variable_frame_rate": {
+    "cases": 77,
+    "with_false_alarm": 6
+   }
+  },
+  "by_confidence": {
+   "sure": {
+    "right": 0,
+    "wrong": 0
+   },
+   "likely": {
+    "right": 463,
+    "wrong": 60
+   },
+   "unsure": {
+    "right": 0,
+    "wrong": 0
+   }
+  },
+  "clean": {
+   "datasets": 4,
+   "findings": 4
+  }
+ },
+ "missed": [
+  {
+   "dataset": "synth-0004",
+   "kind": "track_gap",
+   "clip": "c01",
+   "frames": [
+    70,
+    78
+   ],
+   "note": "9 frames removed"
+  },
+  {
+   "dataset": "synth-0007",
+   "kind": "missing_label",
+   "clip": "c02",
+   "frames": [
+    98,
+    102
+   ],
+   "note": "every label removed"
+  },
+  {
+   "dataset": "synth-0007",
+   "kind": "track_gap",
+   "clip": "c02",
+   "frames": [
+    138,
+    139
+   ],
+   "note": "2 frames removed"
+  },
+  {
+   "dataset": "synth-0007",
+   "kind": "track_gap",
+   "clip": "c06",
+   "frames": [
+    19,
+    24
+   ],
+   "note": "6 frames removed"
+  },
+  {
+   "dataset": "synth-0008",
+   "kind": "schema_drift",
+   "clip": "c04",
+   "frames": [
+    -1,
+    -1
+   ],
+   "note": "categories"
+  },
+  {
+   "dataset": "synth-0009",
+   "kind": "track_gap",
+   "clip": "c02",
+   "frames": [
+    34,
+    34
+   ],
+   "note": "1 frames removed"
+  },
+  {
+   "dataset": "synth-0009",
+   "kind": "teleport",
+   "clip": "c03",
+   "frames": [
+    33,
+    35
+   ],
+   "note": "moved 97 px"
+  },
+  {
+   "dataset": "synth-0011",
+   "kind": "track_gap",
+   "clip": "c05",
+   "frames": [
+    78,
+    78
+   ],
+   "note": "1 frames removed"
+  },
+  {
+   "dataset": "synth-0011",
+   "kind": "duplicate",
+   "clip": "c03",
+   "frames": [
+    107,
+    118
+   ],
+   "note": "the same object under two ids"
+  },
+  {
+   "dataset": "synth-0011",
+   "kind": "disagreement",
+   "clip": "c05",
+   "frames": [
+    71,
+    80
+   ],
+   "note": "shifted"
+  },
+  {
+   "dataset": "synth-0012",
+   "kind": "track_gap",
+   "clip": "c03",
+   "frames": [
+    57,
+    58
+   ],
+   "note": "2 frames removed"
+  },
+  {
+   "dataset": "synth-0012",
+   "kind": "missing_label",
+   "clip": "c03",
+   "frames": [
+    96,
+    97
+   ],
+   "note": "every label removed"
+  },
+  {
+   "dataset": "synth-0015",
+   "kind": "missing_frame",
+   "clip": "c06",
+   "frames": [
+    117,
+    118
+   ],
+   "note": "1 frames lost, the rest renumbered"
+  },
+  {
+   "dataset": "synth-0015",
+   "kind": "track_gap",
+   "clip": "c06",
+   "frames": [
+    70,
+    70
+   ],
+   "note": "1 frames removed"
+  },
+  {
+   "dataset": "synth-0015",
+   "kind": "clock_offset",
+   "clip": "c02",
+   "frames": [
+    -1,
+    -1
+   ],
+   "note": "offset -344 ms"
+  },
+  {
+   "dataset": "synth-0017",
+   "kind": "duplicate",
+   "clip": "c06",
+   "frames": [
+    83,
+    107
+   ],
+   "note": "the same object under two ids"
+  },
+  {
+   "dataset": "synth-0018",
+   "kind": "clock_offset",
+   "clip": "c02",
+   "frames": [
+    -1,
+    -1
+   ],
+   "note": "offset -144 ms"
+  },
+  {
+   "dataset": "synth-0021",
+   "kind": "missing_label",
+   "clip": "c02",
+   "frames": [
+    111,
+    111
+   ],
+   "note": "every label removed"
+  },
+  {
+   "dataset": "synth-0021",
+   "kind": "track_gap",
+   "clip": "c02",
+   "frames": [
+    76,
+    78
+   ],
+   "note": "3 frames removed"
+  },
+  {
+   "dataset": "synth-0022",
+   "kind": "id_switch",
+   "clip": "c06",
+   "frames": [
+    65,
+    73
+   ],
+   "note": "ids swapped (cross)"
+  },
+  {
+   "dataset": "synth-0023",
+   "kind": "track_gap",
+   "clip": "c01",
+   "frames": [
+    66,
+    74
+   ],
+   "note": "9 frames removed"
+  },
+  {
+   "dataset": "synth-0025",
+   "kind": "missing_label",
+   "clip": "c03",
+   "frames": [
+    56,
+    60
+   ],
+   "note": "every label removed"
+  },
+  {
+   "dataset": "synth-0027",
+   "kind": "track_gap",
+   "clip": "c03",
+   "frames": [
+    66,
+    68
+   ],
+   "note": "3 frames removed"
+  },
+  {
+   "dataset": "synth-0032",
+   "kind": "missing_label",
+   "clip": "c01",
+   "frames": [
+    28,
+    28
+   ],
+   "note": "every label removed"
+  },
+  {
+   "dataset": "synth-0033",
+   "kind": "missing_label",
+   "clip": "c04",
+   "frames": [
+    39,
+    43
+   ],
+   "note": "every label removed"
+  },
+  {
+   "dataset": "synth-0035",
+   "kind": "clock_offset",
+   "clip": "c02",
+   "frames": [
+    -1,
+    -1
+   ],
+   "note": "offset 239 ms"
+  },
+  {
+   "dataset": "synth-0035",
+   "kind": "clock_offset",
+   "clip": "c04",
+   "frames": [
+    -1,
+    -1
+   ],
+   "note": "offset -396 ms"
+  },
+  {
+   "dataset": "synth-0036",
+   "kind": "disagreement",
+   "clip": "c02",
+   "frames": [
+    0,
+    149
+   ],
+   "note": "label"
+  },
+  {
+   "dataset": "synth-0036",
+   "kind": "track_gap",
+   "clip": "c05",
+   "frames": [
+    88,
+    90
+   ],
+   "note": "3 frames removed"
+  },
+  {
+   "dataset": "synth-0037",
+   "kind": "track_gap",
+   "clip": "c05",
+   "frames": [
+    101,
+    101
+   ],
+   "note": "1 frames removed"
+  },
+  {
+   "dataset": "synth-0037",
+   "kind": "missing_label",
+   "clip": "c06",
+   "frames": [
+    132,
+    132
+   ],
+   "note": "every label removed"
+  },
+  {
+   "dataset": "synth-0037",
+   "kind": "track_gap",
+   "clip": "c06",
+   "frames": [
+    30,
+    38
+   ],
+   "note": "9 frames removed"
+  },
+  {
+   "dataset": "synth-0039",
+   "kind": "missing_label",
+   "clip": "c02",
+   "frames": [
+    67,
+    68
+   ],
+   "note": "every label removed"
+  },
+  {
+   "dataset": "synth-0039",
+   "kind": "track_gap",
+   "clip": "c01",
+   "frames": [
+    106,
+    106
+   ],
+   "note": "1 frames removed"
+  },
+  {
+   "dataset": "synth-0039",
+   "kind": "missing_label",
+   "clip": "c06",
+   "frames": [
+    24,
+    28
+   ],
+   "note": "every label removed"
+  },
+  {
+   "dataset": "synth-0039",
+   "kind": "track_gap",
+   "clip": "c06",
+   "frames": [
+    113,
+    118
+   ],
+   "note": "6 frames removed"
+  }
+ ],
+ "false_alarms": [
+  {
+   "dataset": "synth-0001",
+   "kind": "disagreement",
+   "clip": "c06",
+   "frames": [
+    2,
+    147
+   ],
+   "message": "ann-a and ann-b give one object different values of state in 146 frames"
+  },
+  {
+   "dataset": "synth-0003",
+   "kind": "missing_frame",
+   "clip": "c06",
+   "frames": [
+    25,
+    26
+   ],
+   "message": "about 1 frame lost between 25 and 26"
+  },
+  {
+   "dataset": "synth-0004",
+   "kind": "disagreement",
+   "clip": "c01",
+   "frames": [
+    70,
+    78
+   ],
+   "message": "ann-b labels an object in 9 frames, ann-a does not"
+  },
+  {
+   "dataset": "synth-0008",
+   "kind": "clock_offset",
+   "clip": "c04",
+   "frames": [
+    -1,
+    -1
+   ],
+   "message": "the kinematics clock is 1140 ms ahead of the video"
+  },
+  {
+   "dataset": "synth-0012",
+   "kind": "teleport",
+   "clip": "c02",
+   "frames": [
+    39,
+    39
+   ],
+   "message": "roller 2 jumps 30 px for 1 frame and comes back"
+  },
+  {
+   "dataset": "synth-0014",
+   "kind": "missing_frame",
+   "clip": "c04",
+   "frames": [
+    90,
+    91
+   ],
+   "message": "about 1 frame lost between 90 and 91"
+  },
+  {
+   "dataset": "synth-0015",
+   "kind": "clock_offset",
+   "clip": "c01",
+   "frames": [
+    -1,
+    -1
+   ],
+   "message": "the kinematics clock is 180 ms behind the video"
+  },
+  {
+   "dataset": "synth-0015",
+   "kind": "missing_frame",
+   "clip": "c05",
+   "frames": [
+    92,
+    93
+   ],
+   "message": "about 1 frame lost between 92 and 93"
+  },
+  {
+   "dataset": "synth-0017",
+   "kind": "missing_frame",
+   "clip": "c03",
+   "frames": [
+    100,
+    101
+   ],
+   "message": "about 1 frame lost between 100 and 101"
+  },
+  {
+   "dataset": "synth-0017",
+   "kind": "disagreement",
+   "clip": "c06",
+   "frames": [
+    83,
+    107
+   ],
+   "message": "ann-a labels an object in 25 frames, ann-b does not"
+  },
+  {
+   "dataset": "synth-0019",
+   "kind": "disagreement",
+   "clip": "c03",
+   "frames": [
+    106,
+    118
+   ],
+   "message": "ann-a and ann-b draw one object differently in 13 frames"
+  },
+  {
+   "dataset": "synth-0020",
+   "kind": "missing_frame",
+   "clip": "c02",
+   "frames": [
+    56,
+    57
+   ],
+   "message": "about 1 frame lost between 56 and 57"
+  },
+  {
+   "dataset": "synth-0021",
+   "kind": "missing_frame",
+   "clip": "c03",
+   "frames": [
+    24,
+    25
+   ],
+   "message": "about 1 frame lost between 24 and 25"
+  },
+  {
+   "dataset": "synth-0021",
+   "kind": "missing_frame",
+   "clip": "c03",
+   "frames": [
+    25,
+    26
+   ],
+   "message": "about 1 frame lost between 25 and 26"
+  },
+  {
+   "dataset": "synth-0021",
+   "kind": "disagreement",
+   "clip": "c04",
+   "frames": [
+    84,
+    92
+   ],
+   "message": "ann-a and ann-b draw one object differently in 9 frames"
+  },
+  {
+   "dataset": "synth-0027",
+   "kind": "missing_frame",
+   "clip": "c01",
+   "frames": [
+    127,
+    128
+   ],
+   "message": "about 1 frame lost between 127 and 128"
+  },
+  {
+   "dataset": "synth-0027",
+   "kind": "missing_frame",
+   "clip": "c06",
+   "frames": [
+    113,
+    114
+   ],
+   "message": "about 1 frame lost between 113 and 114"
+  },
+  {
+   "dataset": "synth-0031",
+   "kind": "missing_frame",
+   "clip": "c02",
+   "frames": [
+    125,
+    126
+   ],
+   "message": "about 1 frame lost between 125 and 126"
+  },
+  {
+   "dataset": "synth-0038",
+   "kind": "disagreement",
+   "clip": "c03",
+   "frames": [
+    70,
+    149
+   ],
+   "message": "ann-a labels an object in 80 frames, ann-b does not"
+  }
+ ]
+}

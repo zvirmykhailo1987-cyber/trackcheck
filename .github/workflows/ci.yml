@@ -1,0 +1,35 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      TRACKCHECK_REPLAY_ONLY: "1"  # CI never calls a model
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -c requirements.lock -e ".[dev]"
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Types
+        run: mypy
+      - name: Tests
+        run: pytest --cov --cov-report=term-missing
+      - name: Evals must match the committed results
+        run: python -m trackcheck.evals --verify
+      - name: The simulated month must match docs/simulation.json
+        run: python scripts/simulate.py --check
+      - name: The numbers in the README come from the result files
+        run: python scripts/readme_tables.py --check
+      - name: Security
+        run: bandit -q -r src && pip-audit -r requirements.lock --strict --progress-spinner off
+      - name: Every mutation still applies to the code
+        run: python scripts/mutation_check.py --check

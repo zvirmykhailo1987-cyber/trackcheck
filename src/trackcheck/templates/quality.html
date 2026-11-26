@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Detector quality{% endblock %}
+{% block content %}
+<div class="head"><div><div class="eyebrow">Rules only, no model was called</div><h1>How good the detectors are</h1>
+  <p class="lead">First two sets by other authors, each run once on rules that had never seen it. Then the generated set of this project: generator and detectors have one author, so its numbers are circular. Everything is drawn, and every author, this project's own included, is a language model.</p></div></div>
+{% for b in blinds %}{% set bt = b.first.detectors.total %}{% set at = b.after.detectors.total if b.after else none %}{% set bn = b.first.naive.total %}{% set bc = b.after.careful.total if b.after else none %}
+<section class="{{ 'first' if loop.first }}"><h2>{{ b.title }}</h2><p class="sub">{{ b.first.datasets | length }} datasets, {{ b.first.frames | num }} frames, {{ bt.faults }} faults, all drawn. {{ b.says }}</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="{{ b.title }}"><table><thead><tr><th></th><th class="n">First run,<br>blind</th><th class="n">After the fixes,<br>not blind</th><th class="n">Simple<br>script</th><th class="n">Careful<br>script</th></tr></thead><tbody>
+<tr><td>faults found</td><td class="n">{{ bt.found }} of {{ bt.faults }}</td><td class="n">{{ '%d of %d' % (at.found, at.faults) if at else '—' }}</td><td class="n">{{ bn.found }}</td><td class="n">{{ bc.found if bc else '—' }}</td></tr>
+<tr><td>findings that are right</td><td class="n">{{ bt.right }} of {{ bt.findings }}</td><td class="n">{{ '%d of %d' % (at.right, at.findings) if at else '—' }}</td><td class="n">{{ bn.right }} of {{ bn.findings }}</td><td class="n">{{ '%d of %d' % (bc.right, bc.findings) if bc else '—' }}</td></tr>
+<tr><td>false alarms</td><td class="n">{{ bt.false_alarms }}</td><td class="n">{{ at.false_alarms if at else '—' }}</td><td class="n">{{ bn.false_alarms }}</td><td class="n">{{ bc.false_alarms if bc else '—' }}</td></tr></tbody></table></div></section>
+{% endfor %}
+{% if blinds %}<section><h2>The set of this project</h2><p class="sub">Generated; generator and detectors have one author.</p></section>{% endif %}
+{% if r %}
+{% set t = r.detectors.total %}{% set n = r.naive.total %}
+<div class="grid g4 kpis">
+  <div class="card kpi raised"><div class="v accent">{{ t.found }}<small>of {{ t.faults }}</small></div><div class="l">injected faults found</div><div class="vs">a simple script finds {{ n.found }}</div></div>
+  <div class="card kpi"><div class="v">{{ t.false_alarms }}<small>of {{ t.findings }}</small></div><div class="l">findings are false alarms</div><div class="vs">a simple script raises {{ n.false_alarms }} of {{ n.findings }}</div></div>
+  <div class="card kpi"><div class="v">{{ t.false_per_1000_frames }}</div><div class="l">false alarms per 1 000 frames</div><div class="vs">a simple script: {{ n.false_per_1000_frames }}</div></div>
+  <div class="card kpi"><div class="v">{{ r.frames | num }}</div><div class="l">frames in {{ r.datasets }} datasets</div><div class="vs">{{ r.detectors.clean.datasets }} of them without faults: {{ r.detectors.clean.findings }} findings</div></div>
+</div>
+<section><h2>Precision and recall by kind</h2><p class="sub">Dots are the measurements, whiskers the 95% Wilson intervals. Grey bars: the simple script on the same data.</p>
+<div class="card">
+  {% set kinds = r.detectors.by_kind %}{% set rh = 34 %}{% set H = kinds | length * rh + 40 %}
+  <div class="scrollx w86" tabindex="0" role="region" aria-label="Recall and precision"><svg class="chart" viewBox="0 0 980 {{ H }}" role="img" aria-label="Recall and precision of every detector with intervals">
+    {% for col, x0, title in (('recall', 168, 'Recall, %'), ('precision', 590, 'Precision, %')) %}
+    {% for v in (0, 25, 50, 75, 100) %}<line class="grid-l" x1="{{ x0 + v * 3.6 }}" x2="{{ x0 + v * 3.6 }}" y1="4" y2="{{ H - 34 }}"/><text x="{{ x0 + v * 3.6 }}" y="{{ H - 20 }}" text-anchor="middle">{{ v }}</text>{% endfor %}
+    <text x="{{ x0 + 180 }}" y="{{ H - 3 }}" text-anchor="middle">{{ title }}</text>
+    {% for k, d in kinds.items() %}{% set y = loop.index0 * rh + 8 %}
+      {% if col == 'recall' %}<text class="lbl" x="0" y="{{ y + 14 }}">{{ KINDS[k] }}</text>{% endif %}
+      {% set nv = r.naive.by_kind[k][col] %}{% if nv is not none %}<rect class="b-naive" x="{{ x0 }}" y="{{ y + 4 }}" width="{{ '%.1f' % (nv * 360) }}" height="12" rx="2"><title>simple script {{ nv | pct }}</title></rect>{% endif %}
+      {% if d[col] is not none %}{% set ci = d[col ~ '_ci'] %}<line class="whisk" x1="{{ '%.1f' % (x0 + ci[0] * 360) }}" x2="{{ '%.1f' % (x0 + ci[1] * 360) }}" y1="{{ y + 10 }}" y2="{{ y + 10 }}"/><circle class="dot s0" cx="{{ '%.1f' % (x0 + d[col] * 360) }}" cy="{{ y + 10 }}" r="5"><title>{{ d[col] | pct }}</title></circle>{% endif %}
+    {% endfor %}{% endfor %}
+  </svg></div>
+  <div class="legend"><span><i class="s0"></i>detectors</span><span><i class="naive"></i>simple script</span></div>
+</div></section>
+<section><h2>The counts</h2><p class="sub">From <code>evals/results/latest.json</code>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Counts"><table><thead><tr><th>Kind</th><th class="n">Faults found</th><th class="n">Findings right</th><th class="n">False alarms</th><th class="n">of them next to another fault</th><th class="n">Simple script: found</th><th class="n">Simple script: false</th></tr></thead><tbody>
+{% for k, d in kinds.items() %}<tr><td>{{ KINDS[k] }}</td><td class="n">{{ d.found }} of {{ d.faults }}</td><td class="n">{{ d.right }} of {{ d.findings }}</td><td class="n">{{ d.false_alarms }}</td><td class="n">{{ d.false_near_other_fault }}</td><td class="n">{{ r.naive.by_kind[k].found }} of {{ d.faults }}</td><td class="n">{{ r.naive.by_kind[k].false_alarms }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+<div class="grid g2">
+<section><h2>Situations that only look like faults</h2><p class="sub">How often each drew at least one false alarm of a related kind.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Hard negatives"><table><thead><tr><th>Situation</th><th class="n">Detectors</th><th class="n">Simple script</th></tr></thead><tbody>
+{% for k, d in r.detectors.hard_negatives.items() %}<tr><td>{{ k | replace('_', ' ') }}</td><td class="n">{{ d.with_false_alarm }} of {{ d.cases }}</td><td class="n">{{ r.naive.hard_negatives[k].with_false_alarm }} of {{ d.cases }}</td></tr>{% endfor %}</tbody></table></div></section>
+<section><h2>What the confidence means</h2><p class="sub">Findings of each confidence that were right.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Confidence"><table><thead><tr><th>Confidence</th><th>Right</th><th class="n">Count</th></tr></thead><tbody>
+{% for k, d in r.detectors.by_confidence.items() %}<tr><td>{{ m.conf(k) }}</td><td>{{ m.rate(d.right / (d.right + d.wrong) if d.right + d.wrong else none) }}</td><td class="n">{{ d.right }} of {{ d.right + d.wrong }}</td></tr>{% endfor %}</tbody></table></div>
+{% if sim %}<h2 class="gap-top">A simulated month</h2><p class="sub">{{ sim.summary }}</p>{% endif %}</section>
+</div>
+{% else %}<div class="card">{{ m.empty('The results file is not here. Run python -m trackcheck.evals.', 'flask', '/', 'Overview') }}</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,1742 @@
+{
+ "measured": "2026-11-26",
+ "bugs_injected": 289,
+ "caught": 289,
+ "rule": "caught means: the named test, run alone, is reported as failed",
+ "results": [
+  {
+   "bug": "Canonical data may hold a float",
+   "file": "src/trackcheck/model.py",
+   "caught": true,
+   "test": "model::test_canonical_json_is_one_way_and_refuses_floats"
+  },
+  {
+   "bug": "Identifiers forget where one part ends",
+   "file": "src/trackcheck/model.py",
+   "caught": true,
+   "test": "model::test_short_id_does_not_confuse_parts"
+  },
+  {
+   "bug": "Coordinates are cut instead of rounded",
+   "file": "src/trackcheck/model.py",
+   "caught": true,
+   "test": "model::test_to_units_rounds_half_to_even_and_never_drifts"
+  },
+  {
+   "bug": "The order of records in a file changes the version",
+   "file": "src/trackcheck/model.py",
+   "caught": true,
+   "test": "dataset::test_order_of_records_in_a_file_does_not_matter"
+  },
+  {
+   "bug": "A moved box keeps its old mask",
+   "file": "src/trackcheck/model.py",
+   "caught": true,
+   "test": "edits::test_set_box_replaces_or_adds_and_drops_the_mask"
+  },
+  {
+   "bug": "Frame times accumulate rounding",
+   "file": "src/trackcheck/formats/tables.py",
+   "caught": true,
+   "test": "model::test_frame_times_never_accumulate_error"
+  },
+  {
+   "bug": "Time may stand still in the frame table",
+   "file": "src/trackcheck/formats/tables.py",
+   "caught": true,
+   "test": "formats::test_frame_table_refuses"
+  },
+  {
+   "bug": "MOT boxes are read as 0-based",
+   "file": "src/trackcheck/formats/mot.py",
+   "caught": true,
+   "test": "formats::test_mot_round_trip"
+  },
+  {
+   "bug": "MOT frames are read as 0-based",
+   "file": "src/trackcheck/formats/mot.py",
+   "caught": true,
+   "test": "formats::test_mot_round_trip"
+  },
+  {
+   "bug": "Tracker results pass as ground truth",
+   "file": "src/trackcheck/formats/mot.py",
+   "caught": true,
+   "test": "formats::test_mot_says_what_is_wrong_and_where"
+  },
+  {
+   "bug": "XML entities are expanded",
+   "file": "src/trackcheck/formats/cvat_xml.py",
+   "caught": true,
+   "test": "formats::test_cvat_refuses_hostile_or_foreign_xml"
+  },
+  {
+   "bug": "Unknown CVAT shapes are dropped silently",
+   "file": "src/trackcheck/formats/cvat_xml.py",
+   "caught": true,
+   "test": "formats::test_cvat_refuses"
+  },
+  {
+   "bug": "Rotated boxes are read as upright",
+   "file": "src/trackcheck/formats/cvat_xml.py",
+   "caught": true,
+   "test": "formats::test_cvat_refuses"
+  },
+  {
+   "bug": "COCO references are not checked",
+   "file": "src/trackcheck/formats/coco.py",
+   "caught": true,
+   "test": "formats::test_coco_refuses"
+  },
+  {
+   "bug": "Packed masks lose their sign",
+   "file": "src/trackcheck/formats/rle.py",
+   "caught": true,
+   "test": "rle::test_packed_counts_round_trip"
+  },
+  {
+   "bug": "Masks are read row by row everywhere",
+   "file": "src/trackcheck/formats/rle.py",
+   "caught": true,
+   "test": "rle::test_masks_round_trip"
+  },
+  {
+   "bug": "A manifest may name files outside its folder",
+   "file": "src/trackcheck/dataset.py",
+   "caught": true,
+   "test": "dataset::test_the_manifest_is_strict"
+  },
+  {
+   "bug": "Unknown manifest fields are ignored",
+   "file": "src/trackcheck/dataset.py",
+   "caught": true,
+   "test": "dataset::test_the_manifest_is_strict"
+  },
+  {
+   "bug": "An image bomb is unpacked",
+   "file": "src/trackcheck/media.py",
+   "caught": true,
+   "test": "dataset::test_a_small_file_that_unpacks_into_a_huge_one_is_refused"
+  },
+  {
+   "bug": "A video is never rewound",
+   "file": "src/trackcheck/media.py",
+   "caught": true,
+   "test": "dataset::test_video_frames_are_read_in_order_and_backwards"
+  },
+  {
+   "bug": "A late frame rate change is a lost frame",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "detect::test_one_long_interval_between_two_frame_rates_is_left_open"
+  },
+  {
+   "bug": "Pictures are not compared with the frame table",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "detect::test_row_without_a_picture_and_labels_beyond_the_clip"
+  },
+  {
+   "bug": "A small clock difference is reported",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "detect::test_a_frame_of_difference_is_left_alone_even_when_it_could_be_measured"
+  },
+  {
+   "bug": "Gaps are filled by frame number, not by time",
+   "file": "src/trackcheck/detect/context.py",
+   "caught": true,
+   "test": "detect::test_context_interpolates_in_time_not_in_frame_numbers"
+  },
+  {
+   "bug": "Rounding at the edge is a fault",
+   "file": "src/trackcheck/detect/content.py",
+   "caught": true,
+   "test": "detect::test_rounding_at_the_edge_is_not_a_fault"
+  },
+  {
+   "bug": "The size of a mask is not checked",
+   "file": "src/trackcheck/detect/content.py",
+   "caught": true,
+   "test": "detect::test_masks"
+  },
+  {
+   "bug": "The declared mask area is not checked",
+   "file": "src/trackcheck/detect/content.py",
+   "caught": true,
+   "test": "detect::test_masks"
+  },
+  {
+   "bug": "A minority decides what a category id means",
+   "file": "src/trackcheck/detect/content.py",
+   "caught": true,
+   "test": "detect::test_category_ids_that_change_meaning"
+  },
+  {
+   "bug": "Assignment ignores the potentials (greedy)",
+   "file": "src/trackcheck/detect/assign.py",
+   "caught": true,
+   "test": "model::test_assignment_is_optimal"
+  },
+  {
+   "bug": "One bad operation does not stop the others",
+   "file": "src/trackcheck/edits.py",
+   "caught": true,
+   "test": "edits::test_operations_that_do_not_fit"
+  },
+  {
+   "bug": "A correction changes the version it starts from",
+   "file": "src/trackcheck/edits.py",
+   "caught": true,
+   "test": "edits::test_set_box_replaces_or_adds_and_drops_the_mask"
+  },
+  {
+   "bug": "A box may be set outside the picture",
+   "file": "src/trackcheck/edits.py",
+   "caught": true,
+   "test": "edits::test_operations_that_do_not_fit"
+  },
+  {
+   "bug": "Moving a clip leaves its recording behind",
+   "file": "src/trackcheck/edits.py",
+   "caught": true,
+   "test": "edits::test_shift_adds_up_and_moving_a_clip_moves_its_recording"
+  },
+  {
+   "bug": "Objects are not checked when read",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "store::test_objects_are_named_by_content_and_checked_when_read"
+  },
+  {
+   "bug": "A deleted log row is not noticed",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "store::test_logs_cannot_be_changed_and_a_forged_row_is_found"
+  },
+  {
+   "bug": "Log rows can be changed",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "store::test_logs_cannot_be_changed_and_a_forged_row_is_found"
+  },
+  {
+   "bug": "A viewer may decide",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "store::test_a_decision_needs_role_reason_and_current_version"
+  },
+  {
+   "bug": "A reviewer may publish",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "store::test_publish_fixes_findings_and_keeps_rejections"
+  },
+  {
+   "bug": "A decision needs no reason",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "store::test_a_decision_needs_role_reason_and_current_version"
+  },
+  {
+   "bug": "The second of two decisions wins silently",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "store::test_two_people_at_once_the_second_is_told"
+  },
+  {
+   "bug": "A fix may touch any clip",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "store::test_a_fix_may_only_touch_the_clip_of_its_finding"
+  },
+  {
+   "bug": "A published decision can be undone",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "store::test_a_fix_that_did_not_help_comes_back"
+  },
+  {
+   "bug": "Publishing from an old page overwrites a newer version",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "store::test_two_stewards_publish_at_the_same_moment"
+  },
+  {
+   "bug": "Rebuild always says the same",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "store::test_rebuild_notices_a_version_that_is_not_what_its_operation_gives"
+  },
+  {
+   "bug": "Access tokens are stored readable",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "store::test_users_tokens_and_sessions"
+  },
+  {
+   "bug": "A disabled user stays signed in",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "store::test_a_user_switched_off_by_hand_has_no_session"
+  },
+  {
+   "bug": "A session never ends",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "store::test_users_tokens_and_sessions"
+  },
+  {
+   "bug": "Exports carry the time of day",
+   "file": "src/trackcheck/export.py",
+   "caught": true,
+   "test": "store::test_export_is_byte_identical_complete_and_reads_back"
+  },
+  {
+   "bug": "The export forgets the accepted clock shift",
+   "file": "src/trackcheck/export.py",
+   "caught": true,
+   "test": "store::test_export_writes_an_accepted_clock_shift_into_the_times"
+  },
+  {
+   "bug": "The model sees names",
+   "file": "src/trackcheck/advice.py",
+   "caught": true,
+   "test": "assist::test_the_model_sees_no_names"
+  },
+  {
+   "bug": "A model answer needs no true quote",
+   "file": "src/trackcheck/advice.py",
+   "caught": true,
+   "test": "assist::test_answers_without_a_true_quote_are_dropped"
+  },
+  {
+   "bug": "The spend cap is not kept",
+   "file": "src/trackcheck/advice.py",
+   "caught": true,
+   "test": "assist::test_money_and_failures_stop_the_run"
+  },
+  {
+   "bug": "An unreliable optical flow is offered first",
+   "file": "src/trackcheck/assist.py",
+   "caught": true,
+   "test": "assist::test_a_flow_that_does_not_arrive_is_offered_last_and_marked"
+  },
+  {
+   "bug": "The CVAT token is sent without encryption",
+   "file": "src/trackcheck/cvat_client.py",
+   "caught": true,
+   "test": "cvat_client::test_addresses_that_would_leak_the_token"
+  },
+  {
+   "bug": "Pictures go to every role",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "web::test_each_role_gets_what_it_may"
+  },
+  {
+   "bug": "Pictures are not logged",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "web::test_every_picture_is_logged_with_who_and_which"
+  },
+  {
+   "bug": "Uploads have no limit when the length is not declared",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "web::test_bodies_over_the_limit_are_refused_declared_or_not"
+  },
+  {
+   "bug": "Pages may run scripts",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "web::test_every_page_has_the_headers_and_no_script"
+  },
+  {
+   "bug": "Only one finding can find a fault, however many it names",
+   "file": "src/trackcheck/evals.py",
+   "caught": true,
+   "test": "synth_evals::test_detectors_find_most_and_beat_the_naive_script"
+  },
+  {
+   "bug": "A dataset that is refused is left out of the score",
+   "file": "src/trackcheck/evals.py",
+   "caught": true,
+   "test": "synth_evals::test_an_outside_folder_is_scored"
+  },
+  {
+   "bug": "A polygon may cross itself",
+   "file": "src/trackcheck/formats/rle.py",
+   "caught": true,
+   "test": "audit_formats::test_m3_an_outline_that_goes_through_itself_in_a_corner"
+  },
+  {
+   "bug": "An outline may pass through itself in a corner",
+   "file": "src/trackcheck/formats/rle.py",
+   "caught": true,
+   "test": "audit_formats::test_m3_an_outline_that_goes_through_itself_in_a_corner"
+  },
+  {
+   "bug": "A corner on an edge is not looked at",
+   "file": "src/trackcheck/formats/rle.py",
+   "caught": true,
+   "test": "audit_formats::test_m3_an_outline_that_goes_through_itself_in_a_corner"
+  },
+  {
+   "bug": "The box of a mask ignores runs over several columns",
+   "file": "src/trackcheck/formats/rle.py",
+   "caught": true,
+   "test": "audit_formats::test_bounds_of_a_mask_come_out_of_its_runs"
+  },
+  {
+   "bug": "A mask of another size is decoded first",
+   "file": "src/trackcheck/detect/content.py",
+   "caught": true,
+   "test": "audit_formats::test_h7_masks_far_larger_than_the_picture_are_not_decoded"
+  },
+  {
+   "bug": "Polygons are checked without a budget",
+   "file": "src/trackcheck/detect/content.py",
+   "caught": true,
+   "test": "audit_formats::test_h7_large_polygons_are_checked_within_a_budget"
+  },
+  {
+   "bug": "Findings of one kind are listed without end",
+   "file": "src/trackcheck/detect/context.py",
+   "caught": true,
+   "test": "audit_formats::test_h7_one_kind_of_finding_is_listed_only_so_often"
+  },
+  {
+   "bug": "Hundreds of boxes are compared with each other",
+   "file": "src/trackcheck/detect/context.py",
+   "caught": true,
+   "test": "audit_formats::test_h7_hundreds_of_boxes_by_two_annotators_in_one_frame"
+  },
+  {
+   "bug": "Frame numbers have no limit",
+   "file": "src/trackcheck/formats/__init__.py",
+   "caught": true,
+   "test": "audit_formats::test_c1_frame_numbers_beyond_any_clip_are_refused"
+  },
+  {
+   "bug": "The frames of a hole are counted, not looked up",
+   "file": "src/trackcheck/detect/context.py",
+   "caught": true,
+   "test": "audit_formats::test_c1_the_time_of_the_checks_does_not_depend_on_frame_numbers"
+  },
+  {
+   "bug": "The timeline links to every fifth frame number",
+   "file": "src/trackcheck/views.py",
+   "caught": true,
+   "test": "audit_formats::test_m13_the_timeline_of_a_clip_with_far_frames_stays_small"
+  },
+  {
+   "bug": "Numbers may be written in any way Python reads",
+   "file": "src/trackcheck/model.py",
+   "caught": true,
+   "test": "audit_formats::test_h5_m3_only_ordinary_numbers_are_numbers"
+  },
+  {
+   "bug": "A JSON key may be there twice",
+   "file": "src/trackcheck/model.py",
+   "caught": true,
+   "test": "audit_formats::test_h5_m3_json_is_read_strictly"
+  },
+  {
+   "bug": "NaN is a number in JSON",
+   "file": "src/trackcheck/model.py",
+   "caught": true,
+   "test": "audit_formats::test_h5_m3_json_is_read_strictly"
+  },
+  {
+   "bug": "A lone surrogate passes the reader",
+   "file": "src/trackcheck/model.py",
+   "caught": true,
+   "test": "audit_formats::test_h5_m3_json_is_read_strictly"
+  },
+  {
+   "bug": "A frame number is the last nine digits",
+   "file": "src/trackcheck/formats/coco.py",
+   "caught": true,
+   "test": "audit_formats::test_m3_a_frame_number_is_the_whole_number"
+  },
+  {
+   "bug": "A picture number is the last nine digits",
+   "file": "src/trackcheck/media.py",
+   "caught": true,
+   "test": "audit_formats::test_m3_a_picture_whose_number_is_too_long_is_refused"
+  },
+  {
+   "bug": "A name may end with a line break",
+   "file": "src/trackcheck/dataset.py",
+   "caught": true,
+   "test": "audit_formats::test_h5_annotation_entries_of_wrong_types"
+  },
+  {
+   "bug": "Pat and pat are two people in a manifest",
+   "file": "src/trackcheck/dataset.py",
+   "caught": true,
+   "test": "audit_formats::test_h5_annotation_entries_of_wrong_types"
+  },
+  {
+   "bug": "COCO ids 1 and '1' become one object",
+   "file": "src/trackcheck/formats/coco.py",
+   "caught": true,
+   "test": "audit_formats::test_m2_ids_that_only_look_alike_stay_apart"
+  },
+  {
+   "bug": "Two COCO annotations may have one id",
+   "file": "src/trackcheck/formats/coco.py",
+   "caught": true,
+   "test": "audit_formats::test_m2_ids_that_only_look_alike_stay_apart"
+  },
+  {
+   "bug": "COCO category ids are renumbered on export",
+   "file": "src/trackcheck/formats/coco.py",
+   "caught": true,
+   "test": "audit_formats::test_m2_coco_goes_round_with_everything_it_said"
+  },
+  {
+   "bug": "COCO image ids are renumbered on export",
+   "file": "src/trackcheck/formats/coco.py",
+   "caught": true,
+   "test": "audit_formats::test_m2_coco_goes_round_with_everything_it_said"
+  },
+  {
+   "bug": "COCO score and crowd flag are dropped",
+   "file": "src/trackcheck/formats/coco.py",
+   "caught": true,
+   "test": "audit_formats::test_m2_coco_goes_round_with_everything_it_said"
+  },
+  {
+   "bug": "COCO attribute types are lost",
+   "file": "src/trackcheck/formats/coco.py",
+   "caught": true,
+   "test": "audit_formats::test_m2_coco_goes_round_with_everything_it_said"
+  },
+  {
+   "bug": "COCO area is not exported",
+   "file": "src/trackcheck/formats/coco.py",
+   "caught": true,
+   "test": "audit_formats::test_m2_coco_goes_round_with_everything_it_said"
+  },
+  {
+   "bug": "A label beyond the clip is left out of a COCO export",
+   "file": "src/trackcheck/formats/coco.py",
+   "caught": true,
+   "test": "audit_formats::test_m2_a_label_of_a_frame_the_clip_does_not_have_is_exported_too"
+  },
+  {
+   "bug": "Different ids get one number on export",
+   "file": "src/trackcheck/formats/__init__.py",
+   "caught": true,
+   "test": "audit_formats::test_m2_ids_that_only_look_alike_stay_apart"
+  },
+  {
+   "bug": "An attribute can write a MOT row",
+   "file": "src/trackcheck/formats/mot.py",
+   "caught": true,
+   "test": "audit_formats::test_m2_an_attribute_called_visibility_cannot_write_rows"
+  },
+  {
+   "bug": "A line break in a label reaches labels.txt",
+   "file": "src/trackcheck/formats/mot.py",
+   "caught": true,
+   "test": "audit_formats::test_m2_a_label_labels_txt_cannot_hold_is_not_written"
+  },
+  {
+   "bug": "XML is written with characters it cannot hold",
+   "file": "src/trackcheck/formats/cvat_xml.py",
+   "caught": true,
+   "test": "audit_formats::test_m2_a_label_labels_txt_cannot_hold_is_not_written"
+  },
+  {
+   "bug": "Only the first polygon of an object is written to CVAT",
+   "file": "src/trackcheck/formats/cvat_xml.py",
+   "caught": true,
+   "test": "audit_formats::test_m2_polygons_one_format_has_no_word_for"
+  },
+  {
+   "bug": "What CVAT says besides is dropped",
+   "file": "src/trackcheck/formats/cvat_xml.py",
+   "caught": true,
+   "test": "audit_formats::test_m3_what_a_cvat_file_says_besides_is_kept_and_mentioned"
+  },
+  {
+   "bug": "COCO masks are dropped in a CVAT export",
+   "file": "src/trackcheck/formats/cvat_xml.py",
+   "caught": true,
+   "test": "audit_formats::test_m2_masks_go_from_one_format_to_the_other_pixel_by_pixel"
+  },
+  {
+   "bug": "Losses are not listed in the export",
+   "file": "src/trackcheck/export.py",
+   "caught": true,
+   "test": "audit_store::test_m2_what_a_format_cannot_hold_is_listed_in_the_export"
+  },
+  {
+   "bug": "The export shows decisions made after the version",
+   "file": "src/trackcheck/export.py",
+   "caught": true,
+   "test": "audit_store::test_m1_the_export_of_a_version_never_changes"
+  },
+  {
+   "bug": "Media left out of SHA256SUMS",
+   "file": "src/trackcheck/export.py",
+   "caught": true,
+   "test": "store::test_export_is_byte_identical_complete_and_reads_back"
+  },
+  {
+   "bug": "Pictures of another size are decoded",
+   "file": "src/trackcheck/media.py",
+   "caught": true,
+   "test": "audit_formats::test_h4_a_truncated_picture_and_one_of_another_size"
+  },
+  {
+   "bug": "Unreadable pictures are not reported",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "audit_formats::test_h4_every_picture_is_decoded_once"
+  },
+  {
+   "bug": "A damaged zip entry stops everything",
+   "file": "src/trackcheck/media.py",
+   "caught": true,
+   "test": "audit_formats::test_h4_compressed_data_that_is_damaged"
+  },
+  {
+   "bug": "An encrypted zip is not recognised",
+   "file": "src/trackcheck/media.py",
+   "caught": true,
+   "test": "audit_formats::test_h5_an_encrypted_zip_is_said_to_be_one"
+  },
+  {
+   "bug": "The picture cache has no end",
+   "file": "src/trackcheck/media.py",
+   "caught": true,
+   "test": "dataset::test_the_picture_cache_stays_within_its_bytes"
+  },
+  {
+   "bug": "Labels one frame beyond the clip are not reported",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "audit_store::test_c5_labels_beyond_the_last_frame_are_reported"
+  },
+  {
+   "bug": "A label inside a hole of the numbers is reported twice",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "audit_store::test_c5_a_label_inside_a_hole_of_the_frame_numbers_is_one_finding"
+  },
+  {
+   "bug": "A periodic movement is trusted",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "detect::test_still_and_periodic_movement_cannot_be_compared"
+  },
+  {
+   "bug": "A drifting clock gets a shift",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "witness::test_a_clock_that_runs_faster_is_a_drift_and_gets_no_shift"
+  },
+  {
+   "bug": "Every clock drifts",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "witness::test_a_clock_that_is_off_by_a_constant_gets_a_shift"
+  },
+  {
+   "bug": "The clock shift points the wrong way",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "witness::test_a_clock_that_is_off_by_a_constant_gets_a_shift"
+  },
+  {
+   "bug": "An accepted clock shift is forgotten",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "detect::test_an_accepted_shift_is_applied_before_the_check"
+  },
+  {
+   "bug": "Arms that disagree still accuse the clock",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "witness::test_arms_that_disagree_about_one_clock_accuse_nobody"
+  },
+  {
+   "bug": "A recording of weeks fills the memory",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "witness::test_a_recording_of_weeks_does_not_fill_the_memory"
+  },
+  {
+   "bug": "Every hole is a gap, the pictures are not asked",
+   "file": "src/trackcheck/detect/holes.py",
+   "caught": true,
+   "test": "witness::test_a_cover_that_comes_and_goes_explains_a_hole"
+  },
+  {
+   "bug": "A hole the pictures cannot judge is a gap",
+   "file": "src/trackcheck/detect/holes.py",
+   "caught": true,
+   "test": "witness::test_a_tool_that_stays_is_judged_by_what_changed"
+  },
+  {
+   "bug": "An outside marker says nothing",
+   "file": "src/trackcheck/detect/holes.py",
+   "caught": true,
+   "test": "witness::test_a_hole_the_file_marks_is_only_contradicted_by_plain_pictures"
+  },
+  {
+   "bug": "A cover in the picture counts as the tool",
+   "file": "src/trackcheck/detect/presence.py",
+   "caught": true,
+   "test": "witness::test_a_cover_that_comes_and_goes_explains_a_hole"
+  },
+  {
+   "bug": "The scene is taken from frames that show a tool there",
+   "file": "src/trackcheck/detect/presence.py",
+   "caught": true,
+   "test": "witness::test_a_place_where_another_tool_lay_is_not_the_empty_scene"
+  },
+  {
+   "bug": "Another tool in the place counts as this one",
+   "file": "src/trackcheck/detect/presence.py",
+   "caught": true,
+   "test": "witness::test_the_witness_says_when_it_cannot_know"
+  },
+  {
+   "bug": "The second witness trusts a tool that never moves",
+   "file": "src/trackcheck/detect/centred.py",
+   "caught": true,
+   "test": "witness::test_the_second_witness_follows_the_box_not_the_table"
+  },
+  {
+   "bug": "The second witness keeps the table",
+   "file": "src/trackcheck/detect/centred.py",
+   "caught": true,
+   "test": "witness::test_the_second_witness_follows_the_box_not_the_table"
+  },
+  {
+   "bug": "Camera movement is not evened out",
+   "file": "src/trackcheck/detect/pixels.py",
+   "caught": true,
+   "test": "witness::test_a_camera_that_shakes_and_light_that_changes"
+  },
+  {
+   "bug": "Labelled tools move the scene",
+   "file": "src/trackcheck/detect/pixels.py",
+   "caught": true,
+   "test": "witness::test_a_fixed_camera_is_not_said_to_move"
+  },
+  {
+   "bug": "A few late frames are missing labels",
+   "file": "src/trackcheck/detect/holes.py",
+   "caught": true,
+   "test": "witness::test_labels_that_start_late_or_end_early"
+  },
+  {
+   "bug": "The end of a clip is not looked at",
+   "file": "src/trackcheck/detect/holes.py",
+   "caught": true,
+   "test": "witness::test_labels_that_start_late_or_end_early"
+  },
+  {
+   "bug": "A long absence is a gap",
+   "file": "src/trackcheck/detect/holes.py",
+   "caught": true,
+   "test": "witness::test_a_long_absence_is_a_new_appearance"
+  },
+  {
+   "bug": "A bend is only looked for on the straight line",
+   "file": "src/trackcheck/detect/holes.py",
+   "caught": true,
+   "test": "witness::test_a_short_hole_on_a_bend_is_seen_where_the_movement_leads"
+  },
+  {
+   "bug": "A jump the pictures show is left alone",
+   "file": "src/trackcheck/detect/jumps.py",
+   "caught": true,
+   "test": "witness::test_a_box_that_is_away_for_up_to_eight_frames"
+  },
+  {
+   "bug": "Only a frame or two can be a jump",
+   "file": "src/trackcheck/detect/jumps.py",
+   "caught": true,
+   "test": "witness::test_a_box_that_is_away_for_up_to_eight_frames"
+  },
+  {
+   "bug": "Crossing tools exchange ids whatever the pictures say",
+   "file": "src/trackcheck/detect/identity.py",
+   "caught": true,
+   "test": "detect::test_two_tools_that_really_change_places_keep_their_identities"
+  },
+  {
+   "bug": "Colours at a crossing are not compared",
+   "file": "src/trackcheck/detect/identity.py",
+   "caught": true,
+   "test": "detect::test_switch_at_a_crossing_is_seen_in_the_colours"
+  },
+  {
+   "bug": "Every crossing is an exchange",
+   "file": "src/trackcheck/detect/identity.py",
+   "caught": true,
+   "test": "detect::test_crossing_paths_without_a_switch_are_left_alone"
+  },
+  {
+   "bug": "A tool in another's place is the same tool",
+   "file": "src/trackcheck/detect/identity.py",
+   "caught": true,
+   "test": "detect::test_another_tool_taking_the_place_is_not_a_switch"
+  },
+  {
+   "bug": "Tools side by side are duplicates",
+   "file": "src/trackcheck/detect/identity.py",
+   "caught": true,
+   "test": "detect::test_one_object_under_two_ids_and_two_objects_side_by_side"
+  },
+  {
+   "bug": "A habit about hidden tools is a disagreement",
+   "file": "src/trackcheck/detect/pairs.py",
+   "caught": true,
+   "test": "detect::test_hidden_boxes_one_keeps_and_the_other_drops_are_a_habit"
+  },
+  {
+   "bug": "A gap is reported again as a disagreement",
+   "file": "src/trackcheck/detect/pairs.py",
+   "caught": true,
+   "test": "detect::test_a_hole_that_is_already_a_gap_is_not_a_disagreement_too"
+  },
+  {
+   "bug": "Values of attributes are not compared",
+   "file": "src/trackcheck/detect/pairs.py",
+   "caught": true,
+   "test": "witness::test_two_values_of_one_attribute_are_a_disagreement"
+  },
+  {
+   "bug": "A value typed a little later is a disagreement",
+   "file": "src/trackcheck/detect/pairs.py",
+   "caught": true,
+   "test": "witness::test_two_values_of_one_attribute_are_a_disagreement"
+  },
+  {
+   "bug": "Attribute names are not compared with the schema",
+   "file": "src/trackcheck/detect/content.py",
+   "caught": true,
+   "test": "witness::test_an_attribute_the_schema_does_not_know"
+  },
+  {
+   "bug": "The same room is a leak",
+   "file": "src/trackcheck/detect/leaks.py",
+   "caught": true,
+   "test": "witness::test_two_recordings_of_one_bench_are_not_a_copy"
+  },
+  {
+   "bug": "A leak is only seen without a time shift",
+   "file": "src/trackcheck/detect/leaks.py",
+   "caught": true,
+   "test": "witness::test_a_copy_is_recognised_by_its_movement"
+  },
+  {
+   "bug": "A thinned-out copy is not a leak",
+   "file": "src/trackcheck/detect/leaks.py",
+   "caught": true,
+   "test": "witness::test_a_copy_is_recognised_by_its_movement"
+  },
+  {
+   "bug": "A mirrored copy is not a leak",
+   "file": "src/trackcheck/detect/leaks.py",
+   "caught": true,
+   "test": "witness::test_a_copy_is_recognised_by_its_movement"
+  },
+  {
+   "bug": "Two names of one file are two files",
+   "file": "src/trackcheck/dataset.py",
+   "caught": true,
+   "test": "audit_formats::test_m4_the_same_media_under_two_names_is_a_leak_for_check_and_for_the_store"
+  },
+  {
+   "bug": "The log is not chained",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "store::test_logs_cannot_be_changed_and_a_forged_row_is_found"
+  },
+  {
+   "bug": "The log key is not used",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_h3_a_rewritten_chain_needs_the_key"
+  },
+  {
+   "bug": "An anchor is not compared",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_h3_an_anchor_kept_elsewhere_shows_a_rewritten_chain"
+  },
+  {
+   "bug": "A row can be replaced",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_h3_a_row_cannot_be_replaced"
+  },
+  {
+   "bug": "A head can be moved back",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_h3_a_row_cannot_be_replaced"
+  },
+  {
+   "bug": "Changed decision and version rows are not noticed",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_h3_a_changed_table_is_found"
+  },
+  {
+   "bug": "Rows nobody logged are not noticed",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_h3_a_changed_table_is_found"
+  },
+  {
+   "bug": "Verify does not read the source files",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_h3_verify_reads_what_a_version_was_made_from"
+  },
+  {
+   "bug": "Verify skips media and source files",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_h3_verify_reads_what_a_version_was_made_from"
+  },
+  {
+   "bug": "A decision outlives its data",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_c2_a_correction_is_not_put_on_data_imported_since"
+  },
+  {
+   "bug": "A correction is applied to other data than it was made for",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_c2_data_that_changed_under_an_accepted_fix_blocks_it_at_publication"
+  },
+  {
+   "bug": "A decision taken back meanwhile is published",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_c3_a_decision_taken_back_while_the_version_is_made_is_not_published"
+  },
+  {
+   "bug": "The subject forgets the records",
+   "file": "src/trackcheck/subject.py",
+   "caught": true,
+   "test": "audit_store::test_h6_a_rejection_is_about_the_records_it_was_made_on"
+  },
+  {
+   "bug": "Operations run in the order they were accepted",
+   "file": "src/trackcheck/edits.py",
+   "caught": true,
+   "test": "audit_store::test_c4_a_box_goes_to_the_tool_it_was_drawn_for_when_ids_are_exchanged_too"
+  },
+  {
+   "bug": "Corrections that contradict each other are merged",
+   "file": "src/trackcheck/edits.py",
+   "caught": true,
+   "test": "audit_store::test_c4_corrections_that_want_different_things_of_one_place_are_not_merged"
+  },
+  {
+   "bug": "People decide about their own annotation",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_h2_neither_side_of_a_disagreement_decides_it"
+  },
+  {
+   "bug": "The other side of a disagreement decides",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_h2_neither_side_of_a_disagreement_decides_it"
+  },
+  {
+   "bug": "A fix may change one's own layer",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_h2_a_fix_may_not_change_the_deciders_own_layer"
+  },
+  {
+   "bug": "Capital letters make another person",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_h2_names_that_only_look_different_are_refused"
+  },
+  {
+   "bug": "A stale page may decide",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_a_decision_needs_the_version_it_was_made_on"
+  },
+  {
+   "bug": "An upload is kept before it is known to be new",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_h8_a_refused_upload_leaves_no_file"
+  },
+  {
+   "bug": "A copy may grow without end",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_h8_a_copy_may_only_grow_so_far"
+  },
+  {
+   "bug": "Objects are not flushed to the disk",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_objects_reach_the_disk_before_they_get_their_name"
+  },
+  {
+   "bug": "Objects are written in place, not renamed",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_objects_reach_the_disk_before_they_get_their_name"
+  },
+  {
+   "bug": "A disabled user keeps the sessions",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit_store::test_a_disabled_user_has_no_session_left"
+  },
+  {
+   "bug": "A refused form makes a private copy",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit_web::test_h1_refused_posts_push_nobody_out"
+  },
+  {
+   "bug": "Forms need no token",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit_web::test_writing_needs_the_form_token"
+  },
+  {
+   "bug": "Every visitor has the same token",
+   "file": "src/trackcheck/demo.py",
+   "caught": true,
+   "test": "audit_web::test_each_visitor_has_a_token_of_their_own"
+  },
+  {
+   "bug": "The demo's reset needs no token",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit_web::test_the_demos_reset_needs_the_form_token"
+  },
+  {
+   "bug": "An export needs no token",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit_web::test_writing_needs_the_form_token"
+  },
+  {
+   "bug": "A publication needs no token",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit_web::test_writing_needs_the_form_token"
+  },
+  {
+   "bug": "An upload needs no token",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit_web::test_writing_needs_the_form_token"
+  },
+  {
+   "bug": "Signing out needs no token",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit_web::test_signing_out_needs_the_form_token"
+  },
+  {
+   "bug": "A working visitor is pushed out",
+   "file": "src/trackcheck/demo.py",
+   "caught": true,
+   "test": "audit_web::test_h1_a_visitor_at_work_is_not_pushed_out_by_new_ones"
+  },
+  {
+   "bug": "A store is closed under a request",
+   "file": "src/trackcheck/demo.py",
+   "caught": true,
+   "test": "audit_web::test_h1_a_store_in_use_is_closed_only_after_the_request"
+  },
+  {
+   "bug": "Leases are not given back",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit_web::test_h1_a_request_leases_the_store_and_gives_it_back"
+  },
+  {
+   "bug": "A role is lost with the copy",
+   "file": "src/trackcheck/demo.py",
+   "caught": true,
+   "test": "audit_web::test_h1_a_role_survives_the_end_of_a_copy"
+  },
+  {
+   "bug": "Every folder is deleted at start",
+   "file": "src/trackcheck/demo.py",
+   "caught": true,
+   "test": "audit_web::test_m6_only_folders_of_visits_are_deleted"
+  },
+  {
+   "bug": "Visitors of the demo share one store",
+   "file": "src/trackcheck/demo.py",
+   "caught": true,
+   "test": "web::test_visitors_do_not_see_each_others_decisions"
+  },
+  {
+   "bug": "Demo visits never expire",
+   "file": "src/trackcheck/demo.py",
+   "caught": true,
+   "test": "web::test_visits_are_limited_and_expire"
+  },
+  {
+   "bug": "New copies are not limited",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit_web::test_h1_new_copies_from_one_address_are_limited"
+  },
+  {
+   "bug": "Looking at a finding is not logged",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit_web::test_m7_looking_at_a_finding_or_a_clip_is_logged_with_its_frames"
+  },
+  {
+   "bug": "Looking at a clip is not logged",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit_web::test_m7_looking_at_a_finding_or_a_clip_is_logged_with_its_frames"
+  },
+  {
+   "bug": "Refusals are not logged",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit_web::test_a_refusal_is_logged_with_who_and_what"
+  },
+  {
+   "bug": "MCP validation is not logged",
+   "file": "src/trackcheck/mcp_server.py",
+   "caught": true,
+   "test": "audit_web::test_m7_every_mcp_call_is_logged"
+  },
+  {
+   "bug": "MCP makes a store by reading",
+   "file": "src/trackcheck/mcp_server.py",
+   "caught": true,
+   "test": "audit_web::test_m7_reading_makes_no_store"
+  },
+  {
+   "bug": "The command line exports for everybody",
+   "file": "src/trackcheck/cli.py",
+   "caught": true,
+   "test": "audit_web::test_m8_the_command_line_exports_only_for_a_steward"
+  },
+  {
+   "bug": "A crash looks like findings",
+   "file": "src/trackcheck/cli.py",
+   "caught": true,
+   "test": "audit_formats::test_h5_a_crash_does_not_look_like_a_verdict"
+  },
+  {
+   "bug": "A console of another code page stops the report",
+   "file": "src/trackcheck/cli.py",
+   "caught": true,
+   "test": "audit_formats::test_m14_a_console_of_another_code_page_gets_the_whole_report"
+  },
+  {
+   "bug": "A folder that cannot be read leaves a store",
+   "file": "src/trackcheck/cli.py",
+   "caught": true,
+   "test": "audit_formats::test_a_folder_that_cannot_be_read_leaves_no_store"
+  },
+  {
+   "bug": "Forms from other sites are taken",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit_web::test_a_form_sent_from_another_site_is_refused"
+  },
+  {
+   "bug": "A refused body has no headers",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit_web::test_a_refused_body_carries_the_headers_too"
+  },
+  {
+   "bug": "A viewer rebuilds",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit_web::test_a_viewer_does_not_rebuild"
+  },
+  {
+   "bug": "Deciding holds up the event loop",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit_web::test_b5_deciding_does_not_hold_up_the_event_loop"
+  },
+  {
+   "bug": "Odd digits reach int()",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit_web::test_h5_odd_values_in_the_decision_form"
+  },
+  {
+   "bug": "No limit on sign-in attempts",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "web::test_login_attempts_are_limited"
+  },
+  {
+   "bug": "No limit on requests",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "web::test_rate_limits"
+  },
+  {
+   "bug": "No limit on uploads",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit_web::test_uploads_exports_and_publications_are_limited"
+  },
+  {
+   "bug": "No frame protection",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit_web::test_a_refused_body_carries_the_headers_too"
+  },
+  {
+   "bug": "The session cookie is readable by scripts",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "web::test_session_cookie_is_protected_and_ends"
+  },
+  {
+   "bug": "A refused import is not audited",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "web::test_uploads"
+  },
+  {
+   "bug": "The CVAT token follows the server anywhere",
+   "file": "src/trackcheck/cvat_client.py",
+   "caught": true,
+   "test": "cvat_client::test_the_token_never_leaves_the_server"
+  },
+  {
+   "bug": "CVAT redirects are followed",
+   "file": "src/trackcheck/cvat_client.py",
+   "caught": true,
+   "test": "audit_web::test_m5_a_redirect_is_not_followed"
+  },
+  {
+   "bug": "The size of a CVAT answer is not limited",
+   "file": "src/trackcheck/cvat_client.py",
+   "caught": true,
+   "test": "audit_web::test_m5_an_unpacked_answer_is_asked_for_and_dropped_when_it_grows_too_large"
+  },
+  {
+   "bug": "A CVAT zip bomb is unpacked",
+   "file": "src/trackcheck/cvat_client.py",
+   "caught": true,
+   "test": "audit_web::test_m5_the_size_inside_a_zip_is_checked_before_it_is_unpacked"
+  },
+  {
+   "bug": "A CVAT error page is an annotation file",
+   "file": "src/trackcheck/cvat_client.py",
+   "caught": true,
+   "test": "audit_web::test_m5_what_is_not_an_export_is_refused"
+  },
+  {
+   "bug": "409 is always an answer",
+   "file": "src/trackcheck/cvat_client.py",
+   "caught": true,
+   "test": "audit_web::test_m5_what_is_not_an_export_is_refused"
+  },
+  {
+   "bug": "Retry-After may be anything",
+   "file": "src/trackcheck/cvat_client.py",
+   "caught": true,
+   "test": "audit_web::test_m5_a_strange_retry_after"
+  },
+  {
+   "bug": "Of two records the first is always kept",
+   "file": "src/trackcheck/edits.py",
+   "caught": true,
+   "test": "edits::test_delete_extra_keeps_the_record_that_fits_the_neighbours"
+  },
+  {
+   "bug": "A clock may be shifted by any amount",
+   "file": "src/trackcheck/edits.py",
+   "caught": true,
+   "test": "edits::test_operations_that_do_not_fit"
+  },
+  {
+   "bug": "A removed mask leaves its area",
+   "file": "src/trackcheck/edits.py",
+   "caught": true,
+   "test": "edits::test_drop_mask_keeps_the_box"
+  },
+  {
+   "bug": "An opinion outlives its data",
+   "file": "src/trackcheck/advice.py",
+   "caught": true,
+   "test": "assist::test_an_opinion_is_dropped_when_its_data_changes"
+  },
+  {
+   "bug": "A store is leased a moment after it is taken",
+   "file": "src/trackcheck/demo.py",
+   "caught": true,
+   "test": "audit_web::test_h1_a_store_is_taken_and_leased_in_one_step"
+  },
+  {
+   "bug": "Points on one line go to the crossing check",
+   "file": "src/trackcheck/formats/rle.py",
+   "caught": true,
+   "test": "audit2_work::test_c1_an_outline_is_bounded_by_itself_and_not_only_by_the_budget"
+  },
+  {
+   "bug": "Corners on edges are collected without end",
+   "file": "src/trackcheck/formats/rle.py",
+   "caught": true,
+   "test": "audit2_work::test_c1_corners_on_edges_are_bounded_by_their_number_whatever_the_budget"
+  },
+  {
+   "bug": "An outline that did not fit uses up the budget",
+   "file": "src/trackcheck/formats/rle.py",
+   "caught": true,
+   "test": "audit2_work::test_c1_an_outline_that_does_not_fit_takes_nothing_from_the_budget"
+  },
+  {
+   "bug": "Every layer has its own crossing budget",
+   "file": "src/trackcheck/detect/content.py",
+   "caught": true,
+   "test": "audit2_work::test_c1_many_layers_of_one_clip_share_a_bound"
+  },
+  {
+   "bug": "What was not looked at for crossings is not said",
+   "file": "src/trackcheck/detect/content.py",
+   "caught": true,
+   "test": "audit2_work::test_c1_a_small_outline_after_a_huge_one_is_still_looked_at"
+  },
+  {
+   "bug": "Holes are looked at without end",
+   "file": "src/trackcheck/detect/holes.py",
+   "caught": true,
+   "test": "audit2_work::test_c2_holes_beyond_the_bound_are_not_even_begun"
+  },
+  {
+   "bug": "What was not looked at is not said",
+   "file": "src/trackcheck/detect/context.py",
+   "caught": true,
+   "test": "audit2_work::test_c2_a_file_with_a_thousand_holes_is_looked_at_for_a_while_and_no_longer"
+  },
+  {
+   "bug": "A hole half looked at is judged",
+   "file": "src/trackcheck/detect/holes.py",
+   "caught": true,
+   "test": "audit2_detect::test_a_hole_that_the_work_ran_out_in_the_middle_of_gives_no_finding"
+  },
+  {
+   "bug": "Every layer has its own bound of work",
+   "file": "src/trackcheck/detect/work.py",
+   "caught": true,
+   "test": "audit2_work::test_c2_layers_of_one_clip_share_a_bound"
+  },
+  {
+   "bug": "A video that goes back is counted as one picture",
+   "file": "src/trackcheck/detect/work.py",
+   "caught": true,
+   "test": "audit2_work::test_c2_a_video_is_counted_from_its_beginning_when_it_goes_back"
+  },
+  {
+   "bug": "Clocks are compared without end",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "audit2_work::test_c2_many_tracks_against_the_kinematics"
+  },
+  {
+   "bug": "Health waits for a thread",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit2_work::test_c2_health_answers_while_every_thread_is_taken"
+  },
+  {
+   "bug": "Any number of uploads is worked on at once",
+   "file": "src/trackcheck/web.py",
+   "caught": true,
+   "test": "audit2_work::test_c2_few_uploads_are_worked_on_at_a_time"
+  },
+  {
+   "bug": "One address may hold every copy",
+   "file": "src/trackcheck/demo.py",
+   "caught": true,
+   "test": "audit2_work::test_m_one_address_cannot_hold_every_private_copy"
+  },
+  {
+   "bug": "A visitor who looks keeps no copy alive",
+   "file": "src/trackcheck/demo.py",
+   "caught": true,
+   "test": "audit2_work::test_h1_looking_at_a_page_keeps_a_private_copy"
+  },
+  {
+   "bug": "A file labelled every few frames is a hundred faults",
+   "file": "src/trackcheck/detect/holes.py",
+   "caught": true,
+   "test": "audit2_work::test_h8_a_file_labelled_every_few_frames_is_a_habit_and_not_a_hundred_faults"
+  },
+  {
+   "bug": "Any steps at all are a habit",
+   "file": "src/trackcheck/detect/holes.py",
+   "caught": true,
+   "test": "audit2_work::test_h8_an_ordinary_file_with_a_few_holes_has_no_habit"
+  },
+  {
+   "bug": "A forgotten frame is part of the habit",
+   "file": "src/trackcheck/detect/holes.py",
+   "caught": true,
+   "test": "audit2_work::test_h8_a_frame_that_was_forgotten_in_such_a_file_is_still_found"
+  },
+  {
+   "bug": "Media that cannot be opened is no finding",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "audit2_media::test_h1_media_that_cannot_be_opened_is_a_sure_finding_everywhere"
+  },
+  {
+   "bug": "Two empty files are one recording",
+   "file": "src/trackcheck/detect/leaks.py",
+   "caught": true,
+   "test": "audit2_media::test_h1_two_empty_media_files_are_not_the_same_recording"
+  },
+  {
+   "bug": "Files stay open",
+   "file": "src/trackcheck/media.py",
+   "caught": true,
+   "test": "audit2_media::test_h2_no_clip_is_left_out_however_many_there_are"
+  },
+  {
+   "bug": "A file is closed while it is read",
+   "file": "src/trackcheck/media.py",
+   "caught": true,
+   "test": "audit2_media::test_h2_a_file_that_was_closed_for_another_is_opened_again"
+  },
+  {
+   "bug": "A picture is turned as a viewer would",
+   "file": "src/trackcheck/media.py",
+   "caught": true,
+   "test": "audit2_media::test_m_a_picture_is_read_as_it_is_stored"
+  },
+  {
+   "bug": "The generator's zip says where it was made",
+   "file": "src/trackcheck/media.py",
+   "caught": true,
+   "test": "audit2_media::test_5_the_generator_writes_the_same_bytes_on_every_system"
+  },
+  {
+   "bug": "The export's zip says where it was made",
+   "file": "src/trackcheck/export.py",
+   "caught": true,
+   "test": "audit2_detect::test_an_export_is_the_same_on_every_system"
+  },
+  {
+   "bug": "A numbering may lose a label",
+   "file": "src/trackcheck/edits.py",
+   "caught": true,
+   "test": "audit2_export::test_h3_a_numbering_that_loses_a_label_is_refused"
+  },
+  {
+   "bug": "MOT labels are numbered with holes",
+   "file": "src/trackcheck/detect/content.py",
+   "caught": true,
+   "test": "audit2_export::test_h3_a_corrected_numbering_is_what_the_export_says"
+  },
+  {
+   "bug": "Names of another format mean something in COCO",
+   "file": "src/trackcheck/formats/coco.py",
+   "caught": true,
+   "test": "audit2_export::test_h4_what_a_cvat_file_calls_its_extras_means_nothing_in_another_format"
+  },
+  {
+   "bug": "Names of another format mean something in MOT",
+   "file": "src/trackcheck/formats/mot.py",
+   "caught": true,
+   "test": "audit2_export::test_h4_what_a_cvat_file_calls_its_extras_means_nothing_in_another_format"
+  },
+  {
+   "bug": "A track may say it has no id",
+   "file": "src/trackcheck/formats/coco.py",
+   "caught": true,
+   "test": "audit2_export::test_h4_a_track_that_says_track_id_none_keeps_its_identity"
+  },
+  {
+   "bug": "Names of another namespace are written back",
+   "file": "src/trackcheck/formats/cvat_xml.py",
+   "caught": true,
+   "test": "audit2_export::test_h4_names_of_another_namespace_are_refused_when_they_are_read"
+  },
+  {
+   "bug": "An export is not read again",
+   "file": "src/trackcheck/export.py",
+   "caught": true,
+   "test": "audit2_export::test_h4_an_export_our_own_reader_would_refuse_is_refused"
+  },
+  {
+   "bug": "An export is not compared",
+   "file": "src/trackcheck/export.py",
+   "caught": true,
+   "test": "audit2_export::test_h4_a_difference_no_writer_counted_is_found_by_comparing"
+  },
+  {
+   "bug": "Records may change hands unnoticed",
+   "file": "src/trackcheck/export.py",
+   "caught": true,
+   "test": "audit2_export::test_h4_records_that_changed_hands_are_found_by_comparing"
+  },
+  {
+   "bug": "A refused export empties the file",
+   "file": "src/trackcheck/cli.py",
+   "caught": true,
+   "test": "audit2_export::test_h4_a_refused_export_leaves_the_file_that_was_there"
+  },
+  {
+   "bug": "Copied records bring the marks of others",
+   "file": "src/trackcheck/edits.py",
+   "caught": true,
+   "test": "audit2_export::test_h4_numbers_stay_numbers_when_records_are_copied"
+  },
+  {
+   "bug": "Attributes are compared with each other",
+   "file": "src/trackcheck/formats/cvat_xml.py",
+   "caught": true,
+   "test": "audit2_export::test_m_a_record_with_thousands_of_attributes_is_read_in_a_moment"
+  },
+  {
+   "bug": "The access log has no anchor",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit2_store::test_h6_the_command_prints_both_anchors_and_takes_them_back"
+  },
+  {
+   "bug": "A token may be exchanged",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit2_store::test_h6_a_planted_token_and_a_planted_session_are_shown"
+  },
+  {
+   "bug": "A session may be planted",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit2_store::test_h6_a_planted_token_and_a_planted_session_are_shown"
+  },
+  {
+   "bug": "The best match at the edge is a shift",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "audit2_clock::test_h5_a_clock_further_off_than_is_looked_for_gets_no_shift"
+  },
+  {
+   "bug": "The slope of a peak is a peak",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "audit2_clock::test_h5_the_slope_of_a_peak_outside_is_not_a_peak"
+  },
+  {
+   "bug": "A track that is too far off does not count",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "audit2_clock::test_h5_a_clock_further_off_than_is_looked_for_gets_no_shift"
+  },
+  {
+   "bug": "An upload on a stale base is kept",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit2_store::test_s_a_file_is_not_kept_when_the_dataset_changed_while_it_was_read"
+  },
+  {
+   "bug": "A whole file is copied past the limit",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit2_store::test_s_a_whole_file_counts_against_the_limit_before_it_is_copied"
+  },
+  {
+   "bug": "A head may go anywhere",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit2_store::test_s_a_head_moves_forward_only_under_the_table_itself"
+  },
+  {
+   "bug": "A fix is not tried when it is decided",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit2_store::test_s_a_change_that_does_not_fit_is_refused_when_it_is_decided"
+  },
+  {
+   "bug": "The same change is made twice",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit2_store::test_s_the_same_change_from_two_findings_is_made_once"
+  },
+  {
+   "bug": "Copied records claim nothing",
+   "file": "src/trackcheck/edits.py",
+   "caught": true,
+   "test": "audit2_store::test_e_two_wishes_for_one_place_are_noticed_whichever_comes_first"
+  },
+  {
+   "bug": "Clocks claim nothing",
+   "file": "src/trackcheck/edits.py",
+   "caught": true,
+   "test": "audit2_store::test_e_two_wishes_for_one_place_are_noticed_whichever_comes_first"
+  },
+  {
+   "bug": "Splits claim nothing",
+   "file": "src/trackcheck/edits.py",
+   "caught": true,
+   "test": "audit2_store::test_e_two_wishes_for_one_place_are_noticed_whichever_comes_first"
+  },
+  {
+   "bug": "Ids claim nothing",
+   "file": "src/trackcheck/edits.py",
+   "caught": true,
+   "test": "audit2_store::test_e_two_wishes_for_one_place_are_noticed_whichever_comes_first"
+  },
+  {
+   "bug": "Numberings claim nothing",
+   "file": "src/trackcheck/edits.py",
+   "caught": true,
+   "test": "audit2_store::test_e_two_wishes_for_one_place_are_noticed_whichever_comes_first"
+  },
+  {
+   "bug": "A decision is about one frame",
+   "file": "src/trackcheck/subject.py",
+   "caught": true,
+   "test": "audit2_store::test_s_what_a_decision_is_about_reaches_a_little_around_it"
+  },
+  {
+   "bug": "A disagreement is about one of two",
+   "file": "src/trackcheck/subject.py",
+   "caught": true,
+   "test": "audit2_store::test_s_a_disagreement_is_about_both_annotators"
+  },
+  {
+   "bug": "A clock is not about the kinematics",
+   "file": "src/trackcheck/subject.py",
+   "caught": true,
+   "test": "audit2_store::test_s_a_clock_is_about_the_kinematics"
+  },
+  {
+   "bug": "A leak is about one clip",
+   "file": "src/trackcheck/subject.py",
+   "caught": true,
+   "test": "audit2_store::test_s_a_leak_is_about_both_clips"
+  },
+  {
+   "bug": "A join does not touch what it takes",
+   "file": "src/trackcheck/subject.py",
+   "caught": true,
+   "test": "audit2_store::test_s_what_a_change_touches_is_everything_it_takes_from"
+  },
+  {
+   "bug": "A shift does not touch the clip",
+   "file": "src/trackcheck/subject.py",
+   "caught": true,
+   "test": "audit2_store::test_s_what_a_change_touches_is_everything_it_takes_from"
+  },
+  {
+   "bug": "The content hash is not compared",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit2_store::test_s_verify_reads_the_media_and_the_manifests"
+  },
+  {
+   "bug": "Anybody undoes a change of their work",
+   "file": "src/trackcheck/store.py",
+   "caught": true,
+   "test": "audit2_store::test_m_the_annotator_whose_work_a_change_is_made_on_cannot_undo_it"
+  },
+  {
+   "bug": "An outline may have any number of points",
+   "file": "src/trackcheck/formats/rle.py",
+   "caught": true,
+   "test": "audit2_detect::test_h7_an_outline_of_too_many_points_is_said_to_be_one"
+  },
+  {
+   "bug": "Any number of tracks is compared",
+   "file": "src/trackcheck/detect/identity.py",
+   "caught": true,
+   "test": "audit2_detect::test_h7_a_layer_of_too_many_tracks_is_not_compared_pair_by_pair"
+  },
+  {
+   "bug": "A group of boxes is gone through again for every column",
+   "file": "src/trackcheck/detect/pairs.py",
+   "caught": true,
+   "test": "audit2_work::test_c1_a_large_group_of_boxes_is_gone_through_once"
+  },
+  {
+   "bug": "The page of agreements has no bound",
+   "file": "src/trackcheck/detect/pairs.py",
+   "caught": true,
+   "test": "audit2_work::test_c1_the_page_of_agreements_is_made_within_a_bound"
+  },
+  {
+   "bug": "A shift need not help",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "audit2_detect::test_a_shift_has_to_help_and_to_be_the_only_one"
+  },
+  {
+   "bug": "Any slope is a drift",
+   "file": "src/trackcheck/detect/sync.py",
+   "caught": true,
+   "test": "audit2_detect::test_a_drift_has_to_be_large_and_better_than_a_shift"
+  },
+  {
+   "bug": "One look speaks for a hole",
+   "file": "src/trackcheck/detect/holes.py",
+   "caught": true,
+   "test": "audit2_detect::test_a_hole_is_a_fault_only_when_at_least_half_of_the_looks_say_something"
+  },
+  {
+   "bug": "More than the tool is the tool",
+   "file": "src/trackcheck/detect/presence.py",
+   "caught": true,
+   "test": "audit2_detect::test_more_of_a_tools_colours_than_it_has_is_something_else"
+  },
+  {
+   "bug": "The weaker witness is believed early",
+   "file": "src/trackcheck/detect/holes.py",
+   "caught": true,
+   "test": "audit2_detect::test_the_second_witness_has_to_be_clear"
+  },
+  {
+   "bug": "A tool that is gone at an end does not count",
+   "file": "src/trackcheck/detect/holes.py",
+   "caught": true,
+   "test": "audit2_detect::test_a_start_at_which_one_tool_is_really_gone_is_no_forgotten_start"
+  },
+  {
+   "bug": "A tool that comes in is one that left",
+   "file": "src/trackcheck/detect/identity.py",
+   "caught": true,
+   "test": "audit2_detect::test_one_tool_that_leaves_at_the_edge_and_another_that_comes_in_there"
+  },
+  {
+   "bug": "A note in a truth file stops the evals",
+   "file": "src/trackcheck/evals.py",
+   "caught": true,
+   "test": "synth_evals::test_a_situation_may_have_a_note_and_nothing_else_the_format_does_not_have"
+  },
+  {
+   "bug": "A packed answer is unpacked",
+   "file": "src/trackcheck/cvat_client.py",
+   "caught": true,
+   "test": "audit_web::test_m5_an_answer_that_would_have_to_be_unpacked_is_refused"
+  }
+ ]
+}

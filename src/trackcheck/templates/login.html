@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="empty-page card raised"><h1>Sign in</h1><p class="muted gap-top-s">With the access token a steward gave you. It was shown once, when the account was made.</p>
+{% if error %}<p class="note err gap-top" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="/login" class="stack gap-top"><label class="field" for="token">Access token<input id="token" type="password" name="token" required autocomplete="off" class="mono"></label><button class="btn primary block">{{ m.icon('lock') }}Sign in</button></form></div>
+{% endblock %}

@@ -1,0 +1,31 @@
+C:\Misha\vitryny\trackcheck\src\trackcheck\evals.py
+kind                      recall          precision  false
+missing_frame       100.0% 16/16       100.0% 16/16      0
+missing_label        92.9% 13/14       100.0% 13/13      0
+track_gap            84.0% 21/25        91.3% 21/23      2
+id_switch           100.0% 25/25       100.0% 25/25      0
+teleport            100.0% 13/13        86.7% 13/15      2
+duplicate           100.0% 15/15       100.0% 15/15      0
+box_outside         100.0% 17/17       100.0% 17/17      0
+invalid_mask        100.0% 31/31       100.0% 63/63      0
+schema_drift        100.0% 16/16       100.0% 16/16      0
+clock_offset         81.2% 13/16       100.0% 13/13      0
+disagreement        100.0% 33/33       100.0% 36/36      0
+leakage              87.5% 14/16       100.0% 14/14      0
+total              95.8% 227/237      98.5% 262/266      4
+
+naive baseline
+kind                      recall          precision  false
+missing_frame         31.2% 5/16         100.0% 5/5      0
+missing_label        78.6% 11/14        47.8% 11/23     12
+track_gap            84.0% 21/25        9.4% 21/223    202
+id_switch             32.0% 8/25        39.3% 11/28     17
+teleport            100.0% 13/13        30.1% 25/83     58
+duplicate             20.0% 3/15         100.0% 3/3      0
+box_outside         100.0% 17/17        89.5% 17/19      2
+invalid_mask          25.8% 8/31       100.0% 13/13      0
+schema_drift          25.0% 4/16         100.0% 4/4      0
+clock_offset         93.8% 15/16        88.2% 15/17      2
+disagreement         78.8% 26/33       100.0% 29/29      0
+leakage               25.0% 4/16         100.0% 4/4      0
+total              57.0% 135/237      35.0% 158/451    293

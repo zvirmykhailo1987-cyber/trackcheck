@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}No dataset{% endblock %}
+{% block content %}
+<div class="empty-page card">{{ m.empty('This store holds no dataset yet. Import a folder with: trackcheck init STORE FOLDER', 'db', '/status', 'What the desk does') }}</div>
+{% endblock %}

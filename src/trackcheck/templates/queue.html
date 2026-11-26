@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Review queue{% endblock %}
+{% block content %}
+<div class="head"><div><div class="eyebrow">version {{ head.id[:8] }}</div><h1>Review queue</h1>
+  <p class="lead">{{ total }} finding{{ 's' if total != 1 }}{% if f.kind %}: {{ KINDS[f.kind] | lower }}. {{ KIND_SAYS[f.kind] }}{% endif %}</p></div></div>
+<form class="filters" method="get" action="/queue">
+  <label class="field">Kind<select name="kind"><option value="">All kinds</option>{% for k, n in KINDS.items() %}<option value="{{ k }}" {{ 'selected' if f.kind == k }}>{{ n }}</option>{% endfor %}</select></label>
+  <label class="field">Clip<select name="clip"><option value="">All clips</option>{% for c in clips %}<option {{ 'selected' if f.clip == c }}>{{ c }}</option>{% endfor %}</select></label>
+  <label class="field">Confidence<select name="conf"><option value="">Any</option>{% for c in CONFIDENCE %}<option value="{{ c }}" {{ 'selected' if f.conf == c }}>{{ CONF_LABEL[c] }}</option>{% endfor %}</select></label>
+  <label class="field">State<select name="state"><option value="todo">Waiting</option>{% for s in STATES %}<option value="{{ s }}" {{ 'selected' if f.state == s }}>{{ STATE_LABEL[s] }}</option>{% endfor %}<option value="all" {{ 'selected' if f.state == 'all' }}>All</option></select></label>
+  <button class="btn primary">{{ m.icon('filter') }}Show</button>
+</form>
+{% if rows %}
+<div class="table-wrap cards" tabindex="0" role="region" aria-label="Findings"><table>
+  <thead><tr><th>Finding</th><th>Clip</th><th>Frames</th><th>Annotator</th><th>Confidence</th><th>State</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr><td class="wide"><a href="/findings/{{ r.id }}">{{ KINDS[r.kind] }}</a><br><span class="small muted">{{ r.message }}</span>
+      {% if opinion.get(r.id) %}<br><span class="tag accent">model: {{ opinion[r.id].verdict }}</span>{% endif %}</td>
+    <td><a href="/clips/{{ r.clip }}">{{ r.clip }}</a><br><span class="small muted">{{ ds.clips[r.clip].split }}</span></td>
+    <td class="nowrap">{{ m.frames(r) }}</td><td class="nowrap">{{ r.annotator or '—' }}</td><td>{{ m.conf(r.confidence) }}</td><td>{{ m.state(state_of(r)) }}</td></tr>
+  {% endfor %}
+  </tbody></table></div>
+<div class="table-foot"><span>Page {{ page_n }} of {{ pages }}</span>
+  <span class="pager">{% if page_n > 1 %}<a href="{{ qs(page_n=page_n - 1) }}">← Previous</a>{% endif %}{% if page_n < pages %}<a href="{{ qs(page_n=page_n + 1) }}">Next →</a>{% endif %}</span></div>
+{% else %}<div class="card">{{ m.empty('No finding matches these filters.', 'filter', '/queue?state=all', 'Show every finding') }}</div>{% endif %}
+{% endblock %}

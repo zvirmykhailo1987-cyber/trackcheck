@@ -1,0 +1,74 @@
+[project]
+name = "trackcheck"
+version = "0.1.0"
+description = "Quality desk for video annotation datasets: strict import of CVAT, COCO and MOT, twelve fault detectors with evidence, human review, and versions that rebuild byte for byte."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mykhailo Zvir" }]
+requires-python = ">=3.12"
+dependencies = [
+  "anthropic>=2.11",
+  "defusedxml>=0.7.1",
+  "fastapi>=0.165",
+  "httpx>=0.28",
+  "jinja2>=3.1",
+  "mcp>=2.3",
+  "numpy>=2.2",
+  "opencv-python-headless>=4.12",
+  "python-multipart>=0.0.20",
+  "uvicorn>=0.38",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=6", "hypothesis>=6.135", "ruff>=0.14", "mypy>=1.18", "pip-audit>=2.9", "bandit>=1.8", "types-defusedxml"]
+
+[project.scripts]
+trackcheck = "trackcheck.cli:main"
+trackcheck-web = "trackcheck.web:main"
+trackcheck-mcp = "trackcheck.mcp_server:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+trackcheck = ["templates/*.html", "static/*", "static/fonts/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["trackcheck"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+exclude_also = ['if __name__ == .__main__.:', 'def main\(\)']
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+extend-exclude = ["evals"]  # evals/blind-2/score_wrapper.py is kept byte for byte as the blind run used it
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B", "RUF012", "E501", "E731", "SIM105"]
+"scripts/*" = ["S", "E501", "E402"]
+"src/trackcheck/synth/*" = ["S311", "E501"]
+"src/trackcheck/web.py" = ["B008"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+mypy_path = "src"
+packages = ["trackcheck"]

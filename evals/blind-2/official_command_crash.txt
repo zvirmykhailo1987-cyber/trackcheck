@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "C:\Misha\vitryny\trackcheck\src\trackcheck\evals.py", line 252, in read_truth
+    return [Truth(**f) for f in doc["faults"]], [Hard(**h) for h in doc.get("hard_negatives", [])]
+                                                 ^^^^^^^^^
+TypeError: Hard.__init__() got an unexpected keyword argument 'note'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Misha\vitryny\trackcheck\src\trackcheck\evals.py", line 358, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Misha\vitryny\trackcheck\src\trackcheck\evals.py", line 332, in main
+    res = run_folder(a.folder)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Misha\vitryny\trackcheck\src\trackcheck\evals.py", line 282, in run_folder
+    truth, hard = read_truth(sub / "truth.json")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Misha\vitryny\trackcheck\src\trackcheck\evals.py", line 254, in read_truth
+    raise FormatError(str(path), [f"a fault or a situation has a wrong field: {exc}"]) from exc
+trackcheck.model.FormatError: ..\_holdout\trackcheck-2\holdout\bottle-wash\truth.json: a fault or a situation has a wrong field: Hard.__init__() got an unexpected keyword argument 'note'

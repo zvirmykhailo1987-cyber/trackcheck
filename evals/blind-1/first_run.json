@@ -1,0 +1,1675 @@
+{
+ "what": "outside folder, rules only (no model was called)",
+ "datasets": [
+  "ds-amber",
+  "ds-basalt",
+  "ds-cobalt",
+  "ds-drift",
+  "ds-ember",
+  "ds-fjord",
+  "ds-gravel",
+  "ds-harbor",
+  "ds-indigo",
+  "ds-juniper",
+  "ds-kelp",
+  "ds-lumen",
+  "ds-mistral",
+  "ds-nickel",
+  "ds-ochre",
+  "ds-pumice",
+  "ds-quartz",
+  "ds-russet",
+  "ds-sable",
+  "ds-tundra",
+  "ds-umber",
+  "ds-vellum",
+  "ds-willow",
+  "ds-zephyr"
+ ],
+ "refused": [],
+ "frames": 10798,
+ "detectors": {
+  "by_kind": {
+   "missing_frame": {
+    "faults": 13,
+    "found": 11,
+    "recall": 0.8462,
+    "recall_ci": [
+     0.5776,
+     0.9567
+    ],
+    "findings": 11,
+    "right": 11,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7412,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "missing_label": {
+    "faults": 13,
+    "found": 3,
+    "recall": 0.2308,
+    "recall_ci": [
+     0.0818,
+     0.5026
+    ],
+    "findings": 3,
+    "right": 3,
+    "precision": 1.0,
+    "precision_ci": [
+     0.4385,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "track_gap": {
+    "faults": 14,
+    "found": 5,
+    "recall": 0.3571,
+    "recall_ci": [
+     0.1634,
+     0.6124
+    ],
+    "findings": 58,
+    "right": 5,
+    "precision": 0.0862,
+    "precision_ci": [
+     0.0374,
+     0.1864
+    ],
+    "false_alarms": 53,
+    "false_near_other_fault": 24
+   },
+   "id_switch": {
+    "faults": 14,
+    "found": 13,
+    "recall": 0.9286,
+    "recall_ci": [
+     0.6853,
+     0.9873
+    ],
+    "findings": 17,
+    "right": 14,
+    "precision": 0.8235,
+    "precision_ci": [
+     0.5897,
+     0.9381
+    ],
+    "false_alarms": 3,
+    "false_near_other_fault": 2
+   },
+   "teleport": {
+    "faults": 13,
+    "found": 6,
+    "recall": 0.4615,
+    "recall_ci": [
+     0.2321,
+     0.7086
+    ],
+    "findings": 6,
+    "right": 6,
+    "precision": 1.0,
+    "precision_ci": [
+     0.6097,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "duplicate": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 13,
+    "right": 13,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7719,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "box_outside": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 13,
+    "right": 13,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7719,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "invalid_mask": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 20,
+    "right": 20,
+    "precision": 1.0,
+    "precision_ci": [
+     0.8389,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "schema_drift": {
+    "faults": 13,
+    "found": 11,
+    "recall": 0.8462,
+    "recall_ci": [
+     0.5776,
+     0.9567
+    ],
+    "findings": 11,
+    "right": 11,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7412,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "clock_offset": {
+    "faults": 13,
+    "found": 9,
+    "recall": 0.6923,
+    "recall_ci": [
+     0.4237,
+     0.8732
+    ],
+    "findings": 9,
+    "right": 9,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7008,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "disagreement": {
+    "faults": 13,
+    "found": 11,
+    "recall": 0.8462,
+    "recall_ci": [
+     0.5776,
+     0.9567
+    ],
+    "findings": 12,
+    "right": 12,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7575,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "leakage": {
+    "faults": 13,
+    "found": 8,
+    "recall": 0.6154,
+    "recall_ci": [
+     0.3552,
+     0.8229
+    ],
+    "findings": 8,
+    "right": 8,
+    "precision": 1.0,
+    "precision_ci": [
+     0.6756,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   }
+  },
+  "total": {
+   "faults": 158,
+   "found": 116,
+   "recall": 0.7342,
+   "recall_ci": [
+    0.6603,
+    0.7969
+   ],
+   "findings": 181,
+   "right": 125,
+   "precision": 0.6906,
+   "precision_ci": [
+    0.6199,
+    0.7534
+   ],
+   "false_alarms": 56,
+   "false_per_1000_frames": 5.186
+  },
+  "hard_negatives": {
+   "aligned_kinematics_small_lag": {
+    "cases": 27,
+    "with_false_alarm": 0
+   },
+   "camera_pan": {
+    "cases": 36,
+    "with_false_alarm": 0
+   },
+   "camera_shake": {
+    "cases": 38,
+    "with_false_alarm": 0
+   },
+   "fast_real_motion": {
+    "cases": 23,
+    "with_false_alarm": 0
+   },
+   "full_curtain": {
+    "cases": 8,
+    "with_false_alarm": 0
+   },
+   "leave_and_return": {
+    "cases": 23,
+    "with_false_alarm": 1
+   },
+   "lighting_change": {
+    "cases": 30,
+    "with_false_alarm": 0
+   },
+   "occlusion": {
+    "cases": 183,
+    "with_false_alarm": 49
+   },
+   "periodic_motion": {
+    "cases": 16,
+    "with_false_alarm": 0
+   },
+   "same_bench": {
+    "cases": 15,
+    "with_false_alarm": 0
+   },
+   "same_recording_same_split": {
+    "cases": 6,
+    "with_false_alarm": 0
+   },
+   "similar_side_by_side": {
+    "cases": 14,
+    "with_false_alarm": 0
+   },
+   "still_motion": {
+    "cases": 19,
+    "with_false_alarm": 0
+   },
+   "thin_smoke": {
+    "cases": 26,
+    "with_false_alarm": 0
+   },
+   "timestamp_jitter": {
+    "cases": 30,
+    "with_false_alarm": 0
+   },
+   "tool_exchange": {
+    "cases": 24,
+    "with_false_alarm": 0
+   },
+   "two_annotators_normal_jitter": {
+    "cases": 23,
+    "with_false_alarm": 0
+   },
+   "variable_frame_rate": {
+    "cases": 17,
+    "with_false_alarm": 0
+   }
+  },
+  "by_confidence": {
+   "sure": {
+    "right": 112,
+    "wrong": 20
+   },
+   "likely": {
+    "right": 13,
+    "wrong": 23
+   },
+   "unsure": {
+    "right": 0,
+    "wrong": 13
+   }
+  },
+  "clean": {
+   "datasets": 6,
+   "findings": 26
+  }
+ },
+ "naive": {
+  "by_kind": {
+   "missing_frame": {
+    "faults": 13,
+    "found": 5,
+    "recall": 0.3846,
+    "recall_ci": [
+     0.1771,
+     0.6448
+    ],
+    "findings": 5,
+    "right": 5,
+    "precision": 1.0,
+    "precision_ci": [
+     0.5655,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "missing_label": {
+    "faults": 13,
+    "found": 7,
+    "recall": 0.5385,
+    "recall_ci": [
+     0.2914,
+     0.7679
+    ],
+    "findings": 19,
+    "right": 7,
+    "precision": 0.3684,
+    "precision_ci": [
+     0.1915,
+     0.5896
+    ],
+    "false_alarms": 12,
+    "false_near_other_fault": 9
+   },
+   "track_gap": {
+    "faults": 14,
+    "found": 5,
+    "recall": 0.3571,
+    "recall_ci": [
+     0.1634,
+     0.6124
+    ],
+    "findings": 137,
+    "right": 5,
+    "precision": 0.0365,
+    "precision_ci": [
+     0.0157,
+     0.0826
+    ],
+    "false_alarms": 132,
+    "false_near_other_fault": 84
+   },
+   "id_switch": {
+    "faults": 14,
+    "found": 7,
+    "recall": 0.5,
+    "recall_ci": [
+     0.268,
+     0.732
+    ],
+    "findings": 77,
+    "right": 9,
+    "precision": 0.1169,
+    "precision_ci": [
+     0.0627,
+     0.2075
+    ],
+    "false_alarms": 68,
+    "false_near_other_fault": 38
+   },
+   "teleport": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 236,
+    "right": 25,
+    "precision": 0.1059,
+    "precision_ci": [
+     0.0728,
+     0.1517
+    ],
+    "false_alarms": 211,
+    "false_near_other_fault": 121
+   },
+   "duplicate": {
+    "faults": 13,
+    "found": 3,
+    "recall": 0.2308,
+    "recall_ci": [
+     0.0818,
+     0.5026
+    ],
+    "findings": 3,
+    "right": 3,
+    "precision": 1.0,
+    "precision_ci": [
+     0.4385,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "box_outside": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 13,
+    "right": 13,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7719,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "invalid_mask": {
+    "faults": 13,
+    "found": 8,
+    "recall": 0.6154,
+    "recall_ci": [
+     0.3552,
+     0.8229
+    ],
+    "findings": 14,
+    "right": 14,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7847,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "schema_drift": {
+    "faults": 13,
+    "found": 5,
+    "recall": 0.3846,
+    "recall_ci": [
+     0.1771,
+     0.6448
+    ],
+    "findings": 5,
+    "right": 5,
+    "precision": 1.0,
+    "precision_ci": [
+     0.5655,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "clock_offset": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 13,
+    "right": 13,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7719,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "disagreement": {
+    "faults": 13,
+    "found": 11,
+    "recall": 0.8462,
+    "recall_ci": [
+     0.5776,
+     0.9567
+    ],
+    "findings": 12,
+    "right": 12,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7575,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "leakage": {
+    "faults": 13,
+    "found": 4,
+    "recall": 0.3077,
+    "recall_ci": [
+     0.1268,
+     0.5763
+    ],
+    "findings": 4,
+    "right": 4,
+    "precision": 1.0,
+    "precision_ci": [
+     0.5101,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   }
+  },
+  "total": {
+   "faults": 158,
+   "found": 94,
+   "recall": 0.5949,
+   "recall_ci": [
+    0.517,
+    0.6683
+   ],
+   "findings": 538,
+   "right": 115,
+   "precision": 0.2138,
+   "precision_ci": [
+    0.1812,
+    0.2504
+   ],
+   "false_alarms": 423,
+   "false_per_1000_frames": 39.174
+  },
+  "hard_negatives": {
+   "aligned_kinematics_small_lag": {
+    "cases": 27,
+    "with_false_alarm": 0
+   },
+   "camera_pan": {
+    "cases": 36,
+    "with_false_alarm": 0
+   },
+   "camera_shake": {
+    "cases": 38,
+    "with_false_alarm": 0
+   },
+   "fast_real_motion": {
+    "cases": 23,
+    "with_false_alarm": 23
+   },
+   "full_curtain": {
+    "cases": 8,
+    "with_false_alarm": 0
+   },
+   "leave_and_return": {
+    "cases": 23,
+    "with_false_alarm": 15
+   },
+   "lighting_change": {
+    "cases": 30,
+    "with_false_alarm": 0
+   },
+   "occlusion": {
+    "cases": 183,
+    "with_false_alarm": 100
+   },
+   "periodic_motion": {
+    "cases": 16,
+    "with_false_alarm": 0
+   },
+   "same_bench": {
+    "cases": 15,
+    "with_false_alarm": 0
+   },
+   "same_recording_same_split": {
+    "cases": 6,
+    "with_false_alarm": 0
+   },
+   "similar_side_by_side": {
+    "cases": 14,
+    "with_false_alarm": 7
+   },
+   "still_motion": {
+    "cases": 19,
+    "with_false_alarm": 0
+   },
+   "thin_smoke": {
+    "cases": 26,
+    "with_false_alarm": 0
+   },
+   "timestamp_jitter": {
+    "cases": 30,
+    "with_false_alarm": 0
+   },
+   "tool_exchange": {
+    "cases": 24,
+    "with_false_alarm": 8
+   },
+   "two_annotators_normal_jitter": {
+    "cases": 23,
+    "with_false_alarm": 0
+   },
+   "variable_frame_rate": {
+    "cases": 17,
+    "with_false_alarm": 0
+   }
+  },
+  "by_confidence": {
+   "sure": {
+    "right": 0,
+    "wrong": 0
+   },
+   "likely": {
+    "right": 115,
+    "wrong": 423
+   },
+   "unsure": {
+    "right": 0,
+    "wrong": 0
+   }
+  },
+  "clean": {
+   "datasets": 6,
+   "findings": 131
+  }
+ },
+ "missed": [
+  {
+   "dataset": "ds-amber",
+   "kind": "clock_offset",
+   "clip": "take-01",
+   "frames": [
+    -1,
+    -1
+   ],
+   "note": "drift start 0 us, change to the end -925120 us"
+  },
+  {
+   "dataset": "ds-drift",
+   "kind": "disagreement",
+   "clip": "take-02",
+   "frames": [
+    83,
+    102
+   ],
+   "note": "attribute"
+  },
+  {
+   "dataset": "ds-drift",
+   "kind": "missing_label",
+   "clip": "take-03",
+   "frames": [
+    107,
+    108
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-fjord",
+   "kind": "track_gap",
+   "clip": "clip_005",
+   "frames": [
+    2473,
+    2480
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-fjord",
+   "kind": "teleport",
+   "clip": "clip_005",
+   "frames": [
+    2420,
+    2424
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-harbor",
+   "kind": "track_gap",
+   "clip": "s01",
+   "frames": [
+    61,
+    62
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-harbor",
+   "kind": "leakage",
+   "clip": "s02",
+   "frames": [
+    -1,
+    -1
+   ],
+   "note": "subsample"
+  },
+  {
+   "dataset": "ds-harbor",
+   "kind": "leakage",
+   "clip": "s03",
+   "frames": [
+    -1,
+    -1
+   ],
+   "note": "crop"
+  },
+  {
+   "dataset": "ds-harbor",
+   "kind": "track_gap",
+   "clip": "s04",
+   "frames": [
+    27,
+    31
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-harbor",
+   "kind": "teleport",
+   "clip": "s04",
+   "frames": [
+    51,
+    54
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-harbor",
+   "kind": "track_gap",
+   "clip": "s05",
+   "frames": [
+    149,
+    156
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-harbor",
+   "kind": "missing_label",
+   "clip": "s06",
+   "frames": [
+    100,
+    105
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-indigo",
+   "kind": "missing_label",
+   "clip": "take-01",
+   "frames": [
+    77,
+    87
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-indigo",
+   "kind": "missing_label",
+   "clip": "take-02",
+   "frames": [
+    32,
+    40
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-juniper",
+   "kind": "teleport",
+   "clip": "clip_001",
+   "frames": [
+    51,
+    55
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-juniper",
+   "kind": "teleport",
+   "clip": "clip_002",
+   "frames": [
+    13,
+    17
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-juniper",
+   "kind": "track_gap",
+   "clip": "clip_003",
+   "frames": [
+    112,
+    113
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-juniper",
+   "kind": "missing_frame",
+   "clip": "clip_004",
+   "frames": [
+    89,
+    89
+   ],
+   "note": "labelled beyond the last frame"
+  },
+  {
+   "dataset": "ds-lumen",
+   "kind": "clock_offset",
+   "clip": "clip_001",
+   "frames": [
+    -1,
+    -1
+   ],
+   "note": "shift_drift start 393465 us, change to the end 490585 us"
+  },
+  {
+   "dataset": "ds-lumen",
+   "kind": "schema_drift",
+   "clip": "clip_004",
+   "frames": [
+    100,
+    167
+   ],
+   "note": "attribute filling"
+  },
+  {
+   "dataset": "ds-mistral",
+   "kind": "leakage",
+   "clip": "take-03",
+   "frames": [
+    -1,
+    -1
+   ],
+   "note": "mirror"
+  },
+  {
+   "dataset": "ds-nickel",
+   "kind": "id_switch",
+   "clip": "s03",
+   "frames": [
+    90,
+    90
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-pumice",
+   "kind": "teleport",
+   "clip": "s03",
+   "frames": [
+    85,
+    89
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-pumice",
+   "kind": "leakage",
+   "clip": "s04",
+   "frames": [
+    -1,
+    -1
+   ],
+   "note": "overlap"
+  },
+  {
+   "dataset": "ds-pumice",
+   "kind": "missing_label",
+   "clip": "s04",
+   "frames": [
+    0,
+    8
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-quartz",
+   "kind": "clock_offset",
+   "clip": "clip_002",
+   "frames": [
+    -1,
+    -1
+   ],
+   "note": "drift start 0 us, change to the end 645865 us"
+  },
+  {
+   "dataset": "ds-quartz",
+   "kind": "track_gap",
+   "clip": "clip_002",
+   "frames": [
+    127,
+    140
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-quartz",
+   "kind": "teleport",
+   "clip": "clip_003",
+   "frames": [
+    28,
+    31
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-russet",
+   "kind": "schema_drift",
+   "clip": "c01",
+   "frames": [
+    1,
+    95
+   ],
+   "note": "attribute Side"
+  },
+  {
+   "dataset": "ds-russet",
+   "kind": "teleport",
+   "clip": "c01",
+   "frames": [
+    11,
+    15
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-tundra",
+   "kind": "track_gap",
+   "clip": "s02",
+   "frames": [
+    23,
+    27
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-umber",
+   "kind": "clock_offset",
+   "clip": "s01",
+   "frames": [
+    -1,
+    -1
+   ],
+   "note": "shift_drift start -418816 us, change to the end -480569 us"
+  },
+  {
+   "dataset": "ds-umber",
+   "kind": "missing_frame",
+   "clip": "s01",
+   "frames": [
+    2520,
+    2522
+   ],
+   "note": "labelled beyond the last frame"
+  },
+  {
+   "dataset": "ds-umber",
+   "kind": "missing_label",
+   "clip": "s03",
+   "frames": [
+    67,
+    68
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-umber",
+   "kind": "track_gap",
+   "clip": "s03",
+   "frames": [
+    43,
+    45
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-vellum",
+   "kind": "missing_label",
+   "clip": "take-01",
+   "frames": [
+    0,
+    3
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-vellum",
+   "kind": "missing_label",
+   "clip": "take-03",
+   "frames": [
+    91,
+    94
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-vellum",
+   "kind": "missing_label",
+   "clip": "take-04",
+   "frames": [
+    134,
+    141
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-vellum",
+   "kind": "track_gap",
+   "clip": "take-04",
+   "frames": [
+    110,
+    120
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-zephyr",
+   "kind": "disagreement",
+   "clip": "clip_002",
+   "frames": [
+    33,
+    62
+   ],
+   "note": "attribute"
+  },
+  {
+   "dataset": "ds-zephyr",
+   "kind": "leakage",
+   "clip": "clip_004",
+   "frames": [
+    -1,
+    -1
+   ],
+   "note": "subsample"
+  },
+  {
+   "dataset": "ds-zephyr",
+   "kind": "missing_label",
+   "clip": "clip_005",
+   "frames": [
+    46,
+    55
+   ],
+   "note": ""
+  }
+ ],
+ "false_alarms": [
+  {
+   "dataset": "ds-amber",
+   "kind": "track_gap",
+   "clip": "take-03",
+   "frames": [
+    14,
+    27
+   ],
+   "message": "wedge 2 has no box in 14 frames and then goes on"
+  },
+  {
+   "dataset": "ds-amber",
+   "kind": "track_gap",
+   "clip": "take-03",
+   "frames": [
+    45,
+    48
+   ],
+   "message": "wege 1 has no box in 4 frames and then goes on"
+  },
+  {
+   "dataset": "ds-amber",
+   "kind": "track_gap",
+   "clip": "take-04",
+   "frames": [
+    118,
+    121
+   ],
+   "message": "brush 2 has no box in 4 frames and then goes on"
+  },
+  {
+   "dataset": "ds-amber",
+   "kind": "track_gap",
+   "clip": "take-04",
+   "frames": [
+    134,
+    139
+   ],
+   "message": "brush 2 has no box in 6 frames and then goes on"
+  },
+  {
+   "dataset": "ds-basalt",
+   "kind": "track_gap",
+   "clip": "s04",
+   "frames": [
+    14,
+    19
+   ],
+   "message": "clamp 0 has no box in 6 frames and then goes on"
+  },
+  {
+   "dataset": "ds-basalt",
+   "kind": "track_gap",
+   "clip": "s04",
+   "frames": [
+    14,
+    19
+   ],
+   "message": "clamp 55 has no box in 6 frames and then goes on"
+  },
+  {
+   "dataset": "ds-basalt",
+   "kind": "track_gap",
+   "clip": "s04",
+   "frames": [
+    17,
+    23
+   ],
+   "message": "clamp 59 has no box in 7 frames and then goes on"
+  },
+  {
+   "dataset": "ds-basalt",
+   "kind": "track_gap",
+   "clip": "s04",
+   "frames": [
+    17,
+    23
+   ],
+   "message": "clamp 1 has no box in 7 frames and then goes on"
+  },
+  {
+   "dataset": "ds-cobalt",
+   "kind": "track_gap",
+   "clip": "take-01",
+   "frames": [
+    2449,
+    2455
+   ],
+   "message": "spool 16 has no box in 7 frames and then goes on"
+  },
+  {
+   "dataset": "ds-cobalt",
+   "kind": "track_gap",
+   "clip": "take-03",
+   "frames": [
+    143,
+    150
+   ],
+   "message": "hook 1 has no box in 8 frames and then goes on"
+  },
+  {
+   "dataset": "ds-cobalt",
+   "kind": "track_gap",
+   "clip": "take-04",
+   "frames": [
+    17,
+    19
+   ],
+   "message": "hook 21 has no box in 3 frames and then goes on"
+  },
+  {
+   "dataset": "ds-cobalt",
+   "kind": "track_gap",
+   "clip": "take-04",
+   "frames": [
+    81,
+    85
+   ],
+   "message": "spool 23 has no box in 5 frames and then goes on"
+  },
+  {
+   "dataset": "ds-cobalt",
+   "kind": "track_gap",
+   "clip": "take-05",
+   "frames": [
+    19,
+    48
+   ],
+   "message": "wedge 2 has no box in 30 frames and then goes on"
+  },
+  {
+   "dataset": "ds-harbor",
+   "kind": "id_switch",
+   "clip": "s05",
+   "frames": [
+    129,
+    167
+   ],
+   "message": "tray 2 and tray 3 exchange identities from frame 129"
+  },
+  {
+   "dataset": "ds-kelp",
+   "kind": "track_gap",
+   "clip": "take-05",
+   "frames": [
+    13,
+    28
+   ],
+   "message": "tray 2 has no box in 16 frames and then goes on"
+  },
+  {
+   "dataset": "ds-kelp",
+   "kind": "track_gap",
+   "clip": "take-05",
+   "frames": [
+    13,
+    28
+   ],
+   "message": "tray 25 has no box in 16 frames and then goes on"
+  },
+  {
+   "dataset": "ds-kelp",
+   "kind": "track_gap",
+   "clip": "take-05",
+   "frames": [
+    29,
+    44
+   ],
+   "message": "tray 1 has no box in 16 frames and then goes on"
+  },
+  {
+   "dataset": "ds-kelp",
+   "kind": "track_gap",
+   "clip": "take-05",
+   "frames": [
+    29,
+    44
+   ],
+   "message": "tray 21 has no box in 16 frames and then goes on"
+  },
+  {
+   "dataset": "ds-kelp",
+   "kind": "track_gap",
+   "clip": "take-05",
+   "frames": [
+    50,
+    53
+   ],
+   "message": "tray 2 has no box in 4 frames and then goes on"
+  },
+  {
+   "dataset": "ds-kelp",
+   "kind": "track_gap",
+   "clip": "take-05",
+   "frames": [
+    50,
+    53
+   ],
+   "message": "tray 25 has no box in 4 frames and then goes on"
+  },
+  {
+   "dataset": "ds-kelp",
+   "kind": "track_gap",
+   "clip": "take-05",
+   "frames": [
+    69,
+    72
+   ],
+   "message": "tray 1 has no box in 4 frames and then goes on"
+  },
+  {
+   "dataset": "ds-kelp",
+   "kind": "track_gap",
+   "clip": "take-05",
+   "frames": [
+    69,
+    72
+   ],
+   "message": "tray 21 has no box in 4 frames and then goes on"
+  },
+  {
+   "dataset": "ds-kelp",
+   "kind": "track_gap",
+   "clip": "take-05",
+   "frames": [
+    74,
+    76
+   ],
+   "message": "tray 25 has no box in 3 frames and then goes on"
+  },
+  {
+   "dataset": "ds-kelp",
+   "kind": "track_gap",
+   "clip": "take-05",
+   "frames": [
+    74,
+    76
+   ],
+   "message": "tray 2 has no box in 3 frames and then goes on"
+  },
+  {
+   "dataset": "ds-nickel",
+   "kind": "track_gap",
+   "clip": "s03",
+   "frames": [
+    26,
+    33
+   ],
+   "message": "probe 59 has no box in 8 frames and then goes on"
+  },
+  {
+   "dataset": "ds-nickel",
+   "kind": "track_gap",
+   "clip": "s03",
+   "frames": [
+    34,
+    36
+   ],
+   "message": "hose 29 has no box in 3 frames and then goes on"
+  },
+  {
+   "dataset": "ds-ochre",
+   "kind": "track_gap",
+   "clip": "c04",
+   "frames": [
+    133,
+    138
+   ],
+   "message": "hook 1 has no box in 6 frames and then goes on"
+  },
+  {
+   "dataset": "ds-ochre",
+   "kind": "track_gap",
+   "clip": "c04",
+   "frames": [
+    147,
+    151
+   ],
+   "message": "hook 2 has no box in 5 frames and then goes on"
+  },
+  {
+   "dataset": "ds-pumice",
+   "kind": "track_gap",
+   "clip": "s01",
+   "frames": [
+    2451,
+    2469
+   ],
+   "message": "wedge 1 has no box in 19 frames and then goes on"
+  },
+  {
+   "dataset": "ds-pumice",
+   "kind": "track_gap",
+   "clip": "s01",
+   "frames": [
+    2462,
+    2470
+   ],
+   "message": "hose 3 has no box in 9 frames and then goes on"
+  },
+  {
+   "dataset": "ds-pumice",
+   "kind": "track_gap",
+   "clip": "s02",
+   "frames": [
+    75,
+    79
+   ],
+   "message": "hose 2 has no box in 5 frames and then goes on"
+  },
+  {
+   "dataset": "ds-sable",
+   "kind": "track_gap",
+   "clip": "take-01",
+   "frames": [
+    106,
+    108
+   ],
+   "message": "spool 1 has no box in 3 frames and then goes on"
+  },
+  {
+   "dataset": "ds-sable",
+   "kind": "track_gap",
+   "clip": "take-01",
+   "frames": [
+    106,
+    108
+   ],
+   "message": "wedge 3 has no box in 3 frames and then goes on"
+  },
+  {
+   "dataset": "ds-sable",
+   "kind": "track_gap",
+   "clip": "take-01",
+   "frames": [
+    130,
+    143
+   ],
+   "message": "wedge 3 has no box in 14 frames and then goes on"
+  },
+  {
+   "dataset": "ds-sable",
+   "kind": "track_gap",
+   "clip": "take-01",
+   "frames": [
+    196,
+    202
+   ],
+   "message": "brush 2 has no box in 7 frames and then goes on"
+  },
+  {
+   "dataset": "ds-sable",
+   "kind": "track_gap",
+   "clip": "take-01",
+   "frames": [
+    210,
+    220
+   ],
+   "message": "wedge 3 has no box in 11 frames and then goes on"
+  },
+  {
+   "dataset": "ds-sable",
+   "kind": "track_gap",
+   "clip": "take-04",
+   "frames": [
+    29,
+    48
+   ],
+   "message": "wedge 51 has no box in 20 frames and then goes on"
+  },
+  {
+   "dataset": "ds-sable",
+   "kind": "track_gap",
+   "clip": "take-04",
+   "frames": [
+    37,
+    39
+   ],
+   "message": "wedge 2 has no box in 3 frames and then goes on"
+  },
+  {
+   "dataset": "ds-sable",
+   "kind": "track_gap",
+   "clip": "take-04",
+   "frames": [
+    37,
+    39
+   ],
+   "message": "wedge 34 has no box in 3 frames and then goes on"
+  },
+  {
+   "dataset": "ds-tundra",
+   "kind": "track_gap",
+   "clip": "s01",
+   "frames": [
+    2438,
+    2448
+   ],
+   "message": "brush 8 has no box in 11 frames and then goes on"
+  },
+  {
+   "dataset": "ds-vellum",
+   "kind": "track_gap",
+   "clip": "take-01",
+   "frames": [
+    22,
+    40
+   ],
+   "message": "probe 1 has no box in 19 frames and then goes on"
+  },
+  {
+   "dataset": "ds-vellum",
+   "kind": "track_gap",
+   "clip": "take-01",
+   "frames": [
+    27,
+    29
+   ],
+   "message": "brush 3 has no box in 3 frames and then goes on"
+  },
+  {
+   "dataset": "ds-vellum",
+   "kind": "track_gap",
+   "clip": "take-01",
+   "frames": [
+    45,
+    58
+   ],
+   "message": "brush 3 has no box in 14 frames and then goes on"
+  },
+  {
+   "dataset": "ds-vellum",
+   "kind": "track_gap",
+   "clip": "take-01",
+   "frames": [
+    70,
+    74
+   ],
+   "message": "brush 3 has no box in 5 frames and then goes on"
+  },
+  {
+   "dataset": "ds-vellum",
+   "kind": "id_switch",
+   "clip": "take-03",
+   "frames": [
+    10,
+    90
+   ],
+   "message": "probe 1 and probe 2 exchange identities from frame 10"
+  },
+  {
+   "dataset": "ds-willow",
+   "kind": "track_gap",
+   "clip": "s03",
+   "frames": [
+    27,
+    47
+   ],
+   "message": "hose 2 has no box in 21 frames and then goes on"
+  },
+  {
+   "dataset": "ds-willow",
+   "kind": "id_switch",
+   "clip": "s03",
+   "frames": [
+    56,
+    67
+   ],
+   "message": "hose 1 and hose 2 exchange identities from frame 56"
+  },
+  {
+   "dataset": "ds-zephyr",
+   "kind": "track_gap",
+   "clip": "clip_001",
+   "frames": [
+    12,
+    20
+   ],
+   "message": "hose 1 has no box in 9 frames and then goes on"
+  },
+  {
+   "dataset": "ds-zephyr",
+   "kind": "track_gap",
+   "clip": "clip_001",
+   "frames": [
+    44,
+    51
+   ],
+   "message": "hose 1 has no box in 8 frames and then goes on"
+  },
+  {
+   "dataset": "ds-zephyr",
+   "kind": "track_gap",
+   "clip": "clip_001",
+   "frames": [
+    57,
+    62
+   ],
+   "message": "wedge 0 has no box in 6 frames and then goes on"
+  },
+  {
+   "dataset": "ds-zephyr",
+   "kind": "track_gap",
+   "clip": "clip_001",
+   "frames": [
+    67,
+    85
+   ],
+   "message": "tray 2 has no box in 19 frames and then goes on"
+  },
+  {
+   "dataset": "ds-zephyr",
+   "kind": "track_gap",
+   "clip": "clip_001",
+   "frames": [
+    68,
+    70
+   ],
+   "message": "hose 1 has no box in 3 frames and then goes on"
+  },
+  {
+   "dataset": "ds-zephyr",
+   "kind": "track_gap",
+   "clip": "clip_001",
+   "frames": [
+    69,
+    75
+   ],
+   "message": "wedge 0 has no box in 7 frames and then goes on"
+  },
+  {
+   "dataset": "ds-zephyr",
+   "kind": "track_gap",
+   "clip": "clip_001",
+   "frames": [
+    72,
+    91
+   ],
+   "message": "tray 3 has no box in 20 frames and then goes on"
+  },
+  {
+   "dataset": "ds-zephyr",
+   "kind": "track_gap",
+   "clip": "clip_001",
+   "frames": [
+    106,
+    106
+   ],
+   "message": "wedge 0 has no box in 1 frame and then goes on"
+  },
+  {
+   "dataset": "ds-zephyr",
+   "kind": "track_gap",
+   "clip": "clip_001",
+   "frames": [
+    112,
+    113
+   ],
+   "message": "hose 1 has no box in 2 frames and then goes on"
+  }
+ ]
+}

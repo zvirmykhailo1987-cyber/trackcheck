@@ -1,0 +1,9 @@
+{
+ "what": "Seconds per 1 000 frames, measured one after another on one laptop with little other load, on the same two generated clips (1080p: the same pictures enlarged, 89 frames). Two runs of one build differ by about 7%. The second auditor measured the middle build on a busy machine: 23 (480x270), 258 (1080p pictures), 645 (1080p video).",
+ "rows": [
+  {"pictures": "480×270, zip of PNG", "first": 1.9, "audited": 6.0, "now": 6.3},
+  {"pictures": "480×270, mp4v", "first": "not measured", "audited": 7.5, "now": 7.0},
+  {"pictures": "1920×1080, zip of PNG", "first": 21, "audited": 144, "now": 133},
+  {"pictures": "1920×1080, mp4v", "first": 27, "audited": 171, "now": 183}
+ ]
+}

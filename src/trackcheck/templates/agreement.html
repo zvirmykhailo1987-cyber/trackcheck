@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Agreement{% endblock %}
+{% block content %}
+<div class="head"><div><div class="eyebrow">Two annotators, one clip</div><h1>Agreement</h1>
+  <p class="lead">Boxes of two annotators are matched frame by frame, one to one, by the largest overlap. {{ rows | length }} pair{{ 's' if rows | length != 1 }} of annotators in {{ clips }} clips.</p></div></div>
+{% if rows %}
+<div class="table-wrap" tabindex="0" role="region" aria-label="Agreement"><table>
+  <thead><tr><th>Clip</th><th>Annotators</th><th>Boxes matched</th><th>Mean overlap of matched</th><th>Same label</th><th class="n">Only first</th><th class="n">Only second</th><th class="n">Frames</th></tr></thead>
+  <tbody>{% for x in rows %}<tr><td><a href="/clips/{{ x.r.clip }}">{{ x.r.clip }}</a></td><td class="nowrap">{{ x.r.a }} / {{ x.r.b }}</td><td>{{ m.rate(x.share) }}</td><td>{{ m.rate(x.r.mean_iou) }}</td><td>{{ m.rate(x.label) }}</td><td class="n">{{ x.r.only_a }}</td><td class="n">{{ x.r.only_b }}</td><td class="n">{{ x.r.frames }}{% if x.r.unseen %} <span class="small muted">({{ x.r.unseen }} not compared, too much to compare)</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+<section><h2>Where they disagree</h2><p class="sub">Stretches of six frames or more. Shorter differences at the start and end of a track are habits, and are only counted above.</p>
+  <div class="card">{% if findings %}<ul class="list">{% for f in findings %}<li><span class="w"><a href="/findings/{{ f.id }}">{{ f.message }}</a><br><span class="small muted">{{ f.clip }}, {{ m.frames(f) }}</span></span><span>{{ m.state(state_of(f)) }}</span></li>{% endfor %}</ul>
+  {% else %}{{ m.empty('No long disagreement was found.', 'check', '/clips', 'All clips') }}{% endif %}</div></section>
+{% else %}<div class="card">{{ m.empty('No clip has two annotators.', 'people', '/clips', 'All clips') }}</div>{% endif %}
+{% endblock %}

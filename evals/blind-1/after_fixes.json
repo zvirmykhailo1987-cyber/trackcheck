@@ -1,0 +1,1125 @@
+{
+ "what": "outside folder, rules only (no model was called)",
+ "datasets": [
+  "ds-amber",
+  "ds-basalt",
+  "ds-cobalt",
+  "ds-drift",
+  "ds-ember",
+  "ds-fjord",
+  "ds-gravel",
+  "ds-harbor",
+  "ds-indigo",
+  "ds-juniper",
+  "ds-kelp",
+  "ds-lumen",
+  "ds-mistral",
+  "ds-nickel",
+  "ds-ochre",
+  "ds-pumice",
+  "ds-quartz",
+  "ds-russet",
+  "ds-sable",
+  "ds-tundra",
+  "ds-umber",
+  "ds-vellum",
+  "ds-willow",
+  "ds-zephyr"
+ ],
+ "refused": [],
+ "frames": 10798,
+ "detectors": {
+  "by_kind": {
+   "missing_frame": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 13,
+    "right": 13,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7719,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "missing_label": {
+    "faults": 13,
+    "found": 9,
+    "recall": 0.6923,
+    "recall_ci": [
+     0.4237,
+     0.8732
+    ],
+    "findings": 9,
+    "right": 9,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7008,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "track_gap": {
+    "faults": 14,
+    "found": 11,
+    "recall": 0.7857,
+    "recall_ci": [
+     0.5241,
+     0.9243
+    ],
+    "findings": 11,
+    "right": 11,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7412,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "id_switch": {
+    "faults": 14,
+    "found": 13,
+    "recall": 0.9286,
+    "recall_ci": [
+     0.6853,
+     0.9873
+    ],
+    "findings": 13,
+    "right": 13,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7719,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "teleport": {
+    "faults": 13,
+    "found": 12,
+    "recall": 0.9231,
+    "recall_ci": [
+     0.6669,
+     0.9863
+    ],
+    "findings": 12,
+    "right": 12,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7575,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "duplicate": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 13,
+    "right": 13,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7719,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "box_outside": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 13,
+    "right": 13,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7719,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "invalid_mask": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 20,
+    "right": 20,
+    "precision": 1.0,
+    "precision_ci": [
+     0.8389,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "schema_drift": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 13,
+    "right": 13,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7719,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "clock_offset": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 13,
+    "right": 13,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7719,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "disagreement": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 14,
+    "right": 14,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7847,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "leakage": {
+    "faults": 13,
+    "found": 12,
+    "recall": 0.9231,
+    "recall_ci": [
+     0.6669,
+     0.9863
+    ],
+    "findings": 12,
+    "right": 12,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7575,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   }
+  },
+  "total": {
+   "faults": 158,
+   "found": 148,
+   "recall": 0.9367,
+   "recall_ci": [
+    0.8874,
+    0.9653
+   ],
+   "findings": 156,
+   "right": 156,
+   "precision": 1.0,
+   "precision_ci": [
+    0.976,
+    1.0
+   ],
+   "false_alarms": 0,
+   "false_per_1000_frames": 0.0
+  },
+  "hard_negatives": {
+   "aligned_kinematics_small_lag": {
+    "cases": 27,
+    "with_false_alarm": 0
+   },
+   "camera_pan": {
+    "cases": 36,
+    "with_false_alarm": 0
+   },
+   "camera_shake": {
+    "cases": 38,
+    "with_false_alarm": 0
+   },
+   "fast_real_motion": {
+    "cases": 23,
+    "with_false_alarm": 0
+   },
+   "full_curtain": {
+    "cases": 8,
+    "with_false_alarm": 0
+   },
+   "leave_and_return": {
+    "cases": 23,
+    "with_false_alarm": 0
+   },
+   "lighting_change": {
+    "cases": 30,
+    "with_false_alarm": 0
+   },
+   "occlusion": {
+    "cases": 183,
+    "with_false_alarm": 0
+   },
+   "periodic_motion": {
+    "cases": 16,
+    "with_false_alarm": 0
+   },
+   "same_bench": {
+    "cases": 15,
+    "with_false_alarm": 0
+   },
+   "same_recording_same_split": {
+    "cases": 6,
+    "with_false_alarm": 0
+   },
+   "similar_side_by_side": {
+    "cases": 14,
+    "with_false_alarm": 0
+   },
+   "still_motion": {
+    "cases": 19,
+    "with_false_alarm": 0
+   },
+   "thin_smoke": {
+    "cases": 26,
+    "with_false_alarm": 0
+   },
+   "timestamp_jitter": {
+    "cases": 30,
+    "with_false_alarm": 0
+   },
+   "tool_exchange": {
+    "cases": 24,
+    "with_false_alarm": 0
+   },
+   "two_annotators_normal_jitter": {
+    "cases": 23,
+    "with_false_alarm": 0
+   },
+   "variable_frame_rate": {
+    "cases": 17,
+    "with_false_alarm": 0
+   }
+  },
+  "by_confidence": {
+   "sure": {
+    "right": 134,
+    "wrong": 0
+   },
+   "likely": {
+    "right": 22,
+    "wrong": 0
+   },
+   "unsure": {
+    "right": 0,
+    "wrong": 0
+   }
+  },
+  "clean": {
+   "datasets": 6,
+   "findings": 0
+  }
+ },
+ "naive": {
+  "by_kind": {
+   "missing_frame": {
+    "faults": 13,
+    "found": 5,
+    "recall": 0.3846,
+    "recall_ci": [
+     0.1771,
+     0.6448
+    ],
+    "findings": 5,
+    "right": 5,
+    "precision": 1.0,
+    "precision_ci": [
+     0.5655,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "missing_label": {
+    "faults": 13,
+    "found": 7,
+    "recall": 0.5385,
+    "recall_ci": [
+     0.2914,
+     0.7679
+    ],
+    "findings": 15,
+    "right": 7,
+    "precision": 0.4667,
+    "precision_ci": [
+     0.2481,
+     0.6988
+    ],
+    "false_alarms": 8,
+    "false_near_other_fault": 5
+   },
+   "track_gap": {
+    "faults": 14,
+    "found": 5,
+    "recall": 0.3571,
+    "recall_ci": [
+     0.1634,
+     0.6124
+    ],
+    "findings": 137,
+    "right": 5,
+    "precision": 0.0365,
+    "precision_ci": [
+     0.0157,
+     0.0826
+    ],
+    "false_alarms": 132,
+    "false_near_other_fault": 84
+   },
+   "id_switch": {
+    "faults": 14,
+    "found": 7,
+    "recall": 0.5,
+    "recall_ci": [
+     0.268,
+     0.732
+    ],
+    "findings": 77,
+    "right": 9,
+    "precision": 0.1169,
+    "precision_ci": [
+     0.0627,
+     0.2075
+    ],
+    "false_alarms": 68,
+    "false_near_other_fault": 38
+   },
+   "teleport": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 236,
+    "right": 25,
+    "precision": 0.1059,
+    "precision_ci": [
+     0.0728,
+     0.1517
+    ],
+    "false_alarms": 211,
+    "false_near_other_fault": 121
+   },
+   "duplicate": {
+    "faults": 13,
+    "found": 3,
+    "recall": 0.2308,
+    "recall_ci": [
+     0.0818,
+     0.5026
+    ],
+    "findings": 3,
+    "right": 3,
+    "precision": 1.0,
+    "precision_ci": [
+     0.4385,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "box_outside": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 13,
+    "right": 13,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7719,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "invalid_mask": {
+    "faults": 13,
+    "found": 8,
+    "recall": 0.6154,
+    "recall_ci": [
+     0.3552,
+     0.8229
+    ],
+    "findings": 14,
+    "right": 14,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7847,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "schema_drift": {
+    "faults": 13,
+    "found": 5,
+    "recall": 0.3846,
+    "recall_ci": [
+     0.1771,
+     0.6448
+    ],
+    "findings": 5,
+    "right": 5,
+    "precision": 1.0,
+    "precision_ci": [
+     0.5655,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "clock_offset": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 13,
+    "right": 13,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7719,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "disagreement": {
+    "faults": 13,
+    "found": 11,
+    "recall": 0.8462,
+    "recall_ci": [
+     0.5776,
+     0.9567
+    ],
+    "findings": 12,
+    "right": 12,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7575,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "leakage": {
+    "faults": 13,
+    "found": 4,
+    "recall": 0.3077,
+    "recall_ci": [
+     0.1268,
+     0.5763
+    ],
+    "findings": 4,
+    "right": 4,
+    "precision": 1.0,
+    "precision_ci": [
+     0.5101,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   }
+  },
+  "total": {
+   "faults": 158,
+   "found": 94,
+   "recall": 0.5949,
+   "recall_ci": [
+    0.517,
+    0.6683
+   ],
+   "findings": 534,
+   "right": 115,
+   "precision": 0.2154,
+   "precision_ci": [
+    0.1826,
+    0.2522
+   ],
+   "false_alarms": 419,
+   "false_per_1000_frames": 38.803
+  },
+  "hard_negatives": {
+   "aligned_kinematics_small_lag": {
+    "cases": 27,
+    "with_false_alarm": 0
+   },
+   "camera_pan": {
+    "cases": 36,
+    "with_false_alarm": 0
+   },
+   "camera_shake": {
+    "cases": 38,
+    "with_false_alarm": 0
+   },
+   "fast_real_motion": {
+    "cases": 23,
+    "with_false_alarm": 23
+   },
+   "full_curtain": {
+    "cases": 8,
+    "with_false_alarm": 0
+   },
+   "leave_and_return": {
+    "cases": 23,
+    "with_false_alarm": 15
+   },
+   "lighting_change": {
+    "cases": 30,
+    "with_false_alarm": 0
+   },
+   "occlusion": {
+    "cases": 183,
+    "with_false_alarm": 100
+   },
+   "periodic_motion": {
+    "cases": 16,
+    "with_false_alarm": 0
+   },
+   "same_bench": {
+    "cases": 15,
+    "with_false_alarm": 0
+   },
+   "same_recording_same_split": {
+    "cases": 6,
+    "with_false_alarm": 0
+   },
+   "similar_side_by_side": {
+    "cases": 14,
+    "with_false_alarm": 7
+   },
+   "still_motion": {
+    "cases": 19,
+    "with_false_alarm": 0
+   },
+   "thin_smoke": {
+    "cases": 26,
+    "with_false_alarm": 0
+   },
+   "timestamp_jitter": {
+    "cases": 30,
+    "with_false_alarm": 0
+   },
+   "tool_exchange": {
+    "cases": 24,
+    "with_false_alarm": 8
+   },
+   "two_annotators_normal_jitter": {
+    "cases": 23,
+    "with_false_alarm": 0
+   },
+   "variable_frame_rate": {
+    "cases": 17,
+    "with_false_alarm": 0
+   }
+  },
+  "by_confidence": {
+   "sure": {
+    "right": 0,
+    "wrong": 0
+   },
+   "likely": {
+    "right": 115,
+    "wrong": 419
+   },
+   "unsure": {
+    "right": 0,
+    "wrong": 0
+   }
+  },
+  "clean": {
+   "datasets": 6,
+   "findings": 131
+  }
+ },
+ "careful": {
+  "by_kind": {
+   "missing_frame": {
+    "faults": 13,
+    "found": 11,
+    "recall": 0.8462,
+    "recall_ci": [
+     0.5776,
+     0.9567
+    ],
+    "findings": 11,
+    "right": 11,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7412,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "missing_label": {
+    "faults": 13,
+    "found": 3,
+    "recall": 0.2308,
+    "recall_ci": [
+     0.0818,
+     0.5026
+    ],
+    "findings": 4,
+    "right": 3,
+    "precision": 0.75,
+    "precision_ci": [
+     0.3006,
+     0.9544
+    ],
+    "false_alarms": 1,
+    "false_near_other_fault": 1
+   },
+   "track_gap": {
+    "faults": 14,
+    "found": 5,
+    "recall": 0.3571,
+    "recall_ci": [
+     0.1634,
+     0.6124
+    ],
+    "findings": 17,
+    "right": 5,
+    "precision": 0.2941,
+    "precision_ci": [
+     0.1328,
+     0.5313
+    ],
+    "false_alarms": 12,
+    "false_near_other_fault": 6
+   },
+   "id_switch": {
+    "faults": 14,
+    "found": 14,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7847,
+     1.0
+    ],
+    "findings": 14,
+    "right": 14,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7847,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "teleport": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 15,
+    "right": 13,
+    "precision": 0.8667,
+    "precision_ci": [
+     0.6212,
+     0.9626
+    ],
+    "false_alarms": 2,
+    "false_near_other_fault": 1
+   },
+   "duplicate": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 13,
+    "right": 13,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7719,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "box_outside": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 13,
+    "right": 13,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7719,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "invalid_mask": {
+    "faults": 13,
+    "found": 12,
+    "recall": 0.9231,
+    "recall_ci": [
+     0.6669,
+     0.9863
+    ],
+    "findings": 19,
+    "right": 19,
+    "precision": 1.0,
+    "precision_ci": [
+     0.8318,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "schema_drift": {
+    "faults": 13,
+    "found": 13,
+    "recall": 1.0,
+    "recall_ci": [
+     0.7719,
+     1.0
+    ],
+    "findings": 13,
+    "right": 13,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7719,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "clock_offset": {
+    "faults": 13,
+    "found": 9,
+    "recall": 0.6923,
+    "recall_ci": [
+     0.4237,
+     0.8732
+    ],
+    "findings": 9,
+    "right": 9,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7008,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "disagreement": {
+    "faults": 13,
+    "found": 11,
+    "recall": 0.8462,
+    "recall_ci": [
+     0.5776,
+     0.9567
+    ],
+    "findings": 12,
+    "right": 12,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7575,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   },
+   "leakage": {
+    "faults": 13,
+    "found": 7,
+    "recall": 0.5385,
+    "recall_ci": [
+     0.2914,
+     0.7679
+    ],
+    "findings": 7,
+    "right": 7,
+    "precision": 1.0,
+    "precision_ci": [
+     0.6457,
+     1.0
+    ],
+    "false_alarms": 0,
+    "false_near_other_fault": 0
+   }
+  },
+  "total": {
+   "faults": 158,
+   "found": 124,
+   "recall": 0.7848,
+   "recall_ci": [
+    0.7144,
+    0.8417
+   ],
+   "findings": 147,
+   "right": 132,
+   "precision": 0.898,
+   "precision_ci": [
+    0.8385,
+    0.9372
+   ],
+   "false_alarms": 15,
+   "false_per_1000_frames": 1.389
+  },
+  "hard_negatives": {
+   "aligned_kinematics_small_lag": {
+    "cases": 27,
+    "with_false_alarm": 0
+   },
+   "camera_pan": {
+    "cases": 36,
+    "with_false_alarm": 0
+   },
+   "camera_shake": {
+    "cases": 38,
+    "with_false_alarm": 0
+   },
+   "fast_real_motion": {
+    "cases": 23,
+    "with_false_alarm": 0
+   },
+   "full_curtain": {
+    "cases": 8,
+    "with_false_alarm": 0
+   },
+   "leave_and_return": {
+    "cases": 23,
+    "with_false_alarm": 0
+   },
+   "lighting_change": {
+    "cases": 30,
+    "with_false_alarm": 0
+   },
+   "occlusion": {
+    "cases": 183,
+    "with_false_alarm": 13
+   },
+   "periodic_motion": {
+    "cases": 16,
+    "with_false_alarm": 0
+   },
+   "same_bench": {
+    "cases": 15,
+    "with_false_alarm": 0
+   },
+   "same_recording_same_split": {
+    "cases": 6,
+    "with_false_alarm": 0
+   },
+   "similar_side_by_side": {
+    "cases": 14,
+    "with_false_alarm": 0
+   },
+   "still_motion": {
+    "cases": 19,
+    "with_false_alarm": 0
+   },
+   "thin_smoke": {
+    "cases": 26,
+    "with_false_alarm": 0
+   },
+   "timestamp_jitter": {
+    "cases": 30,
+    "with_false_alarm": 0
+   },
+   "tool_exchange": {
+    "cases": 24,
+    "with_false_alarm": 0
+   },
+   "two_annotators_normal_jitter": {
+    "cases": 23,
+    "with_false_alarm": 0
+   },
+   "variable_frame_rate": {
+    "cases": 17,
+    "with_false_alarm": 0
+   }
+  },
+  "by_confidence": {
+   "sure": {
+    "right": 0,
+    "wrong": 0
+   },
+   "likely": {
+    "right": 132,
+    "wrong": 15
+   },
+   "unsure": {
+    "right": 0,
+    "wrong": 0
+   }
+  },
+  "clean": {
+   "datasets": 6,
+   "findings": 6
+  }
+ },
+ "missed": [
+  {
+   "dataset": "ds-drift",
+   "kind": "missing_label",
+   "clip": "take-03",
+   "frames": [
+    107,
+    108
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-harbor",
+   "kind": "leakage",
+   "clip": "s03",
+   "frames": [
+    -1,
+    -1
+   ],
+   "note": "crop"
+  },
+  {
+   "dataset": "ds-harbor",
+   "kind": "track_gap",
+   "clip": "s04",
+   "frames": [
+    27,
+    31
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-harbor",
+   "kind": "teleport",
+   "clip": "s04",
+   "frames": [
+    51,
+    54
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-nickel",
+   "kind": "id_switch",
+   "clip": "s03",
+   "frames": [
+    90,
+    90
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-pumice",
+   "kind": "missing_label",
+   "clip": "s04",
+   "frames": [
+    0,
+    8
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-quartz",
+   "kind": "track_gap",
+   "clip": "clip_002",
+   "frames": [
+    127,
+    140
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-tundra",
+   "kind": "track_gap",
+   "clip": "s02",
+   "frames": [
+    23,
+    27
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-vellum",
+   "kind": "missing_label",
+   "clip": "take-03",
+   "frames": [
+    91,
+    94
+   ],
+   "note": ""
+  },
+  {
+   "dataset": "ds-zephyr",
+   "kind": "missing_label",
+   "clip": "clip_005",
+   "frames": [
+    46,
+    55
+   ],
+   "note": ""
+  }
+ ],
+ "false_alarms": [],
+ "note": "no longer blind: scored again after the fixes of both audits"
+}

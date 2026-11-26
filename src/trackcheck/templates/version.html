@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Version {{ v.id[:12] }}{% endblock %}
+{% block content %}
+<div class="head"><div><div class="eyebrow">{{ {'import': 'Imported', 'layer': 'One file added', 'apply': 'Corrections applied'}[v.kind] }} by {{ v.author }} · {{ v.ts | when }} UTC</div>
+  <h1>Version {{ v.id[:12] }}</h1>{% if v.note %}<p class="lead">{{ v.note }}</p>{% endif %}</div>
+  <div class="tools"><a class="btn" href="/versions">← All versions</a></div></div>
+{% if rebuilt %}<p class="note {{ 'ok' if rebuilt.same else 'err' }}" role="status">{% if rebuilt.same %}Rebuilt from the source files through {{ rebuilt.steps | length }} version{{ 's' if rebuilt.steps | length != 1 }}: every byte is the same.{% else %}The rebuild gave something else. Do not use this version until it is explained.{% endif %}</p>{% endif %}
+<div class="split{{ ' gap-top' if rebuilt }}">
+  <div class="stack">
+    <div class="card"><h2>What changed</h2>
+      {% if d %}
+      <p class="small muted gap-top-s">Compared with <a href="/versions/{{ base[:12] }}">{{ base[:12] }}</a></p>
+      {% set s = d.summary %}
+      <div class="table-wrap gap-top"><table><tbody>
+        {% for k, n in (('boxes_moved', 'Boxes moved'), ('shapes_added', 'Records added'), ('shapes_removed', 'Records removed'), ('masks_changed', 'Masks changed'), ('labels_changed', 'Labels changed'), ('tracks_added', 'Tracks added'), ('tracks_removed', 'Tracks removed'), ('clips_changed', 'Clips changed')) %}
+        {% if s[k] %}<tr><td>{{ n }}</td><td class="n">{{ s[k] }}</td></tr>{% endif %}{% endfor %}
+        {% if d.layers_added %}<tr><td>Annotation files added</td><td class="n">{{ d.layers_added | length }}</td></tr>{% endif %}
+        {% if not s.values() | select | list and not d.layers_added %}<tr><td class="muted">Nothing in the annotations: only the category table or a schema entry.</td></tr>{% endif %}
+      </tbody></table></div>
+      {% for la in d.layers %}
+      <h2 class="h3 gap-top">{{ la.clip }}, {{ la.annotator }}</h2>
+      <ul class="hist">{% for t in la.tracks %}<li>{{ t.label[1] }} {{ t.src_id }}{% if t.label[0] != t.label[1] %}: label {{ t.label[0] }} became {{ t.label[1] }}{% endif %}
+        {% for k, n in (('added', 'added'), ('removed', 'removed'), ('masks', 'mask changed'), ('other', 'attributes changed')) %}{% if t[k] %}<br><span class="small muted">{{ n }} in frames {{ t[k][:12] | join(', ') }}{{ '…' if t[k] | length > 12 }}</span>{% endif %}{% endfor %}
+        {% if t.moved %}<br><span class="small muted">moved in {% for x in t.moved[:8] %}frame {{ x.frame }} (overlap {{ '%.2f' % (x.iou / 1000) }}){{ ', ' if not loop.last }}{% endfor %}{{ '…' if t.moved | length > 8 }}</span>{% endif %}</li>{% endfor %}
+        {% for t in la.new %}<li>new track {{ t.label }} {{ t.src_id }} with {{ t.shapes }} records</li>{% endfor %}{% for t in la.gone %}<li>track {{ t.label }} {{ t.src_id }} removed ({{ t.shapes }} records)</li>{% endfor %}
+        {% for k, x in la.categories.items() %}<li>category {{ k }}: {{ x[0] }} became {{ x[1] }}</li>{% endfor %}</ul>
+      {% endfor %}
+      {% for c in d.clips %}<h2 class="h3 gap-top">{{ c.clip }}</h2><ul class="hist">{% for k, x in c.changed.items() %}<li>{{ k | replace('_', ' ') }}: {{ x[0] }} became {{ x[1] }}</li>{% endfor %}</ul>{% endfor %}
+      {% else %}<p class="small muted gap-top-s">The first version: {{ tree.clips | length }} clips imported from files.</p>{% endif %}
+    </div>
+    {% if base %}<div class="card"><h2>What it did to the findings</h2>
+      <p class="small muted gap-top-s">{{ gone | length }} gone, {{ new | length }} new, {{ total }} in this version.</p>
+      {% if gone or new %}<ul class="hist">{% for f in gone %}<li><span class="tag ok">gone</span> {{ KINDS[f.kind] }}, {{ f.clip }}, {{ m.frames(f) }}<br><span class="small muted">{{ f.message }}</span></li>{% endfor %}{% for f in new %}<li><span class="tag err">new</span> {{ KINDS[f.kind] }}, {{ f.clip }}, {{ m.frames(f) }}<br><span class="small muted">{{ f.message }}</span></li>{% endfor %}</ul>{% endif %}</div>{% endif %}
+  </div>
+  <aside class="stack">
+    <div class="card"><h2 class="h3">Identity</h2><dl class="facts gap-top-s"><dt>Version</dt><dd><code class="small any">{{ v.id }}</code></dd><dt>Content</dt><dd><code class="small any">{{ v.content }}</code></dd><dt>Parent</dt><dd>{% if v.parent %}<a href="/versions/{{ v.parent[:12] }}">{{ v.parent[:12] }}</a>{% else %}none{% endif %}</dd><dt>Findings</dt><dd>{{ total }}</dd></dl>
+      <form method="post" action="/versions/{{ v.id[:12] }}/rebuild" class="gap-top"><input type="hidden" name="csrf" value="{{ a.csrf }}"><button class="btn block">{{ m.icon('cycle') }}Rebuild and compare</button></form></div>
+    <div class="card"><h2 class="h3">Export</h2>
+      {% if can(a.role, 'export') %}<p class="small muted gap-top-s">A zip with the files, a datasheet and the hash of every file.</p>
+      <form method="post" action="/versions/{{ v.id[:12] }}/export" class="stack gap-top"><input type="hidden" name="csrf" value="{{ a.csrf }}">
+        <label class="field">Format<select name="fmt">{% for x in formats %}<option value="{{ x }}">{{ {'native': 'as annotated', 'cvat': 'CVAT for video 1.1', 'coco': 'COCO', 'mot': 'MOT'}[x] }}</option>{% endfor %}</select></label><button class="btn primary block">Download</button></form>
+      {% else %}<p class="note gap-top-s">A steward exports. Your role is {{ a.role }}.</p>{% endif %}</div>
+    <div class="card"><h2 class="h3">Compare</h2><form method="get" class="stack gap-top-s"><label class="field">With version<select name="against">{% for x in vs %}{% if x.id != v.id %}<option value="{{ x.id[:12] }}" {{ 'selected' if base and x.id == base }}>{{ x.id[:12] }}</option>{% endif %}{% endfor %}</select></label><button class="btn block">Compare</button></form></div>
+  </aside>
+</div>
+{% endblock %}

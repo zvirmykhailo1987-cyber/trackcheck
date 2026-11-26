@@ -1,0 +1,193 @@
+{
+ "what": "synthetic month, rules only, simulated people; see the docstring of scripts/simulate.py",
+ "assumptions": {
+  "seconds_per_finding": 45,
+  "reviewer_right_when_real": 0.96,
+  "reviewer_right_when_false": 0.92
+ },
+ "summary": "20 working days, 3996 frames, 72 injected faults: 72 findings to review (8 false alarms, about 0.9 h at an assumed 45 s each), 20 versions. Places where the annotation is wrong against the drawn world: 645 before the review, 433 after it, 381 in the same work before any fault was injected.",
+ "frames": 3996,
+ "faults": {
+  "box_outside": 7,
+  "clock_offset": 9,
+  "disagreement": 4,
+  "duplicate": 7,
+  "id_switch": 4,
+  "invalid_mask": 3,
+  "leakage": 6,
+  "missing_frame": 5,
+  "missing_label": 4,
+  "schema_drift": 6,
+  "teleport": 8,
+  "track_gap": 9
+ },
+ "tally": {
+  "accepted": 49,
+  "blocked": 0,
+  "conflicts_stopped": 6,
+  "false_alarm": 8,
+  "findings": 72,
+  "judged_wrongly": 3,
+  "known_issues": 12,
+  "real": 64,
+  "rejected": 11,
+  "undone": 2
+ },
+ "findings_a_naive_script_would_queue": 568,
+ "review_hours_at_assumed_speed": 0.9,
+ "versions_published": 20,
+ "killed_while_publishing": 2,
+ "problems": [],
+ "world_before": {
+  "boxes_of_nobody": 42,
+  "no_box": 420,
+  "places": 22714,
+  "right": 22111,
+  "wrong_box": 183
+ },
+ "world_after": {
+  "boxes_of_nobody": 12,
+  "no_box": 344,
+  "places": 22714,
+  "right": 22293,
+  "wrong_box": 77
+ },
+ "world_without_faults": {
+  "no_box": 307,
+  "places": 22714,
+  "right": 22333,
+  "wrong_box": 74
+ },
+ "right_share_before_after_without_faults": [
+  0.9735,
+  0.9815,
+  0.9832
+ ],
+ "wrong_places_before_after_without_faults": [
+  645,
+  433,
+  381
+ ],
+ "days": [
+  {
+   "day": 1,
+   "faults": 3,
+   "findings": 3,
+   "findings_next_morning": 2
+  },
+  {
+   "day": 2,
+   "faults": 3,
+   "findings": 2,
+   "findings_next_morning": 0
+  },
+  {
+   "day": 3,
+   "faults": 2,
+   "findings": 2,
+   "findings_next_morning": 0
+  },
+  {
+   "day": 4,
+   "faults": 4,
+   "findings": 4,
+   "findings_next_morning": 2
+  },
+  {
+   "day": 5,
+   "faults": 3,
+   "findings": 3,
+   "findings_next_morning": 1
+  },
+  {
+   "day": 6,
+   "faults": 3,
+   "findings": 4,
+   "findings_next_morning": 1
+  },
+  {
+   "day": 7,
+   "faults": 2,
+   "findings": 2,
+   "findings_next_morning": 1
+  },
+  {
+   "day": 8,
+   "faults": 5,
+   "findings": 5,
+   "findings_next_morning": 1
+  },
+  {
+   "day": 9,
+   "faults": 4,
+   "findings": 4,
+   "findings_next_morning": 0
+  },
+  {
+   "day": 10,
+   "faults": 5,
+   "findings": 5,
+   "findings_next_morning": 3
+  },
+  {
+   "day": 11,
+   "faults": 5,
+   "findings": 4,
+   "findings_next_morning": 1
+  },
+  {
+   "day": 12,
+   "faults": 4,
+   "findings": 4,
+   "findings_next_morning": 0
+  },
+  {
+   "day": 13,
+   "faults": 3,
+   "findings": 3,
+   "findings_next_morning": 2
+  },
+  {
+   "day": 14,
+   "faults": 5,
+   "findings": 5,
+   "findings_next_morning": 0
+  },
+  {
+   "day": 15,
+   "faults": 3,
+   "findings": 3,
+   "findings_next_morning": 2
+  },
+  {
+   "day": 16,
+   "faults": 3,
+   "findings": 4,
+   "findings_next_morning": 1
+  },
+  {
+   "day": 17,
+   "faults": 2,
+   "findings": 3,
+   "findings_next_morning": 1
+  },
+  {
+   "day": 18,
+   "faults": 6,
+   "findings": 5,
+   "findings_next_morning": 0
+  },
+  {
+   "day": 19,
+   "faults": 3,
+   "findings": 3,
+   "findings_next_morning": 1
+  },
+  {
+   "day": 20,
+   "faults": 4,
+   "findings": 4,
+   "findings_next_morning": 3
+  }
+ ]
+}

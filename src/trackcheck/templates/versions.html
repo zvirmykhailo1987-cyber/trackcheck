@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Versions{% endblock %}
+{% block content %}
+<div class="head"><div><div class="eyebrow">Lineage</div><h1>Versions</h1>
+  <p class="lead">A version is its content: its name is the hash of everything in it. It holds no date and no author, so it can be rebuilt from its sources and compared byte for byte.</p></div></div>
+<div class="split">
+  <div class="card">
+    <ol class="lineage" reversed>
+      {% set most = [counts.values() | max if counts else 1, 1] | max %}
+      {% for v in vs | reverse %}
+      <li class="{{ 'now' if head and v.id == head.id }}"><a class="id" href="/versions/{{ v.id[:12] }}">{{ v.id[:12] }}</a>{% if head and v.id == head.id %} <span class="tag accent">current</span>{% endif %}
+        {% if v.note %}<p>{{ v.note }}</p>{% endif %}
+        <p class="small muted">{{ {'import': 'Imported', 'layer': 'One file added', 'apply': 'Corrections applied'}[v.kind] }} by {{ v.author }}, {{ v.ts | when }} UTC</p>
+        <div class="meter"><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="bg" width="100" height="8" rx="3"/><rect class="fg" width="{{ '%.1f' % (100 * counts[v.id] / most) }}" height="8" rx="3"/></svg><span>{{ counts[v.id] }} findings</span></div></li>
+      {% endfor %}
+    </ol>
+    {% if not vs %}{{ m.empty('There is no version yet.', 'route', '/', 'Overview') }}{% endif %}
+  </div>
+  <aside class="stack">
+    <div class="card"><h2>Next version</h2>
+      {% if pending %}
+      <p class="small muted gap-top-s">{{ pending | length }} accepted correction{{ 's' if pending | length != 1 }}:</p>
+      <ul class="hist">{% for d in pending %}<li><a href="/findings/{{ d.finding }}">{{ says(d.ops) | join('; ') }}</a><br><span class="small muted">{{ d.user }}: {{ d.reason }}</span></li>{% endfor %}</ul>
+      {% if can(a.role, 'publish') %}
+      <form method="post" action="/publish" class="stack gap-top"><input type="hidden" name="csrf" value="{{ a.csrf }}"><input type="hidden" name="base" value="{{ head.id }}">
+        <label class="field" for="note">Note<textarea id="note" name="note" maxlength="500" placeholder="What this version is for"></textarea></label>
+        <button class="btn primary block">Publish a version</button></form>
+      {% else %}<p class="note gap-top">A steward publishes. Your role is {{ a.role }}.</p>{% endif %}
+      {% else %}<p class="small muted gap-top-s">No accepted corrections are waiting. Accept a fault in the <a href="/queue">queue</a> first.</p>{% endif %}
+    </div>
+    {% if again %}<div class="card"><h2 class="h3">To be decided again</h2><p class="small muted gap-top-s">The data under these decisions changed after they were made. They do not count until somebody looks again.</p>
+      <ul class="hist">{% for d in again %}<li><a href="/findings/{{ d.finding }}">{{ d.action }} by {{ d.user }}</a><br><span class="small muted">{{ d.reason }}</span></li>{% endfor %}</ul></div>{% endif %}
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <div class="eyebrow">{{ ds.name }} · version {{ head.id[:8] }}</div>
+    <h1>What to look at before this dataset is used</h1>
+    <p class="lead">{{ ds.clips | length }} clips, {{ frames | num }} frames and {{ records | num }} annotation records, checked by rules. Each finding shows the numbers and the frames it rests on.</p>
+  </div>
+  <div class="tools"><a class="btn primary" href="/queue">{{ m.icon('tasks') }}Open the queue</a></div>
+</div>
+
+<div class="grid g4 kpis">
+  <div class="card kpi raised"><div class="v accent">{{ o.todo | length }}</div><div class="l">findings waiting for a person</div>
+    <div class="vs">{{ o.conf['sure'] }} sure, {{ o.conf['likely'] }} likely, {{ o.conf['unsure'] }} unsure</div></div>
+  <div class="card kpi"><div class="v">{{ pending | length }}</div><div class="l">accepted corrections not in a version yet</div>
+    <div class="vs">{% if pending %}<a href="/versions">Publish a version</a>{% else %}nothing to publish{% endif %}</div></div>
+  <div class="card kpi"><div class="v">{{ o.states['rejected'] }}</div><div class="l">judged false alarms</div>
+    <div class="vs">kept with the reason, not shown again</div></div>
+  <div class="card kpi"><div class="v">{{ o.states['confirmed'] }}</div><div class="l">known issues left in</div>
+    <div class="vs">they stay in the list of every export</div></div>
+</div>
+
+<section>
+  <h2>Where they are</h2>
+  <p class="sub">One strip per clip, from its first frame to its last. Magenta waits for a decision, grey is decided.</p>
+  <div class="card"><div class="clips">
+    {% for c in clips %}
+    <div class="cliprow"><span><a href="/clips/{{ c.clip.id }}">{{ c.clip.id }}</a><span class="small muted">{{ c.clip.split }}</span></span>
+      {{ m.strip(c.strip, c.clip.id) }}
+      <span class="small muted num">{{ c.open }} open</span></div>
+    {% endfor %}
+  </div></div>
+</section>
+
+<div class="grid g2">
+  <section>
+    <h2>Findings by kind</h2>
+    <p class="sub">In the current version.</p>
+    <div class="card">
+      {% set top = [o.top, 1] | max %}{% set bw = 230 %}
+      <svg class="chart" viewBox="0 0 420 {{ o.kinds | length * 27 + 6 }}" role="group" aria-label="Findings by kind, open and decided">
+        {% for k in o.kinds %}{% set y = loop.index0 * 27 %}
+        <a href="/queue?kind={{ k.kind }}&amp;state=all"><text class="lbl" x="0" y="{{ y + 17 }}">{{ k.name }}</text></a>
+        <rect class="b-open" x="154" y="{{ y + 5 }}" width="{{ '%.1f' % (bw * k.open / top) }}" height="16" rx="2"/>
+        <rect class="b-done" x="{{ '%.1f' % (154 + bw * k.open / top) }}" y="{{ y + 5 }}" width="{{ '%.1f' % (bw * k.done / top) }}" height="16" rx="2"/>
+        <text class="val" x="{{ '%.1f' % (162 + bw * k.total / top) }}" y="{{ y + 17 }}">{{ k.total }}</text>
+        {% endfor %}
+        <line class="axis" x1="154" x2="154" y1="0" y2="{{ o.kinds | length * 27 }}"/>
+      </svg>
+      <div class="legend"><span><i class="open"></i>waiting</span><span><i class="done"></i>decided</span><span>number of findings</span></div>
+    </div>
+  </section>
+  <section>
+    <h2>First in the queue</h2>
+    <p class="sub">The most certain ones first.</p>
+    <div class="card">
+      {% if queue %}<ul class="list">{% for f in queue %}{{ m.finding_row(f) }}{% endfor %}</ul><p class="more-l"><a href="/queue">All waiting findings →</a></p>
+      {% else %}{{ m.empty('Nothing is waiting for a decision.', 'check', '/versions', 'See the versions') }}{% endif %}
+    </div>
+  </section>
+</div>
+{% if skipped %}
+<section><h2>Checks that could not speak</h2><p class="sub">Silence here is not a clean result.</p>
+  <div class="note"><ul>{% for s in skipped %}<li>{{ s }}</li>{% endfor %}</ul></div></section>
+{% endif %}
+{% endblock %}

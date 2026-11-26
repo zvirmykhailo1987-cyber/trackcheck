@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}{{ KINDS[f.kind] }} in {{ f.clip }}{% endblock %}
+{% macro hidden(action, a, head, seen) %}<input type="hidden" name="csrf" value="{{ a.csrf }}"><input type="hidden" name="base" value="{{ head.id }}"><input type="hidden" name="seen" value="{{ seen }}"><input type="hidden" name="action" value="{{ action }}">{% endmacro %}
+{% macro reason(id, hint) %}<label class="field" for="{{ id }}">Reason<textarea id="{{ id }}" name="reason" required minlength="3" maxlength="500" placeholder="{{ hint }}"></textarea></label>{% endmacro %}
+{% block content %}
+<div class="head">
+  <div>
+    <div class="eyebrow">{{ f.clip }} · {{ m.frames(f) }}{% if f.annotator %} · annotated by {{ f.annotator }}{% endif %}</div>
+    <h1>{{ KINDS[f.kind] }}</h1>
+  </div>
+  <div class="tools">
+    {% if prev %}<a class="btn" href="/findings/{{ prev }}">← Previous</a>{% endif %}
+    {% if next %}<a class="btn" href="/findings/{{ next }}">Next →</a>{% endif %}
+  </div>
+</div>
+{% if error %}<p class="note err" role="alert">{{ error }}</p>{% endif %}
+<div class="split{{ ' gap-top' if error }}">
+  <div class="stack">
+    <div class="card raised">
+      <div class="row">{{ m.state(state, true) }}{{ m.conf(f.confidence) }}<span class="tag">found by rules</span></div>
+      <p class="claim">{{ f.message }}</p>
+      <ol class="evidence">{% for e in f.evidence %}<li><span>{{ e }}</span></li>{% endfor %}</ol>
+      {% if advice %}<p class="note gap-top"><span class="tag accent">model opinion: {{ advice.verdict }}</span> {{ advice.reason }} <span class="small">Written by {{ advice.model }}, cites {% for c in advice.cites %}“{{ c.quote }}”{{ ', ' if not loop.last }}{% endfor %}. It can be wrong and decides nothing.</span></p>{% endif %}
+    </div>
+
+    <div class="plate">
+      <div class="film n{{ film | length + other_film | length }}">
+        {% for fr in film %}{{ m.picture(fr, clip, zoom, pixels, fr.inside, named=(f.kind in ('id_switch', 'duplicate') and f.tracks | length > 1), tell=other is not none) }}{% endfor %}
+        {% for fr in other_film %}{{ m.picture(fr, other, {'x': 0, 'y': 0, 'w': other.width, 'h': other.height}, pixels, tell=true) }}{% endfor %}
+      </div>
+      <div class="key">
+        {% if f.tracks %}<span><svg viewBox="0 0 22 10"><rect class="bx focus" x="2" y="1.5" width="18" height="7"/></svg>{{ {'disagreement': 'the first annotator', 'id_switch': 'the first track', 'duplicate': 'the first track' if f.tracks | length > 1 else 'the track in question'}.get(f.kind, 'the track in question') }}</span>{% endif %}
+        {% if f.kind in ('id_switch', 'duplicate') and f.tracks | length > 1 %}<span><svg viewBox="0 0 22 10"><rect class="bx focus t1" x="2" y="1.5" width="18" height="7"/></svg>the second track</span>{% endif %}
+        {% if f.kind == 'disagreement' %}<span><svg viewBox="0 0 22 10"><rect class="bx second" x="2" y="1.5" width="18" height="7"/></svg>the second annotator</span>{% endif %}
+        {% if chosen and chosen.boxes %}<span><svg viewBox="0 0 22 10"><rect class="bx prop" x="2" y="1.5" width="18" height="7"/></svg>proposed: {{ chosen.title | lower }}</span>{% endif %}
+        <span><svg viewBox="0 0 22 10"><rect class="bx quiet" x="2" y="1.5" width="18" height="7"/></svg>other tracks</span>
+        {% if other %}<span>{{ clip.id }} is in {{ clip.split }}, {{ other.id }} is in {{ other.split }}</span>{% endif %}
+      </div>
+    </div>
+
+    {% if chart %}
+    <div class="card">
+      <h2 class="h3">{{ {'missing_frame': 'Time between frames', 'clock_offset': 'Speed of the tool: video against kinematics'}.get(f.kind, 'Where the box is, frame by frame') }}</h2>
+      <div class="gap-top-s">{{ m.linechart(chart, 'Chart of the finding') }}</div>
+      {% if chart.lag_ms is defined %}<p class="small muted gap-top-s">The two curves fit best when the kinematics are moved by {{ '%+.0f' % (-chart.lag_ms) }} ms.</p>{% endif %}
+    </div>
+    {% endif %}
+    {% if lane and f.first >= 0 %}<div class="card tight"><div class="row between"><h2 class="h3">In the clip</h2><a class="small" href="/clips/{{ f.clip }}?f={{ first }}{{ '&layer=' ~ f.annotator if f.annotator }}">Open the clip here →</a></div>{{ m.lanes(lane, '/clips/' ~ f.clip ~ ('?layer=' ~ f.annotator ~ '&f=' if f.annotator else '?f=')) }}</div>{% endif %}
+  </div>
+
+  <aside class="stack">
+    <div class="card">
+      <h2>Decision</h2>
+      {% if outdated %}<p class="note gap-top-s">Somebody decided about this before, on other data: the records under the finding have changed since. The old decision does not count.</p>{% endif %}
+      {% if can(a.role, 'decide') and mine %}
+      <p class="note gap-top-s">This is your own annotation. Somebody else has to decide about it.</p>
+      {% elif can(a.role, 'decide') %}
+      <details class="act" open><summary>{{ m.icon('check') }}It is a fault</summary>
+        <form method="post" action="/findings/{{ f.id }}">{{ hidden('accept', a, head, seen) }}
+          <fieldset>
+            <legend class="sr">What to do about it</legend>
+            {% for p in proposals %}
+            <label class="radio"><input type="radio" name="proposal" value="{{ p.name }}" {{ 'checked' if chosen and p.name == chosen.name }}><span>{{ p.title }}{% if not p.good %} <span class="tag err">unreliable here</span>{% endif %}</span>
+              <span class="small">{% for s in says(p.ops) %}{{ s }}{{ '; ' if not loop.last }}{% endfor %}{% for n in p.notes %}<br>{{ n }}{% endfor %}{% if chosen and p.name != chosen.name and p.boxes %}<br><a href="/findings/{{ f.id }}?show={{ p.name }}">Show it on the pictures</a>{% endif %}</span></label>
+            {% endfor %}
+            <label class="radio"><input type="radio" name="proposal" value="none" {{ 'checked' if not proposals }}><span>Change nothing</span><span class="small">kept as a known issue; it stays in the list of every export</span></label>
+          </fieldset>
+          {{ reason('r1', 'What you saw in the pictures') }}
+          <button class="btn primary block">Confirm the fault</button>
+        </form></details>
+      {% if f.kind not in ('missing_frame', 'invalid_mask') and (f.kind in ('leakage', 'clock_offset') or (tracks and f.kind != 'id_switch') or f.tracks | length == 2) %}
+      <details class="act"><summary>{{ m.icon('pen') }}Correct it differently</summary>
+        <form method="post" action="/findings/{{ f.id }}">{{ hidden('fix', a, head, seen) }}
+          {% if f.kind == 'schema_drift' %}
+          <label class="field">Label<select name="label">{% for s in schema %}<option>{{ s }}</option>{% endfor %}</select></label>
+          {% elif f.kind == 'leakage' %}
+          <div class="xy"><label class="field">Clip<select name="clip"><option>{{ f.clip }}</option><option>{{ f.key }}</option></select></label><label class="field">Split<select name="split"><option>train</option><option>val</option><option>test</option></select></label></div>
+          {% elif f.kind == 'clock_offset' %}
+          <label class="field">Move the kinematics by, ms<input type="text" inputmode="decimal" name="ms" class="mono" value="{{ '%+.0f' % (-chart.lag_ms) if chart and chart.lag_ms is defined else '0' }}"></label>
+          {% elif f.kind == 'id_switch' %}
+          <div class="xy"><label class="field">Exchange from frame<input type="number" name="first" class="mono" value="{{ f.first }}"></label><label class="field">to frame<input type="number" name="last" class="mono" value="{{ f.last }}"></label></div>
+          {% else %}
+          <div class="xy"><label class="field">Track<select name="track">{% for t in tracks %}<option value="{{ t.id }}">{{ t.label }} {{ t.src_id }}</option>{% endfor %}</select></label><label class="field">Frame<input type="number" name="frame" class="mono" value="{{ first }}"></label>
+          {% set v = box.as_list() if box else [0, 0, 0, 0] %}
+          {% for k, l in (('x1', 'left'), ('y1', 'top'), ('x2', 'right'), ('y2', 'bottom')) %}<label class="field">{{ l }}, px<input type="text" inputmode="decimal" name="{{ k }}" class="mono" value="{{ v[loop.index0] | px }}"></label>{% endfor %}</div>
+          {% endif %}
+          {{ reason('r2', 'Why this is better') }}
+          <button class="btn block">Record this correction</button>
+        </form></details>
+      {% endif %}
+      <details class="act"><summary>{{ m.icon('x') }}False alarm</summary>
+        <form method="post" action="/findings/{{ f.id }}">{{ hidden('reject', a, head, seen) }}
+          {{ reason('r3', 'What it really is, for example: the tool is behind the cover') }}
+          <button class="btn block">Reject the finding</button></form></details>
+      {% if undoable %}
+      <details class="act"><summary>{{ m.icon('cycle') }}Take the last decision back</summary>
+        <form method="post" action="/findings/{{ f.id }}">{{ hidden('undo', a, head, seen) }}
+          {{ reason('r4', 'Why') }}<button class="btn block">Undo</button></form></details>
+      {% endif %}
+      {% else %}
+      <p class="note gap-top-s">Reviewers decide. Your role is {{ a.role }}: {{ ROLE_SAYS[a.role] }}.</p>
+      {% endif %}
+    </div>
+    <div class="card">
+      <h2 class="h3">History</h2>
+      {% if history %}
+      <ul class="hist">{% for d in history | reverse %}<li><strong>{{ {'accept': 'Accepted', 'fix': 'Corrected', 'reject': 'Rejected', 'undo': 'Taken back'}[d.action] }}</strong> by {{ d.user }}, {{ d.ts | when }} UTC<br>{{ d.reason }}{% if d.ops %}<br><span class="small muted">{{ says(d.ops) | join('; ') }}</span>{% endif %}{% if d.published %}<br><a class="small" href="/versions/{{ d.published[:12] }}">in version {{ d.published[:8] }}</a>{% endif %}</li>{% endfor %}</ul>
+      {% else %}<p class="small muted gap-top-s">Nobody has decided yet.</p>{% endif %}
+    </div>
+    <div class="card"><h2 class="h3">Reference</h2>
+      <dl class="facts gap-top-s"><dt>Finding</dt><dd><code>{{ f.id }}</code></dd><dt>Clip</dt><dd><a href="/clips/{{ clip.id }}">{{ clip.id }}</a>, {{ clip.split }}</dd><dt>Recording</dt><dd>{{ clip.recording }}</dd>
+        {% for t in tracks %}<dt>Track</dt><dd>{{ t.label }} {{ t.src_id }}<br><code class="small">{{ t.id }}</code></dd>{% endfor %}</dl></div>
+  </aside>
+</div>
+{% endblock %}

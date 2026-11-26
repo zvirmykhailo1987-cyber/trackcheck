@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Logs{% endblock %}
+{% block content %}
+<div class="head"><div><div class="eyebrow">Append-only, chained by hash</div><h1>Logs</h1><p class="lead">What people did, and which pictures they saw. Rows cannot be changed or deleted; each carries the hash of the one before it.</p></div></div>
+{% for name, rows, says in (('audit', audit, 'Decisions, versions, exports, users'), ('access', access, 'Sign-ins, pictures and refusals')) %}
+<section class="{{ 'first' if loop.first }}"><h2>{{ {'audit': 'Audit', 'access': 'Access'}[name] }}</h2><p class="sub">{{ says }}. {{ counts[name] }} entr{{ 'ies' if counts[name] != 1 else 'y' }}, the last {{ rows | length }} shown.
+  {% if broken[name] %}<span class="tag err">broken: {{ broken[name] }}</span>{% else %}<span class="tag ok">chain is whole</span>{% endif %}</p>
+  {% if rows %}<div class="table-wrap cards" tabindex="0" role="region" aria-label="{{ name }} log"><table><thead><tr><th class="n">No.</th><th>Time, UTC</th><th>Who</th><th>What</th><th>Target</th><th>Detail</th><th>Hash</th></tr></thead><tbody>
+  {% for r in rows %}<tr><td class="n">{{ r.seq }}</td><td class="nowrap">{{ r.ts | when }}</td><td>{{ r.actor }}</td><td class="nowrap">{{ r.action }}</td><td class="nowrap"><code>{{ r.target[:14] }}{{ '…' if r.target | length > 14 }}</code></td><td class="wide small any">{{ r.detail[:180] }}{{ '…' if r.detail | length > 180 }}</td><td><code>{{ r.hash[:8] }}</code></td></tr>{% endfor %}</tbody></table></div>
+  {% else %}<div class="card">{{ m.empty('No entries yet.', 'book', '/', 'Overview') }}</div>{% endif %}</section>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,91 @@
+{# Shared pieces of the design system (docs/DESIGN.md). #}
+{% macro icon(name) -%}
+<svg class="i" aria-hidden="true" focusable="false"><use href="/static/icons.svg#{{ name }}"></use></svg>
+{%- endmacro %}
+
+{# confidence is shown as weight: three bars #}
+{% macro conf(c) -%}
+{%- set n = {'sure': 3, 'likely': 2, 'unsure': 1}[c] -%}
+<span class="conf"><svg viewBox="0 0 22 8" aria-hidden="true">{% for i in range(3) %}<rect class="seg{{ ' on' if i < n }}" x="{{ i * 8 }}" y="0" width="6" height="8" rx="1.5"/>{% endfor %}</svg>{{ CONF_LABEL[c] }}</span>
+{%- endmacro %}
+
+{% macro state(s, big=false) -%}
+{%- set ic = {'open': 'ask', 'returned': 'cycle', 'accepted': 'check', 'confirmed': 'doc', 'rejected': 'x'}[s] -%}
+<span class="chip {{ s }}{{ ' big' if big }}">{{ icon(ic) }}{{ STATE_LABEL[s] }}</span>
+{%- endmacro %}
+
+{% macro frames(f) -%}
+{%- if f.first < 0 -%}whole clip{%- elif f.first == f.last -%}frame {{ f.first }}{%- else -%}frames {{ f.first }}–{{ f.last }}{%- endif -%}
+{%- endmacro %}
+
+{% macro strip(s, clip) -%}
+<svg class="ministrip" viewBox="0 0 {{ s.w }} 14" preserveAspectRatio="none" role="group" aria-label="Where the findings of {{ clip }} are">
+  <rect class="bg" x="0" y="3" width="{{ s.w }}" height="8" rx="2"/>
+  {%- for k in s.whole[:1] %}<a href="/findings/{{ k.id }}" aria-label="{{ k.message }}"><rect class="whole" x="0" y="6" width="{{ s.w }}" height="2"><title>{{ k.message }}</title></rect></a>{% endfor %}
+  {%- for k in s.marks %}<a href="/findings/{{ k.id }}" aria-label="{{ k.title }}"><rect class="{{ k.cls }}" x="{{ k.x }}" y="0" width="{{ k.w }}" height="14" rx="1.5"><title>{{ k.title }}</title></rect></a>{% endfor %}
+</svg>
+{%- endmacro %}
+
+{% macro rate(x) -%}
+{%- if x is none -%}<span class="muted">—</span>
+{%- else -%}<span class="rate"><span>{{ x | pct }}</span><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="bg" width="100" height="8" rx="3"/><rect class="fg" width="{{ '%.2f' % (100 * x) }}" height="8" rx="3"/></svg></span>{%- endif -%}
+{%- endmacro %}
+
+{% macro empty(text, ic='search', href='/', action='Back to the overview') -%}
+<div class="empty" data-state="empty">{{ icon(ic) }}<p>{{ text }}</p><a class="btn" href="{{ href }}">{{ action }}</a></div>
+{%- endmacro %}
+
+{# one picture with boxes; vb = the part of the picture shown #}
+{% macro picture(fr, clip, vb, pixels, inside=false, label=true, colours=false, named=false, tell=false) -%}
+<figure class="pic{{ ' in' if inside }}">
+  <svg viewBox="{{ vb.x }} {{ vb.y }} {{ vb.w }} {{ vb.h }}" role="img" aria-label="Frame {{ fr.frame }} of {{ clip.id }}">
+    {% if pixels %}<image href="/frames/{{ clip.id }}/{{ fr.frame }}.png" x="0" y="0" width="{{ clip.width }}" height="{{ clip.height }}"/>
+    {% else %}<rect class="veil" x="0" y="0" width="{{ clip.width }}" height="{{ clip.height }}"/><text class="veil-t" x="{{ vb.x + vb.w / 2 }}" y="{{ vb.y + 16 }}" text-anchor="middle">picture hidden for this role</text>{% endif %}
+    {% for b in fr.boxes %}
+    {% for p in b.polys %}{% if b.focus or colours %}<polygon class="poly" points="{{ p }}"/>{% endif %}{% endfor %}
+    <rect class="bx {{ ('t%d' % b.colour) if colours else (('focus' ~ (' t%d' % b.mark if named else '')) if b.focus else 'quiet') }}{{ ' hid' if b.hidden }}" x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}"/>
+    {% if colours %}<text class="bt f{{ b.colour }}" x="{{ b.x + 3 }}" y="{{ [b.y - 3, 9] | max }}">{{ b.name }}</text>{% endif %}
+    {% endfor %}
+    {% if named %}{% for b in fr.boxes if b.focus %}{% set fs = vb.w / 24 %}{% set ty = [b.y - fs * 0.35, vb.y + fs] | max %}<text class="bn f{{ b.mark }}" font-size="{{ '%.1f' % fs }}" x="{{ '%.1f' % (b.x + fs * 0.25) }}" y="{{ '%.1f' % ty }}">{{ b.name }}</text>{% endfor %}{% endif %}
+    {% for b in fr.second | default([]) %}<rect class="bx {{ 'second' if b.focus else 'quiet' }}" x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}"/>{% endfor %}
+    {% for b in fr.proposed %}<rect class="bx prop" x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}"/>{% endfor %}
+  </svg>
+  {% if label %}<figcaption><span>{{ clip.id ~ ', ' if tell }}frame {{ fr.frame }}</span><span>{{ 'in the finding' if inside }}</span></figcaption>{% endif %}
+</figure>
+{%- endmacro %}
+
+{# the timeline: one lane per track #}
+{% macro lanes(l, href) -%}
+{%- set rh = 22 -%}{%- set h = 24 + (l.rows | length) * rh + 26 -%}
+<div class="lanes-wrap{{ ' wide' if l.w > 900 }}" tabindex="0" role="region" aria-label="Timeline"><svg class="chart lanes" viewBox="0 0 {{ l.w }} {{ h }}" role="group" aria-label="Timeline of the clip: one lane per track, findings marked">
+  {% for t in l.ticks %}<line class="grid-l" x1="{{ t.x }}" x2="{{ t.x }}" y1="18" y2="{{ h - 20 }}"/><text x="{{ t.x }}" y="{{ h - 6 }}" text-anchor="middle">{{ t.n }}</text>{% endfor %}
+  <text x="0" y="{{ h - 6 }}">frame</text>
+  {% for k in l.clip_marks %}<a href="/findings/{{ k.id }}"><rect class="mark" x="{{ k.x }}" y="6" width="{{ k.w }}" height="8" rx="1.5"><title>{{ k.title }}</title></rect></a>{% endfor %}
+  {% for r in l.rows %}{% set y = 20 + loop.index0 * rh %}
+  <text class="lbl" x="0" y="{{ y + 14 }}">{{ r.label }} {{ r.src }}</text>
+  {% for b in r.bars %}<rect class="bar" x="{{ b.x }}" y="{{ y + 6 }}" width="{{ b.w }}" height="9" rx="2"><title>frames {{ b.a }}-{{ b.b }}</title></rect>{% endfor %}
+  {% endfor %}
+  {% if href %}{% for j in l.jump %}<a href="{{ href }}{{ j.n }}" tabindex="-1" aria-label="Go to frame {{ j.n }}"><rect class="hit" x="{{ j.x }}" y="16" width="{{ j.w }}" height="{{ h - 38 }}"/></a>{% endfor %}{% endif %}
+  {% for r in l.rows %}{% set y = 20 + loop.index0 * rh %}
+  {% for k in r.marks %}<a href="/findings/{{ k.id }}"><rect class="mark" x="{{ k.x }}" y="{{ y + 4 }}" width="{{ k.w }}" height="13" rx="2"><title>{{ k.title }}</title></rect></a>{% endfor %}
+  {% endfor %}
+  <line class="cursor" x1="{{ l.cursor }}" x2="{{ l.cursor }}" y1="4" y2="{{ h - 20 }}"/>
+</svg></div>
+{%- endmacro %}
+
+{% macro linechart(c, title) -%}
+<div class="scrollx w44" tabindex="0" role="region" aria-label="{{ title }}"><svg class="chart" viewBox="0 0 {{ c.w }} {{ c.h }}" role="img" aria-label="{{ title }}">
+  {% if c.band %}<rect class="band" x="{{ c.band.x }}" y="{{ c.top }}" width="{{ c.band.w }}" height="{{ c.base - c.top }}"/>{% endif %}
+  {% for t in c.yt %}<line class="grid-l" x1="{{ c.x0 }}" x2="{{ c.x1 }}" y1="{{ t.y }}" y2="{{ t.y }}"/><text x="{{ c.x0 - 7 }}" y="{{ t.y + 4 }}" text-anchor="end">{{ t.v }}</text>{% endfor %}
+  {% for t in c.xt %}<text x="{{ t.x }}" y="{{ c.base + 16 }}" text-anchor="middle">{{ t.v }}</text>{% endfor %}
+  <line class="axis" x1="{{ c.x0 }}" x2="{{ c.x1 }}" y1="{{ c.base }}" y2="{{ c.base }}"/>
+  <text x="{{ c.x1 }}" y="{{ c.base + 31 }}" text-anchor="end">{{ c.unit_x }}</text><text x="{{ c.x0 }}" y="{{ c.base + 31 }}">{{ c.unit_y }}</text>
+  {% for s in c.lines %}{% for p in s.paths %}<polyline class="ln {{ s.cls }}" points="{{ p }}"/>{% endfor %}{% for d in s.dots %}<circle class="dot {{ s.cls }}" cx="{{ d[0] }}" cy="{{ d[1] }}" r="2.6"/>{% endfor %}{% endfor %}
+</svg></div>
+<div class="legend">{% for s in c.lines %}<span><i class="{{ s.cls }}"></i>{{ s.name }}</span>{% endfor %}{% if c.band %}<span>shaded: the finding</span>{% endif %}</div>
+{%- endmacro %}
+
+{% macro finding_row(f) -%}
+<li><span class="w"><a href="/findings/{{ f.id }}">{{ KINDS[f.kind] }}</a> <span class="muted">· {{ f.clip }}, {{ frames(f) }}</span><br><span class="small">{{ f.message }}</span></span><span>{{ conf(f.confidence) }}</span></li>
+{%- endmacro %}
+

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Import{% endblock %}
+{% block content %}
+<div class="head"><div><div class="eyebrow">Steward</div><h1>Import an annotation file</h1>
+  <p class="lead">A file is read completely or refused with every problem and its place. Nothing in it is dropped silently. Accepted, it becomes a new version.</p></div></div>
+{% if made %}<p class="note ok" role="status">The file was read. <a href="/versions/{{ made.id[:12] }}">Version {{ made.id[:12] }}</a> contains it{% if warnings %}; {{ warnings | length }} remark{{ 's' if warnings | length != 1 }} below{% endif %}.</p>{% if warnings %}<div class="note gap-top"><ul>{% for w in warnings %}<li>{{ w }}</li>{% endfor %}</ul></div>{% endif %}{% endif %}
+{% if problems %}<div class="note err" role="alert"><strong>The file was refused.</strong> {{ problems | length }} problem{{ 's' if problems | length != 1 }}:<ul>{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul></div>{% endif %}
+<div class="split gap-top">
+  <div class="card">
+    <form method="post" action="/import" enctype="multipart/form-data" class="form-grid">
+      <input type="hidden" name="csrf" value="{{ a.csrf }}"><input type="hidden" name="base" value="{{ head.id if head else '' }}">
+      <label class="field">Clip<select name="clip">{% for c in clips %}<option {{ 'selected' if form.clip == c }}>{{ c }}</option>{% endfor %}</select></label>
+      <label class="field">Annotator<input type="text" name="annotator" required maxlength="64" value="{{ form.annotator or '' }}" placeholder="ann-c"></label>
+      <label class="field">Format<select name="fmt">{% for x in formats %}<option value="{{ x }}" {{ 'selected' if form.fmt == x }}>{{ {'cvat': 'CVAT for video 1.1 (XML)', 'coco': 'COCO (JSON)', 'mot': 'MOT (gt.txt)'}[x] }}</option>{% endfor %}</select></label>
+      <label class="field">File<input type="file" name="file" required></label>
+      <label class="field full">labels.txt (MOT only)<input type="file" name="labels"></label>
+      <label class="field full">Note<input type="text" name="note" maxlength="200" value="{{ form.note or '' }}" placeholder="Where it comes from"></label>
+      <div class="full"><button class="btn primary">{{ m.icon('db') }}Read the file</button></div>
+    </form>
+  </div>
+  <aside class="card"><h2 class="h3">What is checked while reading</h2>
+    <ul class="hist"><li>CVAT: version 1.1, tracks only; boxes, polygons and masks. Other shapes, rotated boxes, DTDs and entities are refused.</li><li>COCO: ids, references, types. Frame numbers from <code>frame_index</code> or the file name.</li><li>MOT: 9 or 10 values a row, 1-based, classes from labels.txt.</li><li>At most 6 MB and 400 000 records. If the annotator already has a file for the clip, the new one replaces it in the new version; the old one stays in the old version.</li></ul></aside>
+</div>
+{% endblock %}

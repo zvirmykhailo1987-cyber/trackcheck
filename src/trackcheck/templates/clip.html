@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ c.id }}{% endblock %}
+{% block content %}
+{% set q = '&layer=' ~ layer.annotator if layer else '' %}
+<div class="head"><div><div class="eyebrow">{{ c.recording }} · {{ c.split }}</div><h1>{{ c.id }}</h1>
+  <p class="lead">{{ c.frames | length }} frames, {{ c.width }}×{{ c.height }}, median {{ '%.2f' % fps }} frames per second{{ ', the rate varies' if varies }}.</p></div>
+  <div class="tools">{% for la in layers %}<a class="btn{{ ' primary' if layer and la.annotator == layer.annotator }}" href="/clips/{{ c.id }}?f={{ at }}&layer={{ la.annotator }}">{{ la.annotator }} · {{ la.format }}</a>{% endfor %}</div></div>
+<div class="plate">{{ m.picture(view, c, {'x': 0, 'y': 0, 'w': c.width, 'h': c.height}, pixels, false, false, true) }}
+  <div class="viewer-nav">
+    <a class="btn" href="?f={{ firstn }}{{ q }}">First</a><a class="btn" href="?f={{ step.b10 }}{{ q }}">−10</a><a class="btn" href="?f={{ step.b1 }}{{ q }}">−1</a>
+    <a class="btn" href="?f={{ step.f1 }}{{ q }}">+1</a><a class="btn" href="?f={{ step.f10 }}{{ q }}">+10</a><a class="btn" href="?f={{ last }}{{ q }}">Last</a>
+    <span class="at">frame {{ at }} · {{ '%.1f' % t_ms }} ms from the start</span></div></div>
+<section><h2>Timeline</h2><p class="sub">A lane for each track of {{ layer.annotator if layer else 'this clip' }}; a hole is a hole in the annotation. Click a frame to go there, a magenta mark to open the finding.</p>
+  <div class="card tight">{{ m.lanes(lane, '/clips/' ~ c.id ~ '?layer=' ~ (layer.annotator if layer else '') ~ '&f=') }}</div></section>
+<div class="grid g2">
+  <section><h2>Findings</h2><p class="sub">Of every annotator of this clip.</p><div class="card">
+    {% if findings %}<ul class="list">{% for f in findings %}<li><span class="w"><a href="/findings/{{ f.id }}">{{ KINDS[f.kind] }}</a> <span class="muted">· {{ m.frames(f) }}</span><br><span class="small">{{ f.message }}</span></span><span>{{ m.state(state_of(f)) }}</span></li>{% endfor %}</ul>
+    {% else %}{{ m.empty('The checks found nothing in this clip.', 'check', '/clips', 'All clips') }}{% endif %}</div></section>
+  <section><h2>Tracks</h2><p class="sub">{{ layer.annotator if layer else 'Nobody' }}, from {{ layer.format if layer else 'no file' }}.</p>
+    {% if layer %}<div class="table-wrap" tabindex="0" role="region" aria-label="Tracks"><table><thead><tr><th>Track</th><th class="n">Records</th><th class="n">First</th><th class="n">Last</th></tr></thead><tbody>
+    {% for t in layer.tracks %}{% set vis = t.visible() %}<tr><td>{{ t.label }} {{ t.src_id }}</td><td class="n">{{ t.shapes | length }}</td><td class="n">{{ vis[0].frame if vis else '—' }}</td><td class="n">{{ vis[-1].frame if vis else '—' }}</td></tr>{% endfor %}
+    </tbody></table></div>{% else %}<div class="card">{{ m.empty('Nobody has annotated this clip.', 'doc', '/clips', 'All clips') }}</div>{% endif %}</section>
+</div>
+{% endblock %}
