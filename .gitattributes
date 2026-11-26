@@ -2,3 +2,4 @@
 evals/blind-1/* -text
 *.png binary
 *.woff2 binary
+evals/blind-2/* -text
