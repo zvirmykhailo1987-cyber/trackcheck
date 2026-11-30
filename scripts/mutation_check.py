@@ -328,6 +328,7 @@ M = [
     ("A tool that comes in is one that left", D + "identity.py", "                continue  # one tool left and another came in", "                pass", "audit2_detect::test_one_tool_that_leaves_at_the_edge_and_another_that_comes_in_there"),
     ("A note in a truth file stops the evals", S + "evals.py", "for k, v in h.items() if k != \"note\"", "for k, v in h.items()", "synth_evals::test_a_situation_may_have_a_note_and_nothing_else_the_format_does_not_have"),
     ("A packed answer is unpacked", S + "cvat_client.py", "            if r.headers.get(\"content-encoding\", \"identity\").strip().lower() not in (\"\", \"identity\"):", "            if False:", "audit_web::test_m5_an_answer_that_would_have_to_be_unpacked_is_refused"),
+    ("A track that changes shape type is not mentioned", S + "formats/cvat_xml.py", "        if len({sh.tag for sh in el}) > 1:\n", "        if False:\n", "audit_formats::test_a_track_that_changes_shape_type_is_mentioned"),
 ]  # fmt: skip
 
 

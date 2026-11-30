@@ -1,0 +1,128 @@
+{
+ "measured": "2026-11-30T09:32:47+00:00",
+ "runs": [
+  {
+   "clip": {
+    "folder": "var/cvatlive9/dataset/clips/c01",
+    "file": "ann-a.xml",
+    "task_size": 120
+   },
+   "server": {
+    "product": "CVAT",
+    "version": "2.83.0",
+    "where": "local docker compose"
+   },
+   "steps": [
+    "server: CVAT 2.83.0",
+    "annotator account registered",
+    "project 4: 4 labels, 1 attributes",
+    "task 4: 120 frames uploaded, assigned to the annotator",
+    "annotations imported (CVAT 1.1)",
+    "read-only token issued; a write with it answered 403",
+    "trackcheck cvat-pull refused: error: the export failed: NotImplementedError"
+   ],
+   "read_only_token_write_refused": true,
+   "pull_error": "error: the export failed: NotImplementedError",
+   "seconds": 311.2
+  },
+  {
+   "clip": {
+    "folder": "var/cvatlive9_poly/c01",
+    "file": "ann-a.xml",
+    "frames_in_zip": 120,
+    "task_size": 120,
+    "deleted_frames": [],
+    "shape_kinds": [
+     "box",
+     "polygon"
+    ]
+   },
+   "server": {
+    "product": "CVAT",
+    "version": "2.83.0",
+    "where": "local docker compose"
+   },
+   "steps": [
+    "server: CVAT 2.83.0",
+    "annotator account registered",
+    "project 5: 4 labels, 1 attributes",
+    "task 5: 120 frames uploaded, assigned to the annotator",
+    "annotations imported (CVAT 1.1)",
+    "read-only token issued; a write with it answered 403",
+    "trackcheck cvat-pull: 67292 bytes in 3.0 s"
+   ],
+   "label_schema": {
+    "labels": 4,
+    "attributes": 1
+   },
+   "read_only_token_write_refused": true,
+   "tracks": {
+    "original": 3,
+    "pulled": 3
+   },
+   "shapes": {
+    "original": 356,
+    "pulled": 356,
+    "identical": 196,
+    "keyframes_original": 123,
+    "keyframes_identical": 123,
+    "missing_after_round_trip": 0,
+    "added_by_cvat": 0,
+    "differing": 160,
+    "differing_keyframes": 0,
+    "differing_only_in_box": 0,
+    "max_px_difference": 33.42
+   },
+   "seconds": 9.9
+  },
+  {
+   "clip": {
+    "folder": "var/cvatlive9/dataset/clips/c04",
+    "file": "ann-a.xml",
+    "frames_in_zip": 120,
+    "task_size": 120,
+    "deleted_frames": [],
+    "shape_kinds": [
+     "box"
+    ]
+   },
+   "server": {
+    "product": "CVAT",
+    "version": "2.83.0",
+    "where": "local docker compose"
+   },
+   "steps": [
+    "server: CVAT 2.83.0",
+    "annotator account registered",
+    "project 6: 4 labels, 1 attributes",
+    "task 6: 120 frames uploaded, assigned to the annotator",
+    "annotations imported (CVAT 1.1)",
+    "read-only token issued; a write with it answered 403",
+    "trackcheck cvat-pull: 62263 bytes in 3.0 s"
+   ],
+   "label_schema": {
+    "labels": 4,
+    "attributes": 1
+   },
+   "read_only_token_write_refused": true,
+   "tracks": {
+    "original": 4,
+    "pulled": 4
+   },
+   "shapes": {
+    "original": 451,
+    "pulled": 451,
+    "identical": 321,
+    "keyframes_original": 63,
+    "keyframes_identical": 63,
+    "missing_after_round_trip": 0,
+    "added_by_cvat": 0,
+    "differing": 130,
+    "differing_keyframes": 0,
+    "differing_only_in_box": 130,
+    "max_px_difference": 113.29
+   },
+   "seconds": 9.7
+  }
+ ]
+}

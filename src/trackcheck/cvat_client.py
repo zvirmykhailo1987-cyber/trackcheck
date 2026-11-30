@@ -11,7 +11,8 @@ version 2.84.1 when this was written):
     POST /api/tasks/{id}/dataset/export?format=... 202 with ``rq_id``
     GET  /api/requests/{rq_id}                     queued | started | failed | finished, ``result_url``
 
-Tested against a fake server only (scripts/fake_cvat.py), never against a live CVAT.
+Tested in CI against a fake server (scripts/fake_cvat.py); checked by hand against a live CVAT 2.83.0
+(scripts/cvat_live_check.py, evals/results/cvat-live.json).
 """
 
 from __future__ import annotations

@@ -289,16 +289,24 @@ CVAT / COCO / MOT + frames.csv + pictures + kinematics.csv
   reads every stored object and source file. What it cannot show is under Limits.
 * **Model opinion** (off without a key, built and tested with fakes only): for findings the rules do not call
   *sure*, numbers only, every quote checked by code, advisory.
-* **CVAT**: pulls annotations through the documented REST API, never writes back. **Not tested against a live
-  CVAT server**, only against [`scripts/fake_cvat.py`](scripts/fake_cvat.py).
+* **CVAT**: pulls annotations through the documented REST API, never writes back. Tested in CI against
+  [`scripts/fake_cvat.py`](scripts/fake_cvat.py), and by hand against a **live CVAT 2.83.0** in Docker
+  ([`scripts/cvat_live_check.py`](scripts/cvat_live_check.py), [`cvat-live.json`](evals/results/cvat-live.json), 30.11.2026):
+  for each of three synthetic clips a project with the clip's label schema, a task with its frames assigned to a newly
+  registered annotator, the annotations imported as CVAT 1.1; then a read-only access token (a write with it is refused, 403)
+  and `trackcheck cvat-pull` with that token. What came back: every keyframe identical (63 of 63 boxes; 123 of 123 shapes of
+  a clip with polygons); shapes between keyframes are **not** kept by CVAT: it interpolates them again (130 of 388 and 160 of
+  233 differed, by up to 113 and 33 px). A track that changes from polygon to box was imported by CVAT and then could not be
+  exported by it (`NotImplementedError` in its interpolation); `cvat-pull` reports that failure, and since this run the
+  CVAT reader warns about such a track when a file is read (trackcheck's own generator made one, and still can).
 
 Why it is built this way, with the format documents it follows: [`docs/DESIGN.md`](docs/DESIGN.md).
 
 ## Tested
 
 <!-- checks -->
-* 1033 tests pass; 97.9% of statements and 94.8% of branches run in them ([`docs/test-results.json`](docs/test-results.json)).
-* 289 of 289 bugs put in on purpose make the one test named for each of them fail ([`docs/mutation-results.json`](docs/mutation-results.json)).
+* 1034 tests pass; 97.9% of statements and 94.8% of branches run in them ([`docs/test-results.json`](docs/test-results.json)).
+* 290 of 290 bugs put in on purpose make the one test named for each of them fail ([`docs/mutation-results.json`](docs/mutation-results.json)).
 * End to end against the local process: 37 of 37 checks (console, MCP over stdio, CLI, fake CVAT over HTTP); p50 103 ms, p95 219 ms, 146 req/s ([`evals/results/e2e.json`](evals/results/e2e.json)).
 * End to end against the container (read-only, uid 10001): 24 of 24 checks (console); p50 165 ms, p95 368 ms, 86 req/s ([`evals/results/e2e-container.json`](evals/results/e2e-container.json)).
 <!-- /checks -->
@@ -368,7 +376,8 @@ the build before the last fixes, with faults put into the first blind set; the d
   minutes or four addresses fill it.
 * **Media.** A file that cannot be opened is a *sure* finding; pictures that belong to no row, and clips whose pictures are all the
   same, are only noted. Orientation marks in JPEG files are ignored, as annotations are about stored pixels.
-* **Not tested**: a live CVAT server, a real model, video files other than MJPG AVI and (in the blind sets) mp4v MP4, macOS.
+* **Not tested**: CVAT beyond the round trip above (masks, CVAT's cloud storage, other versions), a real model, video files
+  other than MJPG AVI and (in the blind sets) mp4v MP4, macOS.
 
 ## AI, privacy, licence
 

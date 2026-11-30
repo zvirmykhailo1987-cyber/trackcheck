@@ -29,6 +29,11 @@ annotation is read as an extension (several video datasets use it), and the fram
 `frame_index` or the digits at the end of `file_name`. Not verified against a live CVAT: whether its MOT
 exporter writes left/top 1-based to the last digit. The reader follows MOTChallenge.
 
+What a live CVAT 2.83.0 showed (`scripts/cvat_live_check.py`, `evals/results/cvat-live.json`): CVAT keeps keyframes
+only; shapes between keyframes are interpolated again on import, so a pull gives every keyframe back exactly and the
+shapes between them moved (up to 113 px in a box clip). A track whose shapes change type (polygon, then box) is imported
+and then cannot be exported; the CVAT reader warns about such a track, and does not refuse it.
+
 A reader is strict. It returns everything in a file or refuses the file with every problem and its place.
 Shapes it does not check (polylines, skeletons, cuboids, ellipses, rotated boxes) are refused by name,
 because checking half a file looks like a clean file.
@@ -256,7 +261,8 @@ After the second audit the set grew to 289: its 25 surviving mutations and 5 sur
 for every fix of this round. The full run caught 278. Of the 11 it did not, two tests were sharpened that a new, second guard had
 made blind (a periodic clock, an export refused for another reason), and nine new tests had compared with constants that the
 mutation itself changed, or allowed too much time; they were made exact and those 11 were run again with `--again` until all were
-caught. The committed file is that state; no full run was made after the last sharpening.
+caught. The committed file is that state; no full run was made after the last sharpening. The live CVAT check added one
+more (290): the warning about a track that changes shape type, run alone and caught.
 
 Tests named after audit items (`tests/test_audit_*.py`) were run against the build that was audited as well: those for
 faults failed there. The end-to-end check against the container found that stored objects, private to their owner, could

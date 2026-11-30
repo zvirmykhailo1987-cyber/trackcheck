@@ -1,9 +1,9 @@
 {
- "passed": 1033,
- "statements": 8287,
- "statements_covered": 8111,
+ "passed": 1034,
+ "statements": 8292,
+ "statements_covered": 8116,
  "statement_percent": 97.9,
- "branches": 3204,
- "branches_covered": 3036,
+ "branches": 3208,
+ "branches_covered": 3040,
  "branch_percent": 94.8
 }

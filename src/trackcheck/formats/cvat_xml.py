@@ -153,6 +153,7 @@ def read(data: bytes, clip: str, annotator: str, path: str = "annotations.xml") 
                 bad.add(str(exc))
     tracks: list[Track] = []
     seen: set[str] = set()
+    mixed: list[str] = []  # tracks whose shapes are not all of one type
     records = 0
     for i, el in enumerate(root):
         if el.tag in ("version", "meta", "image"):
@@ -197,7 +198,14 @@ def read(data: bytes, clip: str, annotator: str, path: str = "annotations.xml") 
                 bad.add(f"{place}: {exc}")
         if not len(el):
             bad.add(f"{where} has no shapes")
+        if len({sh.tag for sh in el}) > 1:
+            mixed.append(src)
         tracks.append(tr)
+    if mixed:
+        warn.add(
+            f"{len(mixed)} track(s) change shape type mid-track (first: id={mixed[0]}); "
+            "CVAT 2.83 imports such a track, then cannot export the task"
+        )
     if bad:
         raise FormatError(path, bad)
     return Read(Layer(clip, annotator, "cvat", tracks, declared, {}, size).normalised(), sorted(warn))

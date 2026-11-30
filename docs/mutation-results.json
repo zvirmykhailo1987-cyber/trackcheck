@@ -1,7 +1,7 @@
 {
- "measured": "2026-11-26",
- "bugs_injected": 289,
- "caught": 289,
+ "measured": "2026-11-30",
+ "bugs_injected": 290,
+ "caught": 290,
  "rule": "caught means: the named test, run alone, is reported as failed",
  "results": [
   {
@@ -1737,6 +1737,12 @@
    "file": "src/trackcheck/cvat_client.py",
    "caught": true,
    "test": "audit_web::test_m5_an_answer_that_would_have_to_be_unpacked_is_refused"
+  },
+  {
+   "bug": "A track that changes shape type is not mentioned",
+   "file": "src/trackcheck/formats/cvat_xml.py",
+   "caught": true,
+   "test": "audit_formats::test_a_track_that_changes_shape_type_is_mentioned"
   }
  ]
 }

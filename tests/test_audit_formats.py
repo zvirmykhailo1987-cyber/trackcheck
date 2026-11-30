@@ -319,6 +319,19 @@ def test_m3_what_a_cvat_file_says_besides_is_kept_and_mentioned() -> None:
     assert 'outsid="1"' in out and 'z_order="3"' in out
 
 
+def test_a_track_that_changes_shape_type_is_mentioned() -> None:
+    """A live CVAT 2.83.0 imported a track that went from polygon to box, then failed to export the task
+    (NotImplementedError; evals/results/cvat-live.json). The file is still read, and the track is named."""
+    poly = '<polygon frame="0" points="10,10;90,10;90,60" outside="0" occluded="0" keyframe="1"/>'
+    r = cvat_xml.read(cvat(poly + xbox(1, outside=0, occluded=0, keyframe=1), "7"), "c", "p")
+    assert r.warnings == [
+        "1 track(s) change shape type mid-track (first: id=7); CVAT 2.83 imports such a track, then cannot export the task"
+    ]
+    assert [bool(s.polys) for s in r.layer.tracks[0].shapes] == [True, False]
+    same = cvat_xml.read(cvat(xbox(0) + xbox(1)), "c", "p")
+    assert same.warnings == []
+
+
 @pytest.mark.parametrize(
     "bad",
     [
